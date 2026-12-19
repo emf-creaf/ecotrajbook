@@ -4,25 +4,26 @@
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>2 Defining ecological dynamics | Trajectory analysis in ecology: concepts, metrics and applications</title>
+  <title>2 Defining ecological dynamics | Ecological Trajectory Analysis reference book</title>
   <meta name="description" content="Concepts, metrics and applications of Ecological Trajectory Analysis (ETA)." />
   <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="2 Defining ecological dynamics | Trajectory analysis in ecology: concepts, metrics and applications" />
+  <meta property="og:title" content="2 Defining ecological dynamics | Ecological Trajectory Analysis reference book" />
   <meta property="og:type" content="book" />
   
   <meta property="og:description" content="Concepts, metrics and applications of Ecological Trajectory Analysis (ETA)." />
   
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="2 Defining ecological dynamics | Trajectory analysis in ecology: concepts, metrics and applications" />
+  <meta name="twitter:title" content="2 Defining ecological dynamics | Ecological Trajectory Analysis reference book" />
   
   <meta name="twitter:description" content="Concepts, metrics and applications of Ecological Trajectory Analysis (ETA)." />
   
 
-<meta name="author" content="Miquel De Cáceres, Nicolas Djeghri, Anthony Sturbois, Martina Sánchez-Pinillos, Javier De la Casa, …" />
+<meta name="author" content="Miquel De Cáceres, Nicolas Djeghri, Anthony Sturbois, Martina Sánchez-Pinillos, Javier De la Casa" />
 
 
+<meta name="date" content="2026-12-19" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -95,7 +96,11 @@ div.csl-indent {
       <nav role="navigation">
 
 <ul class="summary">
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#what-is-this-book-about"><i class="fa fa-check"></i>What is this book about?</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#history-and-acknowledgements"><i class="fa fa-check"></i>History and acknowledgements</a></li>
+</ul></li>
 <li class="chapter" data-level="1" data-path="introduction.html"><a href="introduction.html"><i class="fa fa-check"></i><b>1</b> Introduction</a></li>
 <li class="chapter" data-level="2" data-path="defining-dynamics.html"><a href="defining-dynamics.html"><i class="fa fa-check"></i><b>2</b> Defining ecological dynamics</a>
 <ul>
@@ -124,7 +129,7 @@ div.csl-indent {
       <div class="body-inner">
         <div class="book-header" role="navigation">
           <h1>
-            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Trajectory analysis in ecology: concepts, metrics and applications</a>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Ecological Trajectory Analysis reference book</a>
           </h1>
         </div>
 
@@ -153,7 +158,7 @@ div.csl-indent {
 </div>
 <div id="choosing-entities-and-space" class="section level2 hasAnchor" number="2.2">
 <h2><span class="header-section-number">2.2</span> Choosing the target entities and state space (<span class="math inline">\(\Omega_{0}\)</span>)<a href="defining-dynamics.html#choosing-entities-and-space" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Although we present it here for ecological applications, ETA can be understood as a general framework to describe and compare temporal dynamics of <em>any</em> kind of entity described by multiple attributes, even beyond the scope ecology. The user is free to choose the target entity and to define the state space (<span class="math inline">\(\Omega_{0}\)</span>) via the choice of relevant features and the calculation of matrix <span class="math inline">\(\mathbf{D}\)</span> according to a chosen dissimilarity coefficient <span class="math inline">\(d\)</span>, perhaps after transforming raw data <span class="citation">(<a href="#ref-Legendre2001">Legendre and Gallagher 2001</a>, <a href="#ref-Legendre2013">Legendre and De Cáceres 2013</a>)</span>. Since it was first proposed within the context of community dynamics, most applications of ETA have so far been carried out in spaces of species composition (with taxa identified visually or using techniques of DNA amplification), for which frequent <span class="math inline">\(d\)</span> choices are the Bray-Curtis dissimilarity <span class="citation">(<a href="#ref-Barnett2024">Barnett and Shade 2024</a>, <a href="#ref-Hopper2024">Hopper et al. 2024</a>)</span> or the Hellinger distance <span class="citation">(<a href="#ref-VanWallendael2022">VanWallendael et al. 2022</a>, <a href="#ref-Toumi2023">Toumi et al. 2023</a>, <a href="#ref-Lecuyer2024">Lécuyer et al. 2024</a>, <a href="#ref-Bizien2024">Bizien et al. 2024</a>)</span>. However, applications of the ETA framework to alternative state spaces can also be found, such as the one conformed by forest structural metrics <span class="citation">(<a href="#ref-Kikuchi2024">Kikuchi et al. 2024</a>)</span>. ETA has been frequently applied to functional spaces, such as those of structural and morphometric traits of seagrasses (Lacoste et al. preprint 2025), chemical composition of flowers <span class="citation">(<a href="#ref-Darragh2023">Darragh et al. 2023</a>)</span>, shark developmental traits <span class="citation">(<a href="#ref-Coulon2024">Coulon et al. 2024</a>)</span>, functional characteristics of benthic species <span class="citation">(<a href="#ref-Sturbois2021a">Sturbois et al. 2021a</a>)</span> or trophic dynamics from isotopic composition at different levels <span class="citation">(<a href="#ref-Sturbois2022">Sturbois et al. 2022</a>, <a href="#ref-Espinasse2022">Espinasse et al. 2022</a>)</span>. In many of these alternative <span class="math inline">\(\Omega_{0}\)</span> spaces, matrix <span class="math inline">\(\mathbf{D}\)</span> is obtained by calculating the Euclidean distance after standardization of the original variables, which is needed since they often are measured with different units.</p>
+<p>Although we present it here for ecological applications, ETA can be understood as a general framework to describe and compare temporal dynamics of <em>any</em> kind of entity described by multiple attributes, even beyond the scope of ecology. The user is free to choose the target entity and to define the state space (<span class="math inline">\(\Omega_{0}\)</span>) via the choice of relevant features and the calculation of matrix <span class="math inline">\(\mathbf{D}\)</span> according to a chosen dissimilarity coefficient <span class="math inline">\(d\)</span>, perhaps after transforming raw data <span class="citation">(<a href="#ref-Legendre2001">Legendre and Gallagher 2001</a>, <a href="#ref-Legendre2013">Legendre and De Cáceres 2013</a>)</span>. Since it was first proposed within the context of community dynamics, most applications of ETA have so far been carried out in spaces of species composition (with taxa identified visually or using techniques of DNA amplification), for which frequent <span class="math inline">\(d\)</span> choices are the Bray-Curtis dissimilarity <span class="citation">(<a href="#ref-Barnett2024">Barnett and Shade 2024</a>, <a href="#ref-Hopper2024">Hopper et al. 2024</a>)</span> or the Hellinger distance <span class="citation">(<a href="#ref-VanWallendael2022">VanWallendael et al. 2022</a>, <a href="#ref-Toumi2023">Toumi et al. 2023</a>, <a href="#ref-Lecuyer2024">Lécuyer et al. 2024</a>, <a href="#ref-Bizien2024">Bizien et al. 2024</a>)</span>. However, applications of the ETA framework to alternative state spaces can also be found, such as the one conformed by forest structural metrics <span class="citation">(<a href="#ref-Kikuchi2024">Kikuchi et al. 2024</a>)</span>. ETA has been frequently applied to functional spaces, such as those of structural and morphometric traits of seagrasses (Lacoste et al. preprint 2025), chemical composition of flowers <span class="citation">(<a href="#ref-Darragh2023">Darragh et al. 2023</a>)</span>, shark developmental traits <span class="citation">(<a href="#ref-Coulon2024">Coulon et al. 2024</a>)</span>, functional characteristics of benthic species <span class="citation">(<a href="#ref-Sturbois2021a">Sturbois et al. 2021a</a>)</span> or trophic dynamics from isotopic composition at different levels <span class="citation">(<a href="#ref-Sturbois2022">Sturbois et al. 2022</a>, <a href="#ref-Espinasse2022">Espinasse et al. 2022</a>)</span>. In many of these alternative <span class="math inline">\(\Omega_{0}\)</span> spaces, matrix <span class="math inline">\(\mathbf{D}\)</span> is obtained by calculating the Euclidean distance after standardization of the original variables, which is needed since they often are measured with different units.</p>
 </div>
 <div id="geometric-elements" class="section level2 hasAnchor" number="2.3">
 <h2><span class="header-section-number">2.3</span> Geometric elements<a href="defining-dynamics.html#geometric-elements" class="anchor-section" aria-label="Anchor link to header"></a></h2>
