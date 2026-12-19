@@ -2,7 +2,7 @@
 
 <!-- COMMENT (unknown author, 2025-05-21) on "4. Comparing trajectories": This can be combined with moving windows as well, to detect periods of convergence or coordination. -->
 
-While one can compare ecological trajectories by evaluating metrics presented in the previous section on each of them, we review in this section the ETA metrics that are specifically designed to either compare the state of a target entity with a reference trajectory, or compare a pair of trajectories.
+While one can compare ecological trajectories by evaluating metrics presented in the previous chapter on each of them, we review in this section the ETA metrics that are specifically designed to either compare the state of a target entity with a reference trajectory, or compare a pair of trajectories.
 
 ## Comparing the state of a target entity with a reference trajectory {#state-vs-reference}
 

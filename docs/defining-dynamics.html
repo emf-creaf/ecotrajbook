@@ -108,7 +108,12 @@ div.csl-indent {
 <li class="chapter" data-level="2.2" data-path="defining-dynamics.html"><a href="defining-dynamics.html#choosing-entities-and-space"><i class="fa fa-check"></i><b>2.2</b> Choosing the target entities and state space (<span class="math inline">\(\Omega_{0}\)</span>)</a></li>
 <li class="chapter" data-level="2.3" data-path="defining-dynamics.html"><a href="defining-dynamics.html#geometric-elements"><i class="fa fa-check"></i><b>2.3</b> Geometric elements</a></li>
 </ul></li>
-<li class="chapter" data-level="3" data-path="characterizing-trajectories.html"><a href="characterizing-trajectories.html"><i class="fa fa-check"></i><b>3</b> Characterizing trajectories</a></li>
+<li class="chapter" data-level="3" data-path="characterizing-trajectories.html"><a href="characterizing-trajectories.html"><i class="fa fa-check"></i><b>3</b> Characterizing trajectories</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="characterizing-trajectories.html"><a href="characterizing-trajectories.html#changes-in-state"><i class="fa fa-check"></i><b>3.1</b> Changes in state</a></li>
+<li class="chapter" data-level="3.2" data-path="characterizing-trajectories.html"><a href="characterizing-trajectories.html#changes-in-direction"><i class="fa fa-check"></i><b>3.2</b> Changes in direction</a></li>
+<li class="chapter" data-level="3.3" data-path="characterizing-trajectories.html"><a href="characterizing-trajectories.html#sub-trajectory-metrics"><i class="fa fa-check"></i><b>3.3</b> Sub-trajectory metrics</a></li>
+</ul></li>
 <li class="chapter" data-level="4" data-path="comparing-trajectories.html"><a href="comparing-trajectories.html"><i class="fa fa-check"></i><b>4</b> Comparing trajectories</a>
 <ul>
 <li class="chapter" data-level="4.1" data-path="comparing-trajectories.html"><a href="comparing-trajectories.html#state-vs-reference"><i class="fa fa-check"></i><b>4.1</b> Comparing the state of a target entity with a reference trajectory</a></li>
@@ -158,7 +163,59 @@ div.csl-indent {
 <div id="choosing-entities-and-space" class="section level2 hasAnchor" number="2.2">
 <h2><span class="header-section-number">2.2</span> Choosing the target entities and state space (<span class="math inline">\(\Omega_{0}\)</span>)<a href="defining-dynamics.html#choosing-entities-and-space" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Although we present it here for ecological applications, ETA can be understood as a general framework to describe and compare temporal dynamics of <em>any</em> kind of entity described by multiple attributes, even beyond the scope of ecology. The user is free to choose the target entity and to define the state space (<span class="math inline">\(\Omega_{0}\)</span>) via the choice of relevant features and the calculation of matrix <span class="math inline">\(\mathbf{D}\)</span> according to a chosen dissimilarity coefficient <span class="math inline">\(d\)</span>, perhaps after transforming raw data <span class="citation">(<a href="#ref-Legendre2001">Legendre and Gallagher 2001</a>, <a href="#ref-Legendre2013">Legendre and De Cáceres 2013</a>)</span>. Since trajectories are graphically displayed using ordination diagrams, a common source of misunderstanding is to equate <span class="math inline">\(\Omega_{0}\)</span> with the reduced ordination space of two or three dimensions. While mathematically correct, this does not exploit the full potential of ETA, because trajectory metrics can (and should) be calculated using the full multivariate space, using the reduced space for graphical representations only.</p>
-<p>Since it was first proposed within the context of community dynamics, most applications of ETA have so far been carried out in spaces of species composition (with taxa identified visually or using techniques of DNA amplification), for which frequent <span class="math inline">\(d\)</span> choices are the Bray-Curtis dissimilarity <span class="citation">(<a href="#ref-Barnett2024">Barnett and Shade 2024</a>, <a href="#ref-Hopper2024">Hopper et al. 2024</a>)</span> or the Hellinger distance <span class="citation">(<a href="#ref-VanWallendael2022">VanWallendael et al. 2022</a>, <a href="#ref-Toumi2023">Toumi et al. 2023</a>, <a href="#ref-Lecuyer2024">Lécuyer et al. 2024</a>, <a href="#ref-Bizien2024">Bizien et al. 2024</a>)</span>. However, applications of the ETA framework to alternative state spaces can also be found, such as the one conformed by forest structural metrics <span class="citation">(<a href="#ref-Kikuchi2024">Kikuchi et al. 2024</a>)</span>. ETA has been frequently applied to functional spaces, such as those of structural and morphometric traits of seagrasses (Lacoste et al. preprint 2025), chemical composition of flowers <span class="citation">(<a href="#ref-Darragh2023">Darragh et al. 2023</a>)</span>, shark developmental traits <span class="citation">(<a href="#ref-Coulon2024">Coulon et al. 2024</a>)</span>, functional characteristics of benthic species <span class="citation">(<a href="#ref-Sturbois2021a">Sturbois et al. 2021a</a>)</span> or trophic dynamics from isotopic composition at different levels <span class="citation">(<a href="#ref-Sturbois2022">Sturbois et al. 2022</a>, <a href="#ref-Espinasse2022">Espinasse et al. 2022</a>)</span>. In many of these alternative <span class="math inline">\(\Omega_{0}\)</span> spaces, matrix <span class="math inline">\(\mathbf{D}\)</span> is obtained by calculating the Euclidean distance after standardization of the original variables, which is needed since they often are measured with different units.</p>
+<p>Since it was first proposed within the context of community dynamics <span class="citation">(<a href="#ref-DeCaceres2019">De Cáceres et al. 2019</a>)</span>, most applications of ETA have so far been carried out in spaces of species composition (with taxa identified visually or using techniques of DNA amplification), for which frequent <span class="math inline">\(d\)</span> choices are the Bray-Curtis dissimilarity <span class="citation">(<a href="#ref-Barnett2024">Barnett and Shade 2024</a>, <a href="#ref-Hopper2024">Hopper et al. 2024</a>)</span> or the Hellinger distance <span class="citation">(<a href="#ref-VanWallendael2022">VanWallendael et al. 2022</a>, <a href="#ref-Toumi2023">Toumi et al. 2023</a>, <a href="#ref-Lecuyer2024">Lécuyer et al. 2024</a>, <a href="#ref-Bizien2024">Bizien et al. 2024</a>)</span>. However, applications of the ETA framework to alternative state spaces can also be found, such as the one conformed by forest structural metrics <span class="citation">(<a href="#ref-Kikuchi2024">Kikuchi et al. 2024</a>)</span>. ETA has been frequently applied to functional spaces, such as those of structural and morphometric traits of seagrasses (Lacoste et al. preprint 2025), chemical composition of flowers <span class="citation">(<a href="#ref-Darragh2023">Darragh et al. 2023</a>)</span>, shark developmental traits <span class="citation">(<a href="#ref-Coulon2024">Coulon et al. 2024</a>)</span>, functional characteristics of benthic species <span class="citation">(<a href="#ref-Sturbois2021a">Sturbois et al. 2021a</a>)</span> or trophic dynamics from isotopic composition at different levels <span class="citation">(<a href="#ref-Sturbois2022">Sturbois et al. 2022</a>, <a href="#ref-Espinasse2022">Espinasse et al. 2022</a>)</span>. In many of these alternative <span class="math inline">\(\Omega_{0}\)</span> spaces, matrix <span class="math inline">\(\mathbf{D}\)</span> is obtained by calculating the Euclidean distance after standardization of the original variables, which is needed since they often are measured with different units.</p>
+<p>The ETA framework has been applied to different contexts, using different kinds of descriptors to define the multivariate space:</p>
+<table>
+<colgroup>
+<col width="21%" />
+<col width="20%" />
+<col width="57%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Context</th>
+<th>State space (<span class="math inline">\(\Omega_0\)</span>)</th>
+<th>References</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Community ecology</td>
+<td>Species composition</td>
+<td><a href="https://doi.org/10.1111/ecog.06489">Tuomi et al. (2023)</a>, <a href="https://doi.org/10.1111/1365-2656.14046">Hopper et al. (2024)</a>, <a href="https://doi.org/10.1016/j.ecss.2024.108738">Lécuyer et al. (2024)</a>, <a href="https://doi.org/10.1111/ele.70033">Hoffman et al. (2025)</a></td>
+</tr>
+<tr class="even">
+<td>Soil biology</td>
+<td>DNA based OTU composition</td>
+<td><a href="https://doi.org/10.1016/j.soilbio.2024.109511">Hacopian et al (2024)</a>, <a href="https://doi.org/10.1111/ele.14393">Barnett et al. (2024)</a>, <a href="https://doi.org/10.1186/s40793-024-00554-9">Meyneng et al. (2024)</a></td>
+</tr>
+<tr class="odd">
+<td>Conservation biology</td>
+<td>Species composition, DNA based OTU composition</td>
+<td><a href="https://doi.org/10.1002/aqc.3704">Sturbois et al. (2021)</a>, <a href="https://doi.org/10.1038/s42003-023-05600-9">Neely et al. (2023)</a>, <a href="https://doi.org/10.1016/j.biocon.2024.110593">Joyce et al. (2024)</a>, <a href="https://doi.org/10.1002/rra.4393">Scotti et al. (2024)</a></td>
+</tr>
+<tr class="even">
+<td>Functional ecology</td>
+<td>Functional traits, chemical composition, isotopic composition</td>
+<td><a href="https://doi.org/10.1002/ecm.1501">Sturbois et al (2021)</a>, <a href="https://doi.org/10.1111/jeb.14165">Darragh et al. (2023)</a>, <a href="https://doi.org/10.1016/j.marenvres.2024.106531">Coulon et al. (2024)</a></td>
+</tr>
+<tr class="odd">
+<td>Forest ecology</td>
+<td>Diameter distribution, structural metrics from LiDAR, species composition</td>
+<td><a href="https://doi.org/10.1002/ecm.1350">De Cáceres et al. (2019)</a>, <a href="https://doi.org/10.1002/ece3.9912">Davies et al. (2023)</a>, <a href="https://doi.org/10.1111/1365-2664.14727">Walesiak et al. (2024)</a>, <a href="https://doi.org/10.1016/j.foreco.2024.122182">Kikuchi et al. (2024)</a>, <a href="https://doi.org/10.3390/grasses3030015">Vogel et al. (2024)</a></td>
+</tr>
+<tr class="even">
+<td>Paleoecology</td>
+<td>Fossil taxa composition, elemental composition, fossil pollen composition</td>
+<td><a href="https://doi.org/10.1111/geb.13787">Staples et al. (2024)</a>, <a href="https://doi.org/10.1016/j.ecolind.2025.113630">de la Casa et al. (2025)</a></td>
+</tr>
+<tr class="odd">
+<td>Plant or animal pathology</td>
+<td>Pathogen/parasite composition, DNA-based OTU composition</td>
+<td><a href="https://doi.org/10.1371/journal.pbio.3001681">VanWallendael et al. (2022)</a>, <a href="https://doi.org/10.3389/fmicb.2023.1271219">Bakker et al. (2023)</a>, <a href="https://doi.org/10.1111/mec.16901">Mathieu-Begné et al. (2023)</a></td>
+</tr>
+</tbody>
+</table>
 </div>
 <div id="geometric-elements" class="section level2 hasAnchor" number="2.3">
 <h2><span class="header-section-number">2.3</span> Geometric elements<a href="defining-dynamics.html#geometric-elements" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -179,9 +236,9 @@ div.csl-indent {
 <p><em>Fixed-date trajectory</em> (<span class="math inline">\(\mathbf{T}_{\textit{đ}}\)</span>) – A sub-trajectory of a cyclical trajectory obtained joining the ecological observations corresponding to the same date, i.e. the subset of <span class="math inline">\(\{(\mathbf{x}_{i}, t_{i}, \textit{đ}_{i})\}\)</span> triplets including all <span class="math inline">\(i\)</span> such that <span class="math inline">\(\textit{đ}_{i} = \textit{đ}\)</span>.</p>
 
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:geometric-elements"></span>
-<img src="ecotrajbook_files/figure-html/geometric-elements-1.png" alt="Illustrative examples of the geometric elements in ETA." width="100%" />
+<img src="ecotrajbook_files/figure-html/geometric-elements-1.png" alt="Illustrative examples of the geometric elements in ETA: (a) A trajectory composed of observations, states and segments; (b) Sub-trajectories, trajectory section and trajectory path." width="100%" />
 <p class="caption">
-Figure 2.1: Illustrative examples of the geometric elements in ETA.
+Figure 2.1: Illustrative examples of the geometric elements in ETA: (a) A trajectory composed of observations, states and segments; (b) Sub-trajectories, trajectory section and trajectory path.
 </p>
 </div>
 </div>
@@ -204,6 +261,9 @@ Coulon, N., S. Pilet, A. Lizé, T. Lacoue-Labarthe, A. Sturbois, A. Toussaint, E
 </div>
 <div id="ref-Darragh2023" class="csl-entry">
 Darragh, K., T. A. Linden, and S. R. Ramírez. 2023. Seasonal stability and species specificity of environmentally acquired chemical mating signals in orchid bees. Journal of Evolutionary Biology 36:675–686.
+</div>
+<div id="ref-DeCaceres2019" class="csl-entry">
+De Cáceres, M., L. Coll, P. Legendre, R. B. Allen, S. K. Wiser, M.-J. Fortin, R. Condit, and S. Hubbell. 2019. Trajectory analysis in community ecology. Ecological Monographs 89:e01350.
 </div>
 <div id="ref-djeghri_going_2026" class="csl-entry">
 Djeghri, N., A. Sturbois, P. Hélaouët, Q. Geissmann, P. Rimmelin-Maury, A. Boyé, O. Gauthier, and M. De Cáceres. 2026. <a href="https://doi.org/10.1002/ecm.70058">Going round in cycles but going somewhere: <span>Deciphering</span> cyclical dynamics using <span>Ecological</span> <span>Trajectory</span> <span>Analysis</span></a>. Ecological Monographs 96:e70058.

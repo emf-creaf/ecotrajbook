@@ -9,9 +9,9 @@ knitr::opts_chunk$set(
 placeholder <- function(text) structure(text, class = "eta_placeholder")
 
 # Draws PNG files and/or placeholders side by side, labelled a), b), c)...
-eta_panels <- function(..., labels = TRUE) {
+eta_panels <- function(..., nrow = 1, labels = TRUE) {
   panels <- list(...)
-  op <- par(mfrow = c(1, length(panels)), mar = c(0.3, 0.3, if (labels) 1.8 else 0.3, 0.3))
+  op <- par(mfrow = c(nrow, ceiling(length(panels)/nrow)), mar = c(0.3, 0.3, if (labels) 1.8 else 0.3, 0.3))
   on.exit(par(op))
   for (i in seq_along(panels)) {
     p <- panels[[i]]

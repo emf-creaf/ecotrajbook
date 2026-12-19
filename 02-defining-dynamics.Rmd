@@ -32,7 +32,20 @@ Box 1. Conceptual elements
 
 Although we present it here for ecological applications, ETA can be understood as a general framework to describe and compare temporal dynamics of *any* kind of entity described by multiple attributes, even beyond the scope of ecology. The user is free to choose the target entity and to define the state space ($\Omega_{0}$) via the choice of relevant features and the calculation of matrix $\mathbf{D}$ according to a chosen dissimilarity coefficient $d$, perhaps after transforming raw data [@Legendre2001; @Legendre2013]. Since trajectories are graphically displayed using ordination diagrams, a common source of misunderstanding is to equate $\Omega_{0}$ with the reduced ordination space of two or three dimensions. While mathematically correct, this does not exploit the full potential of ETA, because trajectory metrics can (and should) be calculated using the full multivariate space, using the reduced space for graphical representations only.
 
-Since it was first proposed within the context of community dynamics, most applications of ETA have so far been carried out in spaces of species composition (with taxa identified visually or using techniques of DNA amplification), for which frequent $d$ choices are the Bray-Curtis dissimilarity [@Barnett2024; @Hopper2024] or the Hellinger distance [@VanWallendael2022; @Toumi2023; @Lecuyer2024; @Bizien2024]. However, applications of the ETA framework to alternative state spaces can also be found, such as the one conformed by forest structural metrics [@Kikuchi2024]. ETA has been frequently applied to functional spaces, such as those of structural and morphometric traits of seagrasses (Lacoste et al. preprint 2025), chemical composition of flowers [@Darragh2023], shark developmental traits [@Coulon2024], functional characteristics of benthic species [@Sturbois2021a] or trophic dynamics from isotopic composition at different levels [@Sturbois2022; @Espinasse2022]. In many of these alternative $\Omega_{0}$ spaces, matrix $\mathbf{D}$ is obtained by calculating the Euclidean distance after standardization of the original variables, which is needed since they often are measured with different units.
+Since it was first proposed within the context of community dynamics [@DeCaceres2019], most applications of ETA have so far been carried out in spaces of species composition (with taxa identified visually or using techniques of DNA amplification), for which frequent $d$ choices are the Bray-Curtis dissimilarity [@Barnett2024; @Hopper2024] or the Hellinger distance [@VanWallendael2022; @Toumi2023; @Lecuyer2024; @Bizien2024]. However, applications of the ETA framework to alternative state spaces can also be found, such as the one conformed by forest structural metrics [@Kikuchi2024]. ETA has been frequently applied to functional spaces, such as those of structural and morphometric traits of seagrasses (Lacoste et al. preprint 2025), chemical composition of flowers [@Darragh2023], shark developmental traits [@Coulon2024], functional characteristics of benthic species [@Sturbois2021a] or trophic dynamics from isotopic composition at different levels [@Sturbois2022; @Espinasse2022]. In many of these alternative $\Omega_{0}$ spaces, matrix $\mathbf{D}$ is obtained by calculating the Euclidean distance after standardization of the original variables, which is needed since they often are measured with different units.
+
+The ETA framework has been applied to different contexts, using different kinds of descriptors to define the multivariate space:
+
+| Context   | State space ($\Omega_0$) | References                                                  |
+|-------------------|------------------|---------------------------------------------------|
+| Community ecology | Species composition | [Tuomi et al. (2023)](https://doi.org/10.1111/ecog.06489), [Hopper et al. (2024)](https://doi.org/10.1111/1365-2656.14046), [Lécuyer et al. (2024)](https://doi.org/10.1016/j.ecss.2024.108738), [Hoffman et al. (2025)](https://doi.org/10.1111/ele.70033) |
+| Soil biology | DNA based OTU composition | [Hacopian et al (2024)](https://doi.org/10.1016/j.soilbio.2024.109511), [Barnett et al. (2024)](https://doi.org/10.1111/ele.14393), [Meyneng et al. (2024)](https://doi.org/10.1186/s40793-024-00554-9) |
+| Conservation biology | Species composition, DNA based OTU composition | [Sturbois et al. (2021)](https://doi.org/10.1002/aqc.3704), [Neely et al. (2023)](https://doi.org/10.1038/s42003-023-05600-9),  [Joyce et al. (2024)](https://doi.org/10.1016/j.biocon.2024.110593), [Scotti et al. (2024)](https://doi.org/10.1002/rra.4393) |
+| Functional ecology | Functional traits, chemical composition,  isotopic composition | [Sturbois et al (2021)](https://doi.org/10.1002/ecm.1501), [Darragh et al. (2023)](https://doi.org/10.1111/jeb.14165), [Coulon et al. (2024)](https://doi.org/10.1016/j.marenvres.2024.106531) |
+| Forest ecology | Diameter distribution, structural metrics from LiDAR, species composition | [De Cáceres et al. (2019)](https://doi.org/10.1002/ecm.1350), [Davies et al. (2023)](https://doi.org/10.1002/ece3.9912), [Walesiak et al. (2024)](https://doi.org/10.1111/1365-2664.14727), [Kikuchi et al. (2024)](https://doi.org/10.1016/j.foreco.2024.122182), [Vogel et al. (2024)](https://doi.org/10.3390/grasses3030015) | 
+| Paleoecology | Fossil taxa composition, elemental composition, fossil pollen composition| [Staples et al. (2024)](https://doi.org/10.1111/geb.13787), [de la Casa et al. (2025)](https://doi.org/10.1016/j.ecolind.2025.113630) |
+| Plant or animal pathology | Pathogen/parasite composition, DNA-based OTU composition | [VanWallendael et al. (2022)](https://doi.org/10.1371/journal.pbio.3001681), [Bakker et al. (2023)](https://doi.org/10.3389/fmicb.2023.1271219), [Mathieu-Begné et al. (2023)](https://doi.org/10.1111/mec.16901)  |
+
 
 ## Geometric elements {#geometric-elements}
 
@@ -64,12 +77,13 @@ Let $t_{1}$, $t_{2}$, …, $t_{n}$ be an ordered set of $n$ (with $n > 1$) times
 
 *Fixed-date trajectory* ($\mathbf{T}_{\textit{đ}}$) – A sub-trajectory of a cyclical trajectory obtained joining the ecological observations corresponding to the same date, i.e. the subset of $\{(\mathbf{x}_{i}, t_{i}, \textit{đ}_{i})\}$ triplets including all $i$ such that $\textit{đ}_{i} = \textit{đ}$.
 
-(ref:cap-geometric-elements) Illustrative examples of the geometric elements in ETA.
+(ref:cap-geometric-elements) Illustrative examples of the geometric elements in ETA: (a) A trajectory composed of observations, states and segments; (b) Sub-trajectories, trajectory section and trajectory path.
 
-```{r geometric-elements, fig.cap="(ref:cap-geometric-elements)", fig.width=8, fig.height=4}
+```{r geometric-elements, fig.cap="(ref:cap-geometric-elements)", fig.width=8, fig.height=3.5}
 eta_panels(
-  placeholder("State, observation, segment, trajectory"),
-  "images/geometric-elements-b.png"
+  "images/trajectory.png",
+  "images/trajectory_subsets.png",
+  nrow = 1
 )
 ```
 
