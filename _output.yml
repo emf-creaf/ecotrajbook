@@ -1,0 +1,12 @@
+bookdown::gitbook:
+  css: style.css
+  split_by: chapter
+  config:
+    toc:
+      collapse: section
+bookdown::pdf_book:
+  latex_engine: xelatex
+  citation_package: default
+  toc_depth: 2
+  includes:
+    in_header: preamble.tex

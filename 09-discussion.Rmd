@@ -1,0 +1,13 @@
+# Discussion {#discussion}
+
+<!-- COMMENT (unknown author, 2025-04-21) on "Discussion": Anthony: Do we talk somewhere about some potential statistical test to compare trajectory metrics? I was thinking about circular statistics notably -->
+
+<!-- COMMENT (Anthony Sturbois, 2025-04-17) on "The ETA and Ω0 adaptability in term of data input and ... perspectives offer": or discussion aspect? -->
+
+<!-- COMMENT (Anthony Sturbois, 2025-04-17) on "spatial": for the spatial aspect I am not sure if something is published but I have some data’s that could be used for an illustration if necessary. -->
+
+<!-- COMMENT (Anthony Sturbois, 2025-04-17) on "Sturbois et al. 2021": https://doi.org/10.1016/j.marenvres.2022.105572 -->
+
+<!-- COMMENT (Anthony Sturbois, 2025-04-17) on "future.": Looks for other potential new applications -->
+
+The ETA and $\Omega_{0}$ adaptability in term of data input and ecological questions/ scales make it possible to analyze any ecological dynamics of one or a set of target entities whose multiple features have been assessed repeatedly along a logical gradient. Even if ETA has been primarily designed for temporal data and concerned most of the current framework applications, this logical gradient could be either temporal (i.e., time series), spatial (e.g., depth, remoteness of a point of interest) or experimental (i.e., different treatments). On a spatial perspective one can be interested in the variability of an ecological entities among natural habitat (Sturbois et al. 2021) or any dynamics influenced by an ecological gradient (e.g., depth, salinity, remoteness of a source of organic matter). These spatial and experimental perspectives offer new opportunities for ETA applications in the future.

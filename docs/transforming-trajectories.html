@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>7 Transforming trajectories | Trajectory analysis in ecology: revisiting concepts, metrics and applications</title>
+  <meta name="description" content="Review of the concepts, metrics and applications of Ecological Trajectory Analysis (ETA)." />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="7 Transforming trajectories | Trajectory analysis in ecology: revisiting concepts, metrics and applications" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="Review of the concepts, metrics and applications of Ecological Trajectory Analysis (ETA)." />
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="7 Transforming trajectories | Trajectory analysis in ecology: revisiting concepts, metrics and applications" />
+  
+  <meta name="twitter:description" content="Review of the concepts, metrics and applications of Ecological Trajectory Analysis (ETA)." />
+  
+
+<meta name="author" content="Miquel De Cáceres, Nicolas Djeghri, Anthony Sturbois, Martina Sánchez-Pinillos, Javier De la Casa, …" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="comparing-across-spaces.html"/>
+<link rel="next" href="graphical-representations.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Abstract</a></li>
+<li class="chapter" data-level="1" data-path="introduction.html"><a href="introduction.html"><i class="fa fa-check"></i><b>1</b> Introduction</a></li>
+<li class="chapter" data-level="2" data-path="defining-dynamics.html"><a href="defining-dynamics.html"><i class="fa fa-check"></i><b>2</b> Defining ecological dynamics</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="defining-dynamics.html"><a href="defining-dynamics.html#conceptual-elements"><i class="fa fa-check"></i><b>2.1</b> Conceptual elements</a></li>
+<li class="chapter" data-level="2.2" data-path="defining-dynamics.html"><a href="defining-dynamics.html#choosing-entities-and-space"><i class="fa fa-check"></i><b>2.2</b> Choosing the target entities and state space (<span class="math inline">\(\Omega_{0}\)</span>)</a></li>
+<li class="chapter" data-level="2.3" data-path="defining-dynamics.html"><a href="defining-dynamics.html#geometric-elements"><i class="fa fa-check"></i><b>2.3</b> Geometric elements</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="characterizing-trajectories.html"><a href="characterizing-trajectories.html"><i class="fa fa-check"></i><b>3</b> Characterizing trajectories</a></li>
+<li class="chapter" data-level="4" data-path="comparing-trajectories.html"><a href="comparing-trajectories.html"><i class="fa fa-check"></i><b>4</b> Comparing trajectories</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="comparing-trajectories.html"><a href="comparing-trajectories.html#state-vs-reference"><i class="fa fa-check"></i><b>4.1</b> Comparing the state of a target entity with a reference trajectory</a></li>
+<li class="chapter" data-level="4.2" data-path="comparing-trajectories.html"><a href="comparing-trajectories.html#pair-of-trajectories"><i class="fa fa-check"></i><b>4.2</b> Comparing a pair of trajectories</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="variation-in-dynamics.html"><a href="variation-in-dynamics.html"><i class="fa fa-check"></i><b>5</b> Variation in ecological dynamics</a></li>
+<li class="chapter" data-level="6" data-path="comparing-across-spaces.html"><a href="comparing-across-spaces.html"><i class="fa fa-check"></i><b>6</b> Comparing dynamics across <span class="math inline">\(\Omega_{0}\)</span> spaces</a></li>
+<li class="chapter" data-level="7" data-path="transforming-trajectories.html"><a href="transforming-trajectories.html"><i class="fa fa-check"></i><b>7</b> Transforming trajectories</a></li>
+<li class="chapter" data-level="8" data-path="graphical-representations.html"><a href="graphical-representations.html"><i class="fa fa-check"></i><b>8</b> Graphical representations</a></li>
+<li class="chapter" data-level="9" data-path="discussion.html"><a href="discussion.html"><i class="fa fa-check"></i><b>9</b> Discussion</a></li>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Trajectory analysis in ecology: revisiting concepts, metrics and applications</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="transforming-trajectories" class="section level1 hasAnchor" number="7">
+<h1><span class="header-section-number">7</span> Transforming trajectories<a href="transforming-trajectories.html#transforming-trajectories" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>ETA allows performing transformations to trajectory data, with the aim to increase the amount of information drawn from analyses. First, the updated framework offers interpolation to estimate ecological states corresponding to unobserved time points. This is specially useful in situations where the target entities have been assessed non-synchronously (or there are missing observations for some trajectories) but synchronous data is required for a given analysis. Second, temporal smoothing of multivariate data can be applied to trajectories with the aim to remove noise and focus on larger-scale temporal trends. It should be noted that temporal smoothing alters most of the ETA metrics and, therefore, its use is recommended for trajectory plots only. Third, centering trajectories can be used to discard the differences between trajectories that are constant in time (i.e. differences in <em>position</em>), with the aim to focus on <em>shape</em>, <em>direction</em> or <em>speed</em> <span class="citation">(<a href="#ref-DeCaceres2019">De Cáceres et al. 2019</a>)</span> (removal is complete if <span class="math inline">\(\mathbf{D}\)</span> is metric only). This reduces distances between trajectories, and the ratio of trajectory distances after centering with respect to trajectory distances before centering can be used to describes the proportion of differences in trajectories that are due to ecological dynamics, whereas its complement describes the proportion of differences that are constant in time.</p>
+<div id="box-transforming" class="etabox">
+<div class="etabox-title">
+<p>Box 8. Transforming trajectories</p>
+</div>
+<p>Let <span class="math inline">\(\{\mathbf{T}_{1}, \mathbf{T}_{2}, \ldots , \mathbf{T}_{r}\}\)</span> be a set of <span class="math inline">\(r\)</span> ecological trajectories and let <span class="math inline">\(n_{1}\)</span>, <span class="math inline">\(n_{2}\)</span>, …, <span class="math inline">\(n_{r}\)</span> (<span class="math inline">\(n_{i} &gt; 1\)</span>) be the size (i.e. number of observations) of each trajectory. Let <span class="math inline">\(\mathbf{D}_{N}\)</span> be a <span class="math inline">\(N\times N\)</span> distance matrix containing pairwise <span class="math inline">\(d\)</span> distances between all states of all trajectories, with <span class="math inline">\(N = n_{1} + n_{2} +\ldots + n_{r}\)</span>. Finally, let <span class="math inline">\(\mathbf{G}_{DN}\)</span> be a Gower-centered matrix obtained from matrix <span class="math inline">\(\mathbf{D}_{N}\)</span> <span class="citation">(<a href="#ref-Gower1966">Gower 1966</a>)</span>.</p>
+<p><em>Interpolating trajectories</em> – Let <span class="math inline">\(t_{1}\)</span>, <span class="math inline">\(t_{2}\)</span>, …, <span class="math inline">\(t_{n}\)</span> be an ordered set of <span class="math inline">\(n\)</span> times (i.e. <span class="math inline">\(t_{1} &lt; t_{2} &lt; \ldots &lt; t_{n}\)</span>) such that <span class="math inline">\(t_{1}\)</span> and <span class="math inline">\(t_{n}\)</span> are comprised in the time interval of all <span class="math inline">\(r\)</span> trajectories. Then, the definition of <span class="math inline">\(\mathbf{T}_{1}\)</span>, <span class="math inline">\(\mathbf{T}_{2}\)</span>, …, <span class="math inline">\(\mathbf{T}_{r}\)</span> can be transformed using interpolation, such that new observations correspond to <span class="math inline">\(t_{1}\)</span>, <span class="math inline">\(t_{2}\)</span>, …, <span class="math inline">\(t_{n}\)</span> (and <span class="math inline">\(n_{1} = n_{2} = \ldots = n_{r} = n\)</span>).</p>
+<p><em>Centering trajectories</em> – Let <span class="math inline">\(\mathbf{M}\)</span> be a model matrix describing the membership of states to the <span class="math inline">\(r\)</span> trajectories and <span class="math inline">\(\mathbf{I}\)</span> be an identity matrix of size <span class="math inline">\(N\times N\)</span>. Matrix <span class="math inline">\(\mathbf{D}_{N}\)</span> can be transformed into matrix <span class="math inline">\(\mathbf{D}^{c}_{N}\)</span>, so that the differences in trajectory centroids are removed, by <span class="citation">(<a href="#ref-Anderson2017">Anderson 2017</a>)</span>: (1) Defining a model projection matrix <span class="math inline">\(\mathbf{H} =\mathbf{M}\cdot (\mathbf{M}^{t}\cdot \mathbf{M})^{-1}\cdot \mathbf{M}^{t}\)</span>; (2) Calculating the model residual matrix <span class="math inline">\(\mathbf{R} = [R_{ij}] = (\mathbf{I} - \mathbf{H}^{t})\cdot \mathbf{G}_{DN}\cdot (\mathbf{I} - \mathbf{H})\)</span>; (3) Back-transforming <span class="math inline">\(\mathbf{R}\)</span> to a distance matrix <span class="math inline">\(\mathbf{D}^{c}_{N} = [d^{c}]\)</span> where <span class="math inline">\(d^{c}_{ij} = (R_{ii} - 2\cdot R_{ij} + R_{jj})^{1/2}\)</span>. Instead of removing differences in centroids, note that <span class="math inline">\(\mathbf{D}_{N}\)</span> can be transformed so that trajectories are shifted differently, for example to have the same initial ecological state.</p>
+<p><em>Temporal smoothing</em> – Let <span class="math inline">\(b\)</span> be a kernel scale parameter determining the strength of the smoothing. Now let <span class="math inline">\(\mathbf{M} = [m_{ij}]\)</span> be a <span class="math inline">\(N\times N\)</span> model matrix obtained by applying a Gaussian kernel smoother where:</p>
+<!-- COMMENT (unknown author, 2025-04-22) on "Matrix DN can be transformed into DsN, so that trajectories ... (Kii – 2·Kij + Kjj)1/2.": To be revised -->
+<p><span class="math display">\[m_{ij} = \exp\left[-\frac{(t_i-t_j)^2}{2 \cdot b^2}\right]\]</span></p>
+<p>if the corresponding observations <span class="math inline">\(\mathbf{o}_{i}\)</span> and <span class="math inline">\(\mathbf{o}_{j}\)</span> belong to the same trajectory and <span class="math inline">\(m_{ij} = 0\)</span> otherwise. Matrix <span class="math inline">\(\mathbf{D}_{N}\)</span> can be transformed into <span class="math inline">\(\mathbf{D}^{s}_{N}\)</span>, so that trajectories are smoothed by: (1) Defining a model projection matrix <span class="math inline">\(\mathbf{H} =\mathbf{M}\cdot (\mathbf{M}^{t}\cdot \mathbf{M})^{-1}\cdot \mathbf{M}^{t}\)</span>; (2) Calculating the smoothed Gower matrix <span class="math inline">\(\mathbf{K} = [K_{ij}] = \mathbf{H}^{t}\cdot \mathbf{G}_{DN}\cdot \mathbf{H}\)</span>; (3) Back-transforming <span class="math inline">\(\mathbf{K}\)</span> to a distance matrix <span class="math inline">\(\mathbf{D}^{s}_{N} = [d^{s}]\)</span> where <span class="math inline">\(d^{s}_{ij} = (K_{ii} - 2\cdot K_{ij} + K_{jj})^{1/2}\)</span>.</p>
+
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:transforming"></span>
+<img src="ecotrajbook_files/figure-html/transforming-1.png" alt="Illustration of the effect of transforming trajectories using the Harper data set of forest dynamics used in De Cáceres et al. (2019). Original (untransformed) trajectories are shown in panel (a). Panel (b) shows the effect of centering (i.e. shifting trajectories so that trajectory centers align). Panel (c) shows the effect of applying a temporal smoothing." width="100%" />
+<p class="caption">
+Figure 7.1: Illustration of the effect of transforming trajectories using the Harper data set of forest dynamics used in <span class="citation">De Cáceres et al. (<a href="#ref-DeCaceres2019">2019</a>)</span>. Original (untransformed) trajectories are shown in panel (a). Panel (b) shows the effect of centering (i.e. shifting trajectories so that trajectory centers align). Panel (c) shows the effect of applying a temporal smoothing.
+</p>
+</div>
+</div>
+
+</div>
+<h3>References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0" line-spacing="2">
+<div id="ref-Anderson2017" class="csl-entry">
+Anderson, M. J. 2017. Permutational <span>Multivariate</span> <span>Analysis</span> of <span>Variance</span> <span>(PERMANOVA)</span>. Wiley StatsRef: Statistics Reference Online:1–15.
+</div>
+<div id="ref-DeCaceres2019" class="csl-entry">
+De Cáceres, M., L. Coll, P. Legendre, R. B. Allen, S. K. Wiser, M.-J. Fortin, R. Condit, and S. Hubbell. 2019. Trajectory analysis in community ecology. Ecological Monographs 89:e01350.
+</div>
+<div id="ref-Gower1966" class="csl-entry">
+Gower, J. C. 1966. Some distance properties of latent root and vector methods used in multivariate analysis. Biometrika 53:325–338.
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="comparing-across-spaces.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="graphical-representations.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["ecotrajbook.pdf"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

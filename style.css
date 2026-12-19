@@ -1,0 +1,18 @@
+/* Boxes */
+.etabox {
+  margin: 1.8em 0;
+  padding: 0 1.2em 0.6em;
+  border: 1px solid #2f6f73;
+  border-radius: 4px;
+  background: #f3f8f8;
+  color: #333;
+}
+.etabox-title {
+  margin: 0 -1.2em 1em;
+  padding: 0.5em 1.2em;
+  background: #2f6f73;
+  color: #fff;
+  font-weight: bold;
+}
+.etabox-title p { margin: 0 !important; }
+.etabox .math.display { overflow-x: auto; }

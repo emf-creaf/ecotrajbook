@@ -1,0 +1,9 @@
+# Introduction {#introduction}
+
+[Multivariate temporal observations in ecology and available frameworks for its analysis]
+
+[Community trajectory analysis, its applications to different target ecological entities, its extensions and derived frameworks]
+
+[The need to bring all these developments into a single framework, while updating definitions so that applications beyond community ecology are more easily identified.]
+
+Aim: Review original metrics and extensions, bringing them to a common conceptual and methodological framework. Provide a comprehensive view of the different metrics and their ecological interpretation. We do so by presenting the key conceptual elements and ecological interpretation in the main text, while presenting formal definitions and mathematical details in boxes. Review the contexts of application explored so far.

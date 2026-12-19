@@ -1,0 +1,94 @@
+# Characterizing trajectories {#characterizing-trajectories}
+
+<!-- COMMENT (unknown author, 2025-04-21) on "Consecutive net change values within a triplet of ... (Sturbois et al. 2021b).": In my opinion Martina has explored this much more in depth, through her study of resilience which, nonetheless, should be kept separated from ETA. I prefer to leave this part to her. -->
+
+<!-- COMMENT (unknown author, 2025-04-21) on "measures the fraction of the trajectory path that finally ... change of the trajectory": Anthony: As said during our meeting, that may need some simulations to look for the respective behavior of both metrics -->
+
+ETA is often used to quantify the *magnitude* of temporal changes in the state of a target ecological entity (see details in [Box 3](#box-changes-in-state)). Segment/trajectory *length* or *speed* metrics are meant to quantify the amount and speed of temporal state changes. Therefore, they are useful to determine, for example, which entity is evolving faster than others or to identify periods of faster changes within the dynamics of a single entity. Other metrics measure the *net change* between a given state and the initial state of the trajectory, which is taken as reference [@Philippi1998; @Bagchi2017; @Sturbois2021b]. Consecutive net change values within a triplet of ecological states can be used to quantify recovery or departing trajectory patterns [@Sturbois2021b]. When net change is divided by the trajectory path length, one obtains the *net change ratio*, which measures the fraction of the trajectory path that finally contributes to the net change of the trajectory [@Sturbois2021b]. The total amount of *temporal variation* contained in the trajectory can be assessed using the sum of squares of the matrix containing the distances between trajectory states, which once divided by $n - 1$ provides an unbiased variance estimator that can be compared across trajectories [@Legendre2013]. Moreover, the same approach allows estimating the absolute (in sum of squares) and relative contribution of each individual observation to the overall temporal variation of the trajectory [@Legendre2014].
+
+::::: {#box-changes-in-state .etabox data-latex=""}
+
+::: {.etabox-title data-latex=""}
+Box 3. Characterizing changes in state
+:::
+
+Let $\mathbf{D} = [d]$ be a $n \times n$ squared distance matrix containing the dissimilarity values between pairs of ecological states in a given trajectory $\mathbf{T}$ of size $n$.
+
+*Segment length* ($L(\mathbf{s})$) – The length of a segment $s$ is given by the distance between its two endpoints in space, i.e. $L(\mathbf{s}) = d(\mathbf{x}_{\mathrm{start}}, \mathbf{x}_{\mathrm{end}})$.
+
+*Total path length* ($L(\mathbf{T})$) – The total path length of a trajectory $\mathbf{T}$ of size $n$ is the sum of the lengths of its directed segments:
+
+$$L(\mathbf{T}) = \sum_{i=1}^{n-1} L(\mathbf{s}_i)$$
+
+*Segment speed* ($S(\mathbf{s})$) – When associated to explicit time coordinates $t_{\mathrm{start}}$ and $t_{\mathrm{end}}$, the speed of change of a directed segment $s$ is defined as the length divided by its duration, i.e. $S(\mathbf{s}) = L(\mathbf{s})/(t_{\mathrm{start}} - t_{\mathrm{end}})$.
+
+*Trajectory speed* ($S(\mathbf{T})$) – The speed of change in trajectory $\mathbf{T}$ of size $n$ is estimated as the total path length divided by its duration, i.e. $S(\mathbf{T}) = L(\mathbf{T})/(t_{n} - t_{1})$.
+
+*Net change* [$\mathit{NC}$\; @Sturbois2021b] – For any state $\mathbf{x}_{i}$ of a trajectory $\mathbf{T}$, the net change is defined as the distance with respect to the initial (reference) state $\mathbf{x}_{1}$, i.e. $\mathit{NC}(\mathbf{x}_{i}) = d(\mathbf{x}_{i}, \mathbf{x}_{1})$.
+
+<!-- COMMENT (unknown author, 2025-04-21) on "Recovering or Departing Trajectory (RDT; Sturbois et al. ... initial state, RDT<0).": In the discussion we should ackowledge Martina’s framework, without presenting it as part of ETA. -->
+
+*Recovering or Departing Trajectory* [$\mathit{RDT}$\; @Sturbois2021b]: Let us now consider a $\{\mathbf{x}_{1}, \mathbf{x}_{j}, \mathbf{x}_{k}\}$ triplet where the first element corresponds to the baseline state ($t_{1}< t_{j} < t_{k}$). The net change of $\{\mathbf{x}_{k}\}$, $\mathit{NC}(\mathbf{x}_{k}) = d(\mathbf{x}_{1}, \mathbf{x}_{k})$ can be subtracted from the net change of $\{\mathbf{x}_{j}\}$, $\mathit{NC}(\mathbf{x}_{j})= d(\mathbf{x}_{1}, \mathbf{x}_{j})$ for the calculation of $\mathit{RDT}= d(\mathbf{x}_{1}, \mathbf{x}_{j}) - d(\mathbf{x}_{1}, \mathbf{x}_{k})$. $\mathit{RDT}$ qualify dynamics with respect to the initial state as recovering (i.e. return to the initial state, $\mathit{RDT} > 0$) or departing (i.e. increasing distance from the initial state, $\mathit{RDT}<0$).
+
+*Net change ratio* [$\mathit{NCR}$\; @Sturbois2021b] – The net change ratio of a trajectory $\mathbf{T}$ is defined as the ratio between the overall net trajectory change and the trajectory path length, i.e. $\mathit{NCR}(\mathbf{T}) = \mathit{NC}(\mathbf{x}_{n})/L(\mathbf{T})$. $\mathit{NCR}$ is complementary to $\mathit{DIR}$ (see [Box 4](#box-changes-in-direction)).
+
+*Trajectory internal sum of squares* ($\mathit{SS}(\mathbf{T})$) – The sum of squares of the internal variation in the ecological states that conform trajectory $\mathbf{T}$ is obtained from $\mathbf{D}$ using:
+
+$$\mathit{SS}(\mathbf{T}) = \frac{1}{n} \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} d_{ij}^2$$
+
+*Trajectory internal variation* ($\mathit{Var}(\mathbf{T})$) – An unbiased estimator of the internal variance in the ecological states that conform trajectory $\mathbf{T}$ is $\mathit{Var}(\mathbf{T})= \mathit{SS}(\mathbf{T}) / (n - 1)$.
+
+*Contribution of individual states to internal variation* – Let $\mathbf{G}_{D}$ be a Gower-centered matrix obtained from matrix $\mathbf{D}$ [@Gower1966]. The *absolute* (sum of squares) and *relative* contributions of individual ecological states to the temporal variation in trajectory $\mathbf{T}$ are found using $\mathrm{diag}(\mathbf{G}_{D})$ and $\mathrm{diag}(\mathbf{G}_{D})/\mathit{SS}(\mathbf{T})$, respectively.
+
+(ref:cap-changes-in-state) Illustration of ETA metrics focusing on temporal changes in state.
+
+```{r changes-in-state, fig.cap="(ref:cap-changes-in-state)", fig.width=8, fig.height=4}
+eta_panels(
+  placeholder("Length, speed, and net change"),
+  placeholder("VAR and absolute contribution (squared distance to the centroid) of a particular state")
+)
+```
+
+:::::
+
+While the former metrics focus on the *magnitude* temporal changes in ecological state, a second group of metrics focus on quantifying changes in the *direction* (i.e. the nature) of ecological dynamics (see [Box 4](#box-changes-in-direction)). Even though angles can be assessed between any pair of directed segments, the change of direction between *consecutive* directed segments of a trajectory is most often of interest to identify abrupt dynamics [@Matthews2013; @Toumi2023]. 0º values indicate that the three states are completely aligned and there is no change in direction; whereas 180º values indicate that the two vectors are aligned but they are opposite in sense (i.e. origins and endpoints are at opposite ends leading to reversed vectors). It may also be of interest to study angles with respect to an initial state, or with respect to two ordination arbitrary axes after they have been interpreted ecologically [@Sturbois2021b]. Finally, one may evaluate the overall trajectory directionality (i.e. the degree to which the community is consistently following a particular direction in $\Omega_{0}$), which may be useful, for example, to distinguish between entities subjected to stabilizing (non-directional) environmental forces from those influenced by directional ones such as progressive climate changes [@DeCaceres2019]. The cyclical analogue of directionality is cycle convexity, which is an indication of the complexity of cyclical dynamics (Djeghri et al. *under review*).
+
+::::: {#box-changes-in-direction .etabox data-latex=""}
+
+::: {.etabox-title data-latex=""}
+Box 4. Characterizing changes in direction
+:::
+
+<!-- COMMENT (unknown author, 2025-04-15) on "Box 4. Characterizing changes in direction": A figure reelaborated from Anthony’s 2021 paper could be useful to illustrate the different angles, at the bottom of this box. Not sure if we need to illustrate directionality or convexity -->
+
+Let $\{\mathbf{x}_{i}, \mathbf{x}_{j}, \mathbf{x}_{k}\}$ be a triplet of ecological states of a trajectory $\mathbf{T}$ that are ordered in time (i.e., $t_{i} < t_{j} < t_{k}$). Let $\{d(\mathbf{x}_{i}, \mathbf{x}_{j}), d(\mathbf{x}_{i}, \mathbf{x}_{k}), d(\mathbf{x}_{j}, \mathbf{x}_{k})\}$ the set of distances between those states, taken from matrix $\mathbf{D}$.
+
+*Angle between segments* ($\theta$) – If the set of distances $\{d(\mathbf{x}_{i}, \mathbf{x}_{j}), d(\mathbf{x}_{i}, \mathbf{x}_{k}), d(\mathbf{x}_{j}, \mathbf{x}_{k})\}$ fulfills the triangle inequality, then angles can be measured on the Euclidean plane that contains the three states. The angle $0^\circ \le \theta(\mathbf{x}_{i}, \mathbf{x}_{j}, \mathbf{x}_{k}) \le 180^\circ$ is defined as the change in direction of vector $\mathbf{x}_{j}-\mathbf{x}_{k}$ with respect to vector $\mathbf{x}_{i}-\mathbf{x}_{j}$ in this plane.
+
+*Angle with respect to initial state* [$\omega$\; @Sturbois2021b] – If we take the initial state $x_{1}$ as reference, then we can explore the direction of changes with respect to $\mathbf{x}_{1}$ by defining, for any vector $\mathbf{x}_{j}-\mathbf{x}_{k}$ the angle $\omega(\mathbf{x}_{j}, \mathbf{x}_{k}) = \theta(\mathbf{x}_{1}, \mathbf{x}_{j}, \mathbf{x}_{k})$.
+
+*Angle with respect to 2D arbitrary axes* [$\alpha$\; @Sturbois2021b] – Let $\mathbf{x}_{i}$ and $\mathbf{x}_{j}$ be here the explicit coordinate vectors (ecological states) corresponding to observations $o_{i}$ and $o_{j}$ on the plane made by two chosen axes of an ordination diagram. We conventionally define $\alpha(\mathbf{x}_{i}, \mathbf{x}_{j})$ as the angle between a vector aligned with second axis and vector $\mathbf{x}_{i}-\mathbf{x}_{j}$.
+
+*Trajectory directionality* ($\mathit{DIR}$) – Let $\theta_{ijk}= \theta(\mathbf{x}_{i}, \mathbf{x}_{j}, \mathbf{x}_{k})$ and $w_{ijk} = d(\mathbf{x}_{i}, \mathbf{x}_{j}) + d(\mathbf{x}_{j}, \mathbf{x}_{k})$ be defined for all ordered triplets of states in trajectory $\mathbf{T}$. The overall directionality of trajectory $\mathbf{T}$ is then defined as [@DeCaceres2019]:
+
+$$\mathit{DIR}(\mathbf{T}) = \frac{\sum w_{ijk} \cdot ((180-\theta_{ijk})/180)}{\sum w_{ijk}},$$
+
+where summation is over all possible triplets.
+
+<!-- COMMENT (unknown author, 2025-04-15) on "Let C be a cycle and Ɵi = Ɵ(xi-1, xi, xi+1) be the angle ... et al. under review).": @Nico. Revise and add limits of summation. -->
+
+*Cycle convexity* ($\mathit{CONV}$) – Let $\mathbf{C}$ be a cycle and $\theta_{i} = \theta(\mathbf{x}_{i-1}, \mathbf{x}_{i}, \mathbf{x}_{i+1})$ be the angle centered around state $\mathbf{x}_{i}$. The convexity of $\mathbf{C}$ is defined as $\mathit{CONV}(\mathbf{C}) = 360 / \sum \theta_i$ (Djeghri et al. *under review*).
+
+(ref:cap-angles) Illustration of the different kinds of angles that can be measured in ETA [adapted from @Sturbois2021b].
+
+```{r angles, fig.cap="(ref:cap-angles)", fig.width=9, fig.height=3.4}
+eta_panels(
+  "images/angles-a.png",
+  "images/angles-b.png",
+  "images/angles-c.png"
+)
+```
+
+:::::
+
+Any metric applying to trajectories can also be applied to trajectory subsets. This means that properties like trajectory speed, directionality or variability can be calculated on sub-trajectories and trajectory sections defined using *moving windows* of equal number of samples or equal duration [@DeLaCasa2025] or any period of interest considered relevant for a given question. This is very useful, for example, to determine periods in the temporal data that correspond to higher/lower degree of dynamism or to a large/lower degree of directionality.

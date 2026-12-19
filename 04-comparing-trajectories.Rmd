@@ -1,0 +1,96 @@
+# Comparing trajectories {#comparing-trajectories}
+
+<!-- COMMENT (unknown author, 2025-05-21) on "4. Comparing trajectories": This can be combined with moving windows as well, to detect periods of convergence or coordination. -->
+
+While one can compare ecological trajectories by evaluating metrics presented in the previous section on each of them, we review in this section the ETA metrics that are specifically designed to either compare the state of a target entity with a reference trajectory, or compare a pair of trajectories.
+
+## Comparing the state of a target entity with a reference trajectory {#state-vs-reference}
+
+The orthogonal projection of the ecological state of a target entity onto a reference trajectory provides relevant information regarding the dynamics of the target entity (see mathematical details in [Box 5](#box-state-vs-reference)). Firstly, assessing the *rejection distance* (i.e. the distance between the state and its orthogonal projection on the reference trajectory) is ecologically relevant because, if this distance is small enough, the future dynamics of the target entity could follow the reference trajectory [@Sturbois2023]. Secondly, knowing the *relative position* of the projected state along the reference trajectory allows the assessment of how far the state of target entity is along a given pathway known to occur under a particular model of dynamics. Thirdly, comparing the time associated to the observation of the target entity with the time associated to the projected state on the reference trajectory allows determining temporal advances or delays in ecological states, which are here referred to as *trajectory time shifts*. Time shifts are particularly relevant in the case of cyclical ecological trajectories because they can be understood as multivariate analogues of univariate phenological shifts (Djeghri et al. *under review*).
+
+::::: {#box-state-vs-reference .etabox data-latex=""}
+
+::: {.etabox-title data-latex=""}
+Box 5. Comparing a target state with a reference trajectory
+:::
+
+<!-- COMMENT (unknown author, 2025-04-15) on "Box 5. Comparing a target state with a reference trajectory": We could include, at the bottom of this box, a figure with two panels: / A) one for the comparison (projection, rejection distance, relative position, time shift) in “regular” (non-cyclical) trajectories / B) the same for cycles, as in Nico’s paper (with permission :-) -->
+
+Let $\mathbf{y}$ be an arbitrary target ecological state corresponding to time $t_{y}$, and let $\mathbf{s}_{i} = \{\mathbf{x}_{i}, \mathbf{x}_{i+1}\}$ be the $i^{\mathrm{th}}$ directed segment, corresponding to times $t_{i}$ and $t_{i+1}$, of a reference trajectory $\mathbf{T}$. Let $\mathit{proj}(\mathbf{y}, \mathbf{s}_{i})$ be the orthogonal projection of $\mathbf{y}$ onto $\mathbf{s}_{i}$. Assuming that the triplet $\{d(\mathbf{y}, \mathbf{x}_{i}), d(\mathbf{y}, \mathbf{x}_{i+1}), d(\mathbf{x}_{i}, \mathbf{x}_{i+1})\}$ fulfills the triangle inequality one can calculate $d(\mathbf{x}, \mathit{proj}(\mathbf{y}, \mathbf{s}_{i}))$, $d(\mathbf{x}_{i}, \mathit{proj}(\mathbf{y}, \mathbf{s}_{i}))$ and $d(\mathbf{x}_{i+1}, \mathit{proj}(\mathbf{y}, \mathbf{s}_{i}))$.
+
+*Rejection distance* – The distance between the target state $\mathbf{y}$ and its projection on $\mathbf{s}_{i}$, $d(\mathbf{y}, \mathit{proj}(\mathbf{y}, \mathbf{s}_{i}))$.
+
+*Relative position* ($R$) – The *relative position* ($0 \le R \le 1$) of the orthogonal projection of $\mathbf{y}$ on segment $\mathbf{s}_{i}$ and on the reference trajectory $\mathbf{T}$ are defined, respectively, as [@DeCaceres2019]:
+
+$$R(\mathbf{y},\mathbf{s}_i) = \frac{d(\mathbf{x}_i,\mathit{proj}(\mathbf{y},\mathbf{s}_i))}{L(\mathbf{s}_i)} \quad \text{and} \quad R(\mathbf{y},\mathbf{T}) = \frac{d(\mathbf{x}_i,\mathit{proj}(\mathbf{y},\mathbf{s}_i)) + \sum_{k=1}^{i-1} L(\mathbf{s}_k)}{L(\mathbf{T})}.$$
+
+*Trajectory time shift* – A trajectory time shift measures temporal advances or delays in the observation of target ecological state $\mathbf{y}$ (which occurred in time $t_{y}$) with respect to its observation in a reference trajectory $\mathbf{T}$. Let $t_{\mathrm{proj}} = t_{i} + (t_{i+1} - t_{i}) \cdot R(\mathbf{y}, \mathbf{s}_{i})$ be the time in $\mathbf{T}$ corresponding to the orthogonal projection of $\mathbf{y}$ onto $\mathbf{s}_{i}$. Then the trajectory time shift is defined as the advancement or delay, in time units, calculated using $\Delta_{t} = t_{\mathrm{proj}} - t_{y}$. Negative (resp. positive) values of $\Delta_{t}$ indicate that the target state $\mathbf{y}$ (actually its closest analogue, i.e. the projection) occurred earlier (resp. later) in the reference trajectory $\mathbf{T}$. Let $\mathbf{x}_{\mathrm{ref}}$ be a state of reference, belonging to the pathway of trajectory $\mathbf{T}$, such that $t_{\mathrm{ref}} = t_{y}$. The trajectory time shift in units of relative position is $\Delta_{R} = R(\mathbf{y}, \mathbf{T}) - R(\mathbf{x}_{\mathrm{ref}}, \mathbf{T})$.
+
+*Cycle time shift* – A cycle time shift measures temporal advances or delays in a target ecological state with respect to a reference cycle (Djeghri et al. *under review*). Let $\mathbf{y}$ now be a target ecological state belonging to cycle $\mathbf{C}_{\mathbf{y}}$ and associated with time $t_{y}$ and date $\textit{đ}_{y}$. Let $\mathbf{x}_{\mathrm{ref}}$ be an ecological state belonging to the path of cycle $\mathbf{C}_{\mathrm{ref}}$, associated with time $t_{\mathrm{ref}}$ and such that $\textit{đ}_{\mathrm{ref}} = \textit{đ}_{y}$. Let $\mathbf{s}_{i}$ now be the directed segment of $\mathbf{C}_{\mathrm{ref}}$ onto which the orthogonal projection of $\mathbf{y}$ falls. Then $t_{\mathrm{proj}} = t_{i} + (t_{i+1} - t_{i}) \cdot R(\mathbf{y}, \mathbf{s}_{i})$ will be the time corresponding to the orthogonal projection of $\mathbf{y}$ onto $\mathbf{s}_{i}$ and the cycle time shift is, in time units, calculated using $\Delta_{t} = t_{\mathrm{proj}} - t_{\mathrm{ref}}$. The corresponding shift in units of relative position is $\Delta_{R} = R(\mathbf{y}, \mathbf{C}_{\mathrm{ref}}) - R(\mathbf{x}_{\mathrm{ref}}, \mathbf{C}_{\mathrm{ref}})$.
+
+(ref:cap-state-vs-reference) Illustration of metrics related to the comparison of a target state and a reference trajectory for non-cyclical (a) and cyclical (b) geometries.
+
+```{r state-vs-reference, fig.cap="(ref:cap-state-vs-reference)", fig.width=8, fig.height=4}
+eta_panels(
+  placeholder("Non-cyclical trajectories"),
+  "images/state-vs-reference-b.png"
+)
+```
+
+:::::
+
+## Comparing a pair of trajectories {#pair-of-trajectories}
+
+ETA includes two main ways to compare a pair of trajectories: the analysis of their convergence/divergence or the estimation of dissimilarity in dynamics. The study of the convergence or divergence between a pair of trajectories can be done in different ways, corresponding to different ecological questions (see details in [Box 6](#box-pair-of-trajectories)). If the trajectories are synchronous (i.e., their observations where done at the same times), one can analyze the sequence of distances between consecutive observations and address the question of whether the states of the two trajectories become closer/farther over time using a statistical test. Note that this test can be straightforwardly generalized to multiple trajectories. If the two trajectories are not synchronous, one can analyze the sequence of rejection distances between each state of the first trajectory (taken as target) and the second trajectory (taken as reference). In this case, the question addressed is whether the states of the target trajectory become closer/farther to the reference trajectory over time [@DeCaceres2019].
+
+Calculating the dissimilarity between a pair of trajectories allows quantifying the resemblance in dynamics of the corresponding pair of ecological entities. There are multiple ways of assessing the dissimilarity in dynamics [@Clarke2006; @Besse2016; @DeCaceres2019]. Those recommended in ETA are mathematically described in [Box 6](#box-pair-of-trajectories). If the two trajectories to be compared are synchronous, a straightforward way is to calculate the average (across surveys) of the dissimilarity between the ecological states of the two trajectories. For the non-synchronous case, @DeCaceres2019 introduced the *directed segment path distance*, which has the advantage of taking into account differences in *position*, *shape* and *direction*. Here we introduce *time-sensitive path distance*, a new dissimilarity coefficient that allows, in addition, accounting for differences in *speed* in the assessment of trajectory resemblance. This new coefficient reduces to the above-mentioned average of dissimilarity between states across surveys when the two trajectories are synchronous.
+
+::::: {#box-pair-of-trajectories .etabox data-latex=""}
+
+::: {.etabox-title data-latex=""}
+Box 6. Comparing a pair of trajectories
+:::
+
+Let $\mathbf{T}_{1} = \{(\mathbf{x}_{11}, t_{11}), (\mathbf{x}_{12}, t_{12}), \ldots , (\mathbf{x}_{1n}, t_{1n})\}$ and $\mathbf{T}_{2} = \{(\mathbf{x}_{21}, t_{21}), (\mathbf{x}_{22}, t_{22}), \ldots , (\mathbf{x}_{2m}, t_{2m})\}$ be two ecological trajectories of sizes $n$ and $m$, respectively, to be compared; and let $d(\mathbf{x}_{1i}, \mathbf{x}_{2j})$ be the distance in the multidimensional space $\Omega_{0}$ between the $i^{\mathrm{th}}$ ecological state of $\mathbf{T}_{1}$ and the $j^{\mathrm{th}}$ ecological state of $\mathbf{T}_{2}$.
+
+Additionally, let:
+
+- $d_{\mathrm{pt}}(\mathbf{x}, \mathbf{T})$ be the distance from an arbitrary *point* (state) $\mathbf{x}$ to an arbitrary *trajectory* $\mathbf{T}$ of size $n$, defined as the minimum distance between $\mathbf{x}$ and the $n - 1$ segments of $\mathbf{T}$ [@Besse2016].
+
+- $d_{\mathrm{st}}(\mathbf{s}, \mathbf{T})$ be the distance between an arbitrary *directed* *segment* $\mathbf{s}$ and an arbitrary *trajectory* $\mathbf{T}$, defined as the minimum distance between $\mathbf{s}$ and each of the $n - 1$ segments of $\mathbf{T}$ [@DeCaceres2019].
+
+- $d_{\mathrm{ot}}(\mathbf{o}, \mathbf{T})$ be the distance between an arbitrary *observation* $\mathbf{o} = \{\mathbf{x}, t\}$ and an arbitrary *trajectory* $\mathbf{T}$, calculated as the distance between the observation’s state $\mathbf{x}$ and the point in the path of $\mathbf{T}$ corresponding to the observation’s time $t$, which may need to be interpolated if $t$ does not correspond to any value in $\{t_{1}, t_{2}, \ldots , t_{n}\}$.
+
+Given the previous definitions, the following metrics can be defined:
+
+<!-- COMMENT (unknown author, 2025-04-15) on "Trajectory convergence/divergence – The analysis of ... Cáceres et al. 2019):": We could repeat the diagram of De Cáceres et al (2019) but perhaps is not possible -->
+
+*Trajectory convergence/divergence* – The analysis of convergence/divergence can be performed in two ways [@DeCaceres2019]:
+
+1. If the two trajectories are synchronous (i.e. if $n = m$ and $t_{11} = t_{21}$, $t_{12} = t_{22}$, …, $t_{1n} = t_{2m}$), one can analyze the sequence of $n$ distances comparing synchronous states (i.e. $\{d(\mathbf{x}_{11}, \mathbf{x}_{21}), d(\mathbf{x}_{12}, \mathbf{x}_{22}), \ldots , d(\mathbf{x}_{1n}, \mathbf{x}_{2n})\}$). This test can be generalized to analyze the convergence/divergence of a set of trajectories, by replacing the sequence of $n$ distances by a sequence of $n$ values of sum of squares corresponding to synchronous observations.
+
+2. More generally, one can analyze the sequence of distances between each $\mathbf{T}_{1}$ state and trajectory $\mathbf{T}_{2}$ (i.e., $\{d_{\mathrm{pt}}(\mathbf{x}_{11}, \mathbf{T}_{2}), d_{\mathrm{pt}}(\mathbf{x}_{12}, \mathbf{T}_{2}), \ldots , d_{\mathrm{pt}}(\mathbf{x}_{1n}, \mathbf{T}_{2})\}$). This implies an asymmetric convergence/divergence analysis where $\mathbf{T}_{1}$ is taken as target and $\mathbf{T}_{2}$ is taken as reference.
+
+<!-- COMMENT (unknown author, 2025-04-15) on "Below we present three additional metrics that are ... trajectories.": There is one new vignette that could be provided as SI -->
+
+*Trajectory dissimilarity* ($d_{T}$) – Let $d_{T}$ be an appropriate coefficient to assess the dissimilarity between $\mathbf{T}_{1}$ and $\mathbf{T}_{2}$. If $\mathbf{T}_{1}$ and $\mathbf{T}_{2}$ are synchronous (i.e. if $n = m$ and $t_{11} = t_{21}$, $t_{12} = t_{22}$, …, $t_{1n} = t_{2m}$), $d_{T}$ can be naturally defined as the average distance between synchronous states (i.e. the average of $d(\mathbf{x}_{11}, \mathbf{x}_{21})$, $d(\mathbf{x}_{12}, \mathbf{x}_{22})$, …, $d(\mathbf{x}_{1n}, \mathbf{x}_{2m})$). Below we present three additional metrics that are indicated to evaluate the dissimilarity between two non-synchronous trajectories.
+
+1. *Segment path distance* [$d_{\mathrm{SP}}$\; @Besse2016] can be used to evaluate differences in trajectory *position* and *shape:*
+
+   $$d_\mathrm{SP}(\mathbf{T}_1,\mathbf{T}_2) = \frac{1}{n} \sum_{i=1}^{n} d_\mathrm{pt}(\mathbf{x}_{1i},\mathbf{T}_2)$$
+
+2. *Directed segment path distance* [$d_{\mathrm{DSP}}$\; @DeCaceres2019] can be used to evaluate differences in trajectory *position, shape* and *direction*:
+
+   $$d_\mathrm{DSP}(\mathbf{T}_1,\mathbf{T}_2) = \frac{1}{n-1} \sum_{i=1}^{n-1} d_\mathrm{st}(\mathbf{s}_{1i},\mathbf{T}_2)$$
+
+3. *Time-sensitive path distance* ($d_{\mathrm{TSP}}$) can be used to evaluate differences in trajectory *position*, *shape*, *direction* and *speed*:
+
+   $$d_\mathrm{TSP}(\mathbf{T}_1,\mathbf{T}_2) = \frac{1}{n} \sum_{i=1}^{n} d_\mathrm{ot}(\mathbf{o}_{1i},\mathbf{T}_2)$$
+
+If $\mathbf{T}_{1}$ and $\mathbf{T}_{2}$ are synchronous, $d_{\mathrm{TSP}}$ is equivalent to averaging the distance between synchronous states.
+
+All the three coefficients are in general asymmetric (meaning that $d_{T}(\mathbf{T}_{1}, \mathbf{T}_{2}) \ne d_{T}(\mathbf{T}_{2}, \mathbf{T}_{1})$, where $d_{T}$ is one of the three coefficients), but can be easily symmetrized by calculating the average of the two dissimilarity values.
+
+:::::
+
+Note that the calculation of dissimilarity can be applied to whole trajectories as well as to sub-trajectories or trajectory sections. The second case can lead to what could be termed *second-stage trajectory analysis* (analogously to second-stage community analysis [@Clarke2006]). For example, one can calculate the distance matrix $\mathbf{D}_{C}$ between all cycles belonging to one, or several, cyclical ecological trajectories. This matrix defines a cycle state space ($\Omega_{C}$) that, together with the temporal information of their parent trajectory, leads to the definition of new “trajectories” where “observations” correspond to complete cycles. These “second-stage” trajectories can be further analyzed and compared with the same metrics of the ETA framework (Djeghri et al. *under review*).

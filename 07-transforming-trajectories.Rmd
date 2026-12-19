@@ -1,0 +1,35 @@
+# Transforming trajectories {#transforming-trajectories}
+
+ETA allows performing transformations to trajectory data, with the aim to increase the amount of information drawn from analyses. First, the updated framework offers interpolation to estimate ecological states corresponding to unobserved time points. This is specially useful in situations where the target entities have been assessed non-synchronously (or there are missing observations for some trajectories) but synchronous data is required for a given analysis. Second, temporal smoothing of multivariate data can be applied to trajectories with the aim to remove noise and focus on larger-scale temporal trends. It should be noted that temporal smoothing alters most of the ETA metrics and, therefore, its use is recommended for trajectory plots only. Third, centering trajectories can be used to discard the differences between trajectories that are constant in time (i.e. differences in *position*), with the aim to focus on *shape*, *direction* or *speed* [@DeCaceres2019] (removal is complete if $\mathbf{D}$ is metric only). This reduces distances between trajectories, and the ratio of trajectory distances after centering with respect to trajectory distances before centering can be used to describes the proportion of differences in trajectories that are due to ecological dynamics, whereas its complement describes the proportion of differences that are constant in time.
+
+::::: {#box-transforming .etabox data-latex=""}
+
+::: {.etabox-title data-latex=""}
+Box 8. Transforming trajectories
+:::
+
+Let $\{\mathbf{T}_{1}, \mathbf{T}_{2}, \ldots , \mathbf{T}_{r}\}$ be a set of $r$ ecological trajectories and let $n_{1}$, $n_{2}$, …, $n_{r}$ ($n_{i} > 1$) be the size (i.e. number of observations) of each trajectory. Let $\mathbf{D}_{N}$ be a $N\times N$ distance matrix containing pairwise $d$ distances between all states of all trajectories, with $N = n_{1} + n_{2} +\ldots + n_{r}$. Finally, let $\mathbf{G}_{DN}$ be a Gower-centered matrix obtained from matrix $\mathbf{D}_{N}$ [@Gower1966].
+
+*Interpolating trajectories* – Let $t_{1}$, $t_{2}$, …, $t_{n}$ be an ordered set of $n$ times (i.e. $t_{1} < t_{2} < \ldots < t_{n}$) such that $t_{1}$ and $t_{n}$ are comprised in the time interval of all $r$ trajectories. Then, the definition of $\mathbf{T}_{1}$, $\mathbf{T}_{2}$, …, $\mathbf{T}_{r}$ can be transformed using interpolation, such that new observations correspond to $t_{1}$, $t_{2}$, …, $t_{n}$ (and $n_{1} = n_{2} = \ldots = n_{r} = n$).
+
+*Centering trajectories* – Let $\mathbf{M}$ be a model matrix describing the membership of states to the $r$ trajectories and $\mathbf{I}$ be an identity matrix of size $N\times N$. Matrix $\mathbf{D}_{N}$ can be transformed into matrix $\mathbf{D}^{c}_{N}$, so that the differences in trajectory centroids are removed, by [@Anderson2017]: (1) Defining a model projection matrix $\mathbf{H} =\mathbf{M}\cdot (\mathbf{M}^{t}\cdot \mathbf{M})^{-1}\cdot \mathbf{M}^{t}$; (2) Calculating the model residual matrix $\mathbf{R} = [R_{ij}] = (\mathbf{I} - \mathbf{H}^{t})\cdot \mathbf{G}_{DN}\cdot (\mathbf{I} - \mathbf{H})$; (3) Back-transforming $\mathbf{R}$ to a distance matrix $\mathbf{D}^{c}_{N} = [d^{c}]$ where $d^{c}_{ij} = (R_{ii} - 2\cdot R_{ij} + R_{jj})^{1/2}$. Instead of removing differences in centroids, note that $\mathbf{D}_{N}$ can be transformed so that trajectories are shifted differently, for example to have the same initial ecological state.
+
+*Temporal smoothing* – Let $b$ be a kernel scale parameter determining the strength of the smoothing. Now let $\mathbf{M} = [m_{ij}]$ be a $N\times N$ model matrix obtained by applying a Gaussian kernel smoother where:
+
+<!-- COMMENT (unknown author, 2025-04-22) on "Matrix DN can be transformed into DsN, so that trajectories ... (Kii – 2·Kij + Kjj)1/2.": To be revised -->
+
+$$m_{ij} = \exp\left[-\frac{(t_i-t_j)^2}{2 \cdot b^2}\right]$$
+
+if the corresponding observations $\mathbf{o}_{i}$ and $\mathbf{o}_{j}$ belong to the same trajectory and $m_{ij} = 0$ otherwise. Matrix $\mathbf{D}_{N}$ can be transformed into $\mathbf{D}^{s}_{N}$, so that trajectories are smoothed by: (1) Defining a model projection matrix $\mathbf{H} =\mathbf{M}\cdot (\mathbf{M}^{t}\cdot \mathbf{M})^{-1}\cdot \mathbf{M}^{t}$; (2) Calculating the smoothed Gower matrix $\mathbf{K} = [K_{ij}] = \mathbf{H}^{t}\cdot \mathbf{G}_{DN}\cdot \mathbf{H}$; (3) Back-transforming $\mathbf{K}$ to a distance matrix $\mathbf{D}^{s}_{N} = [d^{s}]$ where $d^{s}_{ij} = (K_{ii} - 2\cdot K_{ij} + K_{jj})^{1/2}$.
+
+(ref:cap-transforming) Illustration of the effect of transforming trajectories using the Harper data set of forest dynamics used in @DeCaceres2019. Original (untransformed) trajectories are shown in panel (a). Panel (b) shows the effect of centering (i.e. shifting trajectories so that trajectory centers align). Panel (c) shows the effect of applying a temporal smoothing.
+
+```{r transforming, fig.cap="(ref:cap-transforming)", fig.width=9, fig.height=3.4}
+eta_panels(
+  "images/transforming-a.png",
+  "images/transforming-b.png",
+  "images/transforming-c.png"
+)
+```
+
+:::::

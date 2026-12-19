@@ -1,0 +1,40 @@
+# Variation in ecological dynamics {#variation-in-dynamics}
+
+::::: {#box-variation .etabox data-latex=""}
+
+::: {.etabox-title data-latex=""}
+Box 7. Variation in ecological dynamics
+:::
+
+Let $\{\mathbf{T}_{1}, \mathbf{T}_{2}, \ldots , \mathbf{T}_{r}\}$ be a set of $r$ ecological trajectories and let $n_{1}$, $n_{2}$, …, $n_{r}$ ($n_{i} > 1$) be the size (i.e. number of observations) of each trajectory. Let now $\mathbf{D}_{T} = [d_{T}]$ be an $r \times r$ symmetric squared matrix of dissimilarity values between pairs of trajectories obtained using a suitable coefficient $d_{T}$ (see [Box 4](#box-changes-in-direction)).
+
+*Trajectory space* ($\Omega_{T}$) – Multidimensional space of trajectory resemblance, defined by the matrix $\mathbf{D}_{T}$.
+
+*Sum of squares of ecological dynamics* ($\mathit{SS}_{\mathrm{ED}}$) – The sum of squares of the variation in ecological dynamics is obtained from $\mathbf{D}_{T}$ using:
+
+$$\mathit{SS}_\mathrm{ED} = \frac{1}{n} \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} d_{T,ij}^2$$
+
+*Variation in ecological dynamics* ($\mathit{VAR}_{\mathrm{ED}}$) and *dynamic beta diversity* ($\mathit{dBD}$) – The variation in ecological dynamics of the whole data set is obtained using $\mathit{Var}_{\mathrm{ED}} = \mathit{SS}_{\mathrm{ED}} / (n - 1)$. If $\Omega_{0}$ is a space of species composition and $\mathbf{T}_{1}$, $\mathbf{T}_{2}$, …, $\mathbf{T}_{r}$ correspond to $r$ spatial units that have been sampled synchronously, $\mathit{VAR}_{\mathrm{ED}}$ can then be interpreted as a measure of the spatial variation in ecological dynamics or *dynamic beta diversity* ($\mathit{dBD}$).
+
+*Local contributions to dynamic beta diversity* ($\mathit{LCdBD}$) – Let $\mathbf{G}_{DT}$ be a Gower-centered matrix obtained from matrix $\mathbf{D}_{\mathbf{T}}$ [@Gower1966]. If $\Omega_{0}$ is a space of species composition and $\mathbf{T}_{1}$, $\mathbf{T}_{2}$, …, $\mathbf{T}_{r}$ correspond to $r$ spatial units that have been sampled synchronously, the local contributions of individual spatial units to dynamic beta diversity are defined as $\mathit{LCdBD} = \mathrm{diag}(\mathbf{G}_{DT})/\mathit{SS}_{\mathrm{ED}}$. Otherwise, the same statistics can be calculated but they can only be interpreted as the relative contribution of individual trajectories to $\mathit{VAR}_{\mathrm{ED}}$.
+
+*Ecological dynamic regime* ($\mathbf{R}$) – Region in the trajectory space ($\Omega_{T}$) defined by a set of $m$ ecological trajectories ($m \le r$) with more similar geometrical patterns between each other than with any other trajectory in the same multidimensional space [@SanchezPinillos2023].
+
+*Representative trajectory* – An ecological trajectory representing the main dynamical patterns in a dynamic regime and summarizing its geometric characteristics [@SanchezPinillos2023].
+
+*Dynamic regime dissimilarity* ($d_{R}$) – Let $\mathbf{R}_1 = \{\mathbf{T}_{1j}\}_{j=1}^{m_1}$ and $\mathbf{R}_2 = \{\mathbf{T}_{2j}\}_{j=1}^{m_2}$ be two dynamic regimes with $m_{1}$ and $m_{2}$ trajectories, respectively. The dynamic regime dissimilarity between $\mathbf{R}_{1}$ and $\mathbf{R}_{2}$ is defined as [@SanchezPinillos2023]:
+
+$$d_R(\mathbf{R}_1,\mathbf{R}_2) = \frac{1}{m_1} \sum_{i=1}^{m_1} \min_j \{d_T(\mathbf{T}_{1i},\mathbf{T}_{2j})\}_{j=1}^{m_2}$$
+
+Like some coefficients of dissimilarity between trajectories, $d_{R}$ is generally asymmetric but can be symmetrized. For a given set of $e$ dynamic regimes, we may construct an $e\times e$ squared matrix ($\mathbf{D}_{R}$) containing the dissimilarities between each pair of EDRs [@SanchezPinillos2023].
+
+(ref:cap-trajectory-space) Illustration of the relationship between trajectories in the state space ($\Omega_{0}$; left panel) and in the trajectory space ($\Omega_{T}$; right panel), the second allowing the estimation of variation in ecological dynamics or the definition (via clustering) of dynamic regimes.
+
+```{r trajectory-space, fig.cap="(ref:cap-trajectory-space)", fig.width=8, fig.height=4}
+eta_panels(
+  placeholder("Trajectories in the state space"),
+  placeholder("Trajectories in the trajectory space")
+)
+```
+
+:::::

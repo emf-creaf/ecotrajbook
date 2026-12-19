@@ -1,0 +1,10 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.Rbuildignore
+_book/*
+_bookdown_files/*
+medfatebook.log
+_bookdown.yml
+.positai
