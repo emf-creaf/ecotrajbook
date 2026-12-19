@@ -1,5 +1,5 @@
 ---
-title: "Trajectory analysis in ecology: revisiting concepts, metrics and applications"
+title: "Trajectory analysis in ecology: concepts, metrics and applications"
 author: "Miquel De Cáceres, Nicolas Djeghri, Anthony Sturbois, Martina Sánchez-Pinillos, Javier De la Casa, ..."
 site: bookdown::bookdown_site
 documentclass: book
@@ -9,9 +9,9 @@ bibliography: references.bib
 csl: ecology.csl
 link-citations: true
 colorlinks: true
-description: "Review of the concepts, metrics and applications of Ecological Trajectory Analysis (ETA)."
+description: "Concepts, metrics and applications of Ecological Trajectory Analysis (ETA)."
 ---
 
-# Abstract {-}
+# Preface {-}
 
 Ecologists have long been interested in how ecological entities change over time. Addressing questions about ecological dynamics requires ways of representing and comparing the variety of dynamics observed across space. Some years ago, the community trajectory analysis framework was proposed to study the temporal dynamics of ecological communities on the basis of the geometric analysis of their trajectories in the multivariate space of community composition. Since its appearance, the framework has undergone several extensions and has been applied to alternative spaces of analysis beyond those of community ecology, so that the framework should be better called ecological trajectory analysis. Here we first review the formulation and interpretation of the original metrics and published extensions. We also propose some new metrics and integrate all of them, old and new, in a common conceptual and methodological framework. Finally, we also review the contexts of application explored to date with the aim to illustrate its broad applicability.
