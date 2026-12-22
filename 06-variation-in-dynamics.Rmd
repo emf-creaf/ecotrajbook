@@ -3,7 +3,7 @@
 ::::: {#box-variation .etabox data-latex=""}
 
 ::: {.etabox-title data-latex=""}
-Box 7. Variation in ecological dynamics
+Box 8. Variation in ecological dynamics
 :::
 
 Let $\{\mathbf{T}_{1}, \mathbf{T}_{2}, \ldots , \mathbf{T}_{r}\}$ be a set of $r$ ecological trajectories and let $n_{1}$, $n_{2}$, …, $n_{r}$ ($n_{i} > 1$) be the size (i.e. number of observations) of each trajectory. Let now $\mathbf{D}_{T} = [d_{T}]$ be an $r \times r$ symmetric squared matrix of dissimilarity values between pairs of trajectories obtained using a suitable coefficient $d_{T}$ (see [Box 4](#box-changes-in-direction)).

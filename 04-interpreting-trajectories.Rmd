@@ -1,0 +1,46 @@
+# Interpreting trajectories {#interpreting-trajectories}
+
+## Interpretation of ordination axes
+
+## Interpretation with respect to reference points {#reference-points}
+
+The ecological meaning of a given position in $\Omega_{0}$ is often difficult to establish. Ordination diagrams only offer a reduced (and sometimes distorted) representation of $\Omega_{0}$, and the interpretation of their axes relies on correlations with the original features, which may be complex when many features are involved. An alternative, complementary, approach is to relate trajectory states to ecological states of known meaning, which we refer to as *reference points*. Reference points are ecological states that do not belong to any of the trajectories under study, but that are located in the same multivariate space $\Omega_{0}$, so that their dissimilarity to trajectory states can be assessed using the same coefficient $d$. Examples of reference points are the state of undisturbed (reference) and degraded sites in restoration or impact studies, the typical (e.g. centroid) composition of community types or habitats defined in a classification, or target states defined by management objectives. Reference conditions are often better described by a set of ecological states than by a single one, for example when several reference sites have been surveyed to capture the natural variability of undisturbed conditions. In this case, reference points sharing the same meaning can be treated as a *reference group* (i.e. a reference envelope; @Sturbois2023), represented by its centroid.
+
+Comparing trajectory states with reference points allows describing ecological dynamics in terms that are directly meaningful: instead of stating that a target entity moved along the first ordination axis, one can state that it departed from the degraded state and approached reference conditions. The simplest comparison is the dissimilarity between each trajectory state and each reference point (or group centroid), whose temporal sequence indicates whether, and how fast, the target entity is approaching or departing from it (see mathematical details in [Box 5](#box-reference-points)). When several reference points (or groups) are available, these dissimilarities can be summarized in relative terms using *fuzzy memberships*, borrowed from fuzzy C-means clustering [@Bezdek1981], which express the degree to which an ecological state resembles each reference point relative to the others. Since memberships are bounded between 0 and 1 and add up to one for each ecological state, their temporal changes summarize a trajectory as a sequence of shifts in affinity among reference conditions. For example, memberships can be used to determine when a recovering entity becomes more similar to reference conditions than to the degraded state (i.e. membership above 0.5), or to distinguish trajectories that reach reference conditions from those that stall at intermediate states or reverse their dynamics. The same approach can be applied to cyclical trajectories, for example to describe the seasonal alternation of a community between community types.
+
+Importantly, dissimilarities and memberships are computed in $\Omega_{0}$, not in the reduced space of an ordination diagram, so that they are not affected by the distortions of the latter. Nevertheless, reference points can be included in ordination diagrams to facilitate the visual interpretation of trajectories. Two cautionary notes are in order. First, the interpretation obviously depends on the choice of reference points, which should ideally cover the range of ecological conditions relevant for the question at hand. Second, memberships are relative to the set of reference points chosen: an ecological state far from all reference points may still have a high membership to one of them. Hence, memberships should be interpreted together with dissimilarities. The comparison with a single reference envelope can be formalized further to assess the ecological quality of states and trajectories, as explained in the next section.
+
+::::: {#box-reference-points .etabox data-latex=""}
+
+::: {.etabox-title data-latex=""}
+Box 5. Comparing trajectory states with reference points
+:::
+
+Let $\mathbf{x}$ be an ecological state belonging to a trajectory, and let $\mathbf{G}_{1}, \dots, \mathbf{G}_{K}$ be a set of $K$ reference groups located in $\Omega_{0}$, where the $k^{\mathrm{th}}$ group $\mathbf{G}_{k} = \{\mathbf{r}_{k1}, \dots, \mathbf{r}_{kn_{k}}\}$ contains $n_{k} \geq 1$ reference points. A single reference point is simply a group with $n_{k} = 1$.
+
+*Distance to a reference group* – The distance between $\mathbf{x}$ and reference group $\mathbf{G}_{k}$ is defined as the distance between $\mathbf{x}$ and the centroid $\mathbf{c}_{k}$ of the group (for $n_{k} = 1$, $\mathbf{c}_{k} = \mathbf{r}_{k1}$). Since the coordinates of $\mathbf{c}_{k}$ are not explicitly available, its squared distance to $\mathbf{x}$ is calculated from dissimilarities alone [@Anderson2017; @Sturbois2023]:
+
+$$d^{2}(\mathbf{x}, \mathbf{c}_{k}) = \frac{1}{n_{k}}\sum_{i=1}^{n_{k}} d^{2}(\mathbf{x}, \mathbf{r}_{ki}) - V(\mathbf{G}_{k}) \quad \text{with} \quad V(\mathbf{G}_{k}) = \frac{1}{n_{k}^{2}}\sum_{i=1}^{n_{k}-1}\sum_{j=i+1}^{n_{k}} d^{2}(\mathbf{r}_{ki}, \mathbf{r}_{kj}),$$
+
+where $V(\mathbf{G}_{k})$ is the variability of the reference group ($V(\mathbf{G}_{k}) = 0$ for a single reference point). This equality is exact if $d$ is Euclidean. Otherwise, negative values may arise and are set to zero.
+
+*Fuzzy membership* ($u$) – The fuzzy membership of $\mathbf{x}$ to reference group $\mathbf{G}_{k}$ is calculated using the membership equation of fuzzy C-means clustering [@Bezdek1981]:
+
+$$u_{k}(\mathbf{x}) = \left[\sum_{l=1}^{K}\left(\frac{d^{2}(\mathbf{x}, \mathbf{c}_{k})}{d^{2}(\mathbf{x}, \mathbf{c}_{l})}\right)^{1/(m-1)}\right]^{-1},$$
+
+where $m > 1$ is a fuzziness exponent. Memberships fulfill $0 \leq u_{k}(\mathbf{x}) \leq 1$ and $\sum_{k=1}^{K} u_{k}(\mathbf{x}) = 1$. If $\mathbf{x}$ coincides with $\mathbf{c}_{k}$ then $u_{k}(\mathbf{x}) = 1$ (shared equally if it coincides with several centroids). With $m = 2$, memberships are inversely proportional to squared distances. As $m$ approaches one, memberships become crisp (i.e. one for the closest centroid and zero for the others), whereas as $m$ increases they become fuzzier, tending to $1/K$.
+
+*Example* – Fig. \@ref(fig:reference-points)a shows the trajectories of two target entities, A and B, surveyed five times in a two-dimensional Euclidean space, together with a single reference point ("Degraded", located at the origin) and a reference group of four points ("Reference", whose centroid is marked with a cross). For state $\mathbf{x}_{A3} = (2.2, 1.9)$, the squared distances to the four points of "Reference" are 3.17, 6.73, 9.68 and 6.98 (mean 6.64), and the variability of the group is $V = 0.51$, so that $d^{2}(\mathbf{x}_{A3}, \mathbf{c}) = 6.64 - 0.51 = 6.13$ (i.e. a distance of 2.48, which is the Euclidean distance between $\mathbf{x}_{A3}$ and the centroid). Given that $d^{2}(\mathbf{x}_{A3}, \text{Degraded}) = 8.45$, the membership of $\mathbf{x}_{A3}$ to "Reference" with $m = 2$ is $u = (1/6.13)/(1/6.13 + 1/8.45) = 0.58$. Memberships (Fig. \@ref(fig:reference-points)b) show that entity A becomes progressively more similar to reference conditions ($u = 0.98$ in the last survey), whereas entity B, after following a similar direction, stalls at an intermediate state and slightly reverses its dynamics in the last survey ($u$ decreases from 0.63 to 0.52), remaining far from the reference centroid ($d = 2.78$, compared to $d = 0.71$ for entity A).
+
+(ref:cap-reference-points) Comparison of trajectory states with reference points: (a) trajectories of two target entities (A and B) in a two-dimensional state space, together with a single reference point ("Degraded") and a reference group of four points ("Reference", its centroid is marked with a cross); (b) temporal changes in the fuzzy membership ($m = 2$) of the states of each entity to the "Reference" group.
+
+```{r reference-points, fig.cap="(ref:cap-reference-points)", fig.width=8, fig.height=4}
+eta_panels(
+  "images/reference-points-a.png",
+  "images/reference-points-b.png"
+)
+```
+
+:::::
+
+## Ecological Quality Assessment

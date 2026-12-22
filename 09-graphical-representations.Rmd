@@ -1,14 +1,14 @@
 # Graphical representations {#graphical-representations}
 
-Methods to represent the dynamics of ecological systems remain an essential issue to synthetize the patterns of change which remains challenging especially dealing with length and direction variables at high resolution. We propose in [Box 9](#box-graphical) a set of possibilities to represent trajectory metrics by customizing different type of figures commonly used by scientist in ecology.
+Methods to represent the dynamics of ecological systems remain an essential issue to synthetize the patterns of change which remains challenging especially dealing with length and direction variables at high resolution. We propose in [Box 10](#box-graphical) a set of possibilities to represent trajectory metrics by customizing different type of figures commonly used by scientist in ecology.
 
 ::::: {#box-graphical .etabox data-latex=""}
 
 ::: {.etabox-title data-latex=""}
-Box 9. Graphical representation
+Box 10. Graphical representation
 :::
 
-<!-- COMMENT (unknown author, 2025-04-15) on "Box 8. Graphical representation": Here the main content would be figures and captions explaining what is represented and why is useful (no need to have code here). / @Anthony, could you help with this? -->
+<!-- COMMENT (unknown author, 2025-04-15) on "Box 10. Graphical representation": Here the main content would be figures and captions explaining what is represented and why is useful (no need to have code here). / @Anthony, could you help with this? -->
 
 *Trajectory plot* – Trajectory arrows are commonly used in trajectory diagram to represent dynamics. Note than some supplementary metrics can easily be added to such diagram for example by the representation of net change values using a proportional size for each ecological states or by coloring trajectory clusters. Each trajectory metrics can also be represented by traditional univariate plots to look for differences over time (e.g. curve) or among factor (e.g. box plot). [Adding arrows corresponding to original variables. Adding points corresponding to reference states]
 

@@ -5,7 +5,7 @@ ETA allows performing transformations to trajectory data, with the aim to increa
 ::::: {#box-transforming .etabox data-latex=""}
 
 ::: {.etabox-title data-latex=""}
-Box 8. Transforming trajectories
+Box 9. Transforming trajectories
 :::
 
 Let $\{\mathbf{T}_{1}, \mathbf{T}_{2}, \ldots , \mathbf{T}_{r}\}$ be a set of $r$ ecological trajectories and let $n_{1}$, $n_{2}$, …, $n_{r}$ ($n_{i} > 1$) be the size (i.e. number of observations) of each trajectory. Let $\mathbf{D}_{N}$ be a $N\times N$ distance matrix containing pairwise $d$ distances between all states of all trajectories, with $N = n_{1} + n_{2} +\ldots + n_{r}$. Finally, let $\mathbf{G}_{DN}$ be a Gower-centered matrix obtained from matrix $\mathbf{D}_{N}$ [@Gower1966].
