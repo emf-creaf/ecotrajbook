@@ -1,12 +1,11 @@
 # Comparing dynamics across multivariate spaces {#comparing-across-spaces}
 
-In chapter \@ref(comparing-trajectories) we discussed how the dynamics of ecological entities can be compared, with the premise that trajectories are defined in the same multivariate $\Omega_{0}$ space, which will often be the case. However, there are situations where 
+In chapter \@ref(comparing-trajectories) we discussed how the dynamics of ecological entities can be compared, with the premise that the corresponding trajectories are defined in the same multivariate $\Omega_{0}$ space, which will often be the case. However, there are some situations where one may want to compare dynamics defined in different spaces. Think, for example, in the paleoecological analysis of lake sediment samples, where dynamics have been observed (i.e. measured) in terms of temporal changes in elemental composition as well as in terms of temporal changes in species composition (e.g. inferred from pollen content). Here the same entities (i.e. lakes or their drainage basins) have been studied in two different spaces and a relevant question may be in whether there is a relationship between the dynamics observed in the elemental and compositional spaces. Another situation may arise when the dynamics of target ecological entities cannot be defined in a common $\Omega_{0}$ space because the same features cannot be evaluated in all entities (but in this case it is perhaps better to discard those features that are not common).
 
-- Mantel correlation (rank or linear) between $\mathbf{D}$ matrices corresponding to individual trajectories [@Clarke2006] (see [Box 10](#box-mantel)): How similar is the trajectory of a given entity in different aspects (e.g. taxonomic, functional)? Is the shape of trajectory for a given entity in space $\Omega_{0A}$ similar to its shape in space $\Omega_{0B}$? Does larger dissimilarity in $\Omega_{0A}$ imply larger dissimilarity in $\Omega_{0B}$? This correlation can be analyzed in combination with moving windows. Requires synchronic sampling in the two spaces.
+Comparison of ecological dynamics occurring in different spaces is limited and involves additional assumptions. Assuming isochronous sampling, the Mantel correlation [@Mantel1967] between $\mathbf{D}$ matrices corresponding to individual trajectories (note that this was the approach taken by @Clarke2006 in a single space) can be evaluated (see [Box 10](#box-mantel)). This evaluates the correspondence in dynamics across the two spaces through the comparison of trajectory shapes. One can also compare $\mathbf{D}$ matrices corresponding to multiple trajectories across spaces, which implies the evaluation of the correspondence in shape and relative position of trajectories. However, in all these comparisons permutation tests are will likely be affected by the temporal autocorrelation of consecutive trajectory states, so evaluation of the statistical significance of the relationship should be avoided. Nevertheless, the strength of the relationship can still be compared between trajectory pairs. Moreover, for a given trajectory pair, it can evaluated across time in combination with moving windows, for example to identify periods there is a higher coordination in dynamics across spaces. 
 
-- Mantel correlation (rank or linear) between $\mathbf{D}_{\mathbf{T}}$ matrices (see [Box 10](#box-mantel)): Do larger similarity in dynamics in space $\Omega_{0A}$ imply larger similarity in $\Omega_{0B}$ ? (e.g. taxonomic vs. chemical composition). Does not require synchronic sampling in the two spaces.
+Finally, comparison of ecological dynamics can also be conducted between different $\Omega_{T}$ spaces instead of $\Omega_{0}$ spaces. In this case, the objects being compared are whole trajectories instead of ecological states, and the question addressed is whether a larger similarity in one space is correlated with a larger similarity in the other. In this case, isochronous sampling is not required and Mantel tests are not affected by temporal autocorrelation, but they may still be affected by spatial autocorrelation [@Guillot2013].
 
-<!-- DRAFT: to be revised by authors -->
 
 ::::: {#box-mantel .etabox data-latex=""}
 
@@ -27,6 +26,63 @@ where $\bar{d}_{A}$ and $\bar{d}_{B}$ are the average distances in each matrix. 
 *Mantel correlation using matrices of trajectory dissimilarity* – The Mantel test can also be applied to the $r \times r$ matrices $\mathbf{D}_{TA}$ and $\mathbf{D}_{TB}$ obtained in each space (see [Box 8](#box-pair-of-trajectories)). In this case, the objects being compared are whole trajectories instead of ecological states, and the question addressed is whether entities with similar dynamics in $\Omega_{TA}$ also have similar dynamics in $\Omega_{TB}$. Since only the entities have to be the same, in this case trajectories do not need to be isochronous.
 
 *Warning about permutation tests* – Distances within a matrix are not independent of each other, so that the significance of $r_{M}$ cannot be obtained from the usual test of a correlation coefficient. Instead, the null hypothesis that distances in $\Omega_{0A}$ are unrelated to distances in $\Omega_{0B}$ is tested by randomly permuting the ecological states of one of the spaces (i.e. simultaneously permuting the rows and columns of its matrix) and recalculating the statistic. However, these test should be interpreted with caution. Permuting ecological states assumes that they are exchangeable, whereas the consecutive states of a trajectory are normally temporally autocorrelated. When both matrices are autocorrelated, the test yields too many significant results [@Guillot2013], so that two trajectories that change gradually but independently can easily appear as significantly correlated. The same occurs if the permutation of states ignores that they belong to different trajectories when applying the Mantel test to multiple trajectories across $\Omega_0$ spaces, and restricting permutations within entities reduces this problem but does not solve it. The safest case will be when applying the Mantel test to matrices of trajectory dissimilarity (i.e. $\mathbf{D}_{TA}$ and $\mathbf{D}_{TB}$), where temporal autocorrelation does not apply and only spatial autocorrelation in both matrices has to be avoided. We therefore recommend using $r_{M}$ primarily as a descriptive measure of correspondence between spaces. 
+
+(ref:cap-mantel) Mantel correlation between two synthetic trajectories of the same entity, observed at the same 30 times in two different spaces: (a) trajectory in $\Omega_{0A}$; (b) trajectory in $\Omega_{0B}$; (c) Mantel correlation ($r_{M}$) calculated on moving windows of seven consecutive times, displayed at the center of each window. Numbers in (a) and (b) indicate times. Changes in the two spaces were simulated to be coordinated (blue), except between times 10 and 20 (orange and shaded area), when they are independent. Coordinated changes have nearly the same shape in the two spaces, but differ in orientation and magnitude, which does not affect $r_{M}$. The dashed line in (c) indicates the correlation for the complete trajectories. Only complete windows are shown.
+
+```{r mantel, fig.cap="(ref:cap-mantel)", fig.width=8, fig.height=7}
+library(ecotraj)
+# Synthetic trajectories: steps in space B are those in space A, rotated and
+# rescaled, except between times 10 and 20, when they are independent
+set.seed(11)
+n <- 30
+steps <- function(heading, size) cbind(cos(heading), sin(heading)) * size
+heading_A <- cumsum(c(0.3, rnorm(n - 2, 0, 0.35)))
+size_A <- runif(n - 1, 0.6, 1.4)
+heading_B <- heading_A + pi/3
+size_B <- size_A
+independent <- 10:19 # segments starting at times 10 to 19
+heading_B[independent] <- runif(length(independent), 0, 2*pi)
+size_B[independent] <- runif(length(independent), 0.6, 1.4)
+states_A <- rbind(0, apply(steps(heading_A, size_A), 2, cumsum)) + rnorm(2*n, 0, 0.15)
+states_B <- 0.5*(rbind(0, apply(steps(heading_B, size_B), 2, cumsum)) + rnorm(2*n, 0, 0.15))
+x_A <- defineTrajectories(dist(states_A), sites = rep("1", n), surveys = 1:n)
+x_B <- defineTrajectories(dist(states_B), sites = rep("1", n), surveys = 1:n)
+# Mantel correlations (without permutation tests)
+r_all <- trajectoryCorrelation(x_A, x_B, permutations = 0)$statistic
+r_window <- trajectoryWindowCorrelation(x_A, x_B, bandwidth = 3, permutations = 0)
+r_window <- r_window[r_window$n == 7, ]
+
+col_coord <- "#2A78D6"
+col_indep <- "#D9660F"
+plot_states <- function(x, space, label) {
+  i <- 1:(n - 1)
+  plot(x, type = "n", asp = 1, xlab = bquote(Omega[0*.(space)] ~ "axis 1"),
+       ylab = bquote(Omega[0*.(space)] ~ "axis 2"))
+  arrows(x[i, 1], x[i, 2], x[i + 1, 1], x[i + 1, 2], length = 0.07, lwd = 2,
+         col = ifelse(i %in% independent, col_indep, col_coord))
+  shown <- c(1, 5, 10, 15, 20, 25, 30)
+  points(x[shown, ], pch = 21, bg = "white", col = "grey25", cex = 2.6)
+  text(x[shown, ], labels = shown, cex = 0.75)
+  mtext(label, side = 3, adj = 0, line = 0.4, font = 2)
+}
+layout(matrix(c(1, 2, 3, 3), nrow = 2, byrow = TRUE), heights = c(1.25, 1))
+par(mar = c(4, 4, 2, 0.5), mgp = c(2.3, 0.8, 0))
+plot_states(states_A, "A", "a)")
+plot_states(states_B, "B", "b)")
+plot(r_window$midpoint, r_window$statistic, type = "n", xlim = c(1, n), ylim = c(-1, 1.15),
+     yaxt = "n", xlab = "Time (center of the moving window)",
+     ylab = expression("Mantel correlation (" * r[M] * ")"))
+axis(2, at = seq(-1, 1, 0.5), las = 1)
+usr <- par("usr")
+rect(10, usr[3], 20, usr[4], col = "#FBE9DC", border = NA)
+abline(h = 0, col = "grey75")
+abline(h = r_all, lty = 2, col = "grey40")
+lines(r_window$midpoint, r_window$statistic, lwd = 2, col = "grey25")
+points(r_window$midpoint, r_window$statistic, pch = 19, col = "grey25")
+text(c(5.5, 15, 25), -0.85, c("coordinated", "independent", "coordinated"), col = "grey25")
+box()
+mtext("c)", side = 3, adj = 0, line = 0.4, font = 2)
+```
 
 :::::
 
