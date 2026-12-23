@@ -1,4 +1,4 @@
-# Comparing trajectories {#comparing-trajectories}
+# Comparing ecological dynamics {#comparing-trajectories}
 
 <!-- COMMENT (unknown author, 2025-05-21) on "4. Comparing trajectories": This can be combined with moving windows as well, to detect periods of convergence or coordination. -->
 

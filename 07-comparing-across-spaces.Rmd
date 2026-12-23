@@ -1,8 +1,34 @@
-# Comparing dynamics across $\Omega_{0}$ spaces {#comparing-across-spaces}
+# Comparing dynamics across multivariate spaces {#comparing-across-spaces}
 
-- Mantel correlation (rank or linear) between $\mathbf{D}$ matrices corresponding to individual trajectories [@Clarke2006]: How similar is the trajectory of a given entity in different aspects (e.g. taxonomic, functional)? Is the shape of trajectory for a given entity in space $\Omega_{0A}$ similar to its shape in space $\Omega_{0B}$? Does larger dissimilarity in $\Omega_{0A}$ imply larger dissimilarity in $\Omega_{0B}$? This correlation can be analyzed in combination with moving windows. Requires synchronic sampling in the two spaces.
+In chapter \@ref(comparing-trajectories) we discussed how the dynamics of ecological entities can be compared, with the premise that trajectories are defined in the same multivariate $\Omega_{0}$ space, which will often be the case. However, there are situations where 
 
-- Mantel correlation (rank or linear) between $\mathbf{D}_{\mathbf{T}}$ matrices: Do larger similarity in dynamics in space $\Omega_{0A}$ imply larger similarity in $\Omega_{0B}$ ? (e.g. taxonomic vs. chemical composition). Does not require synchronic sampling in the two spaces.
+- Mantel correlation (rank or linear) between $\mathbf{D}$ matrices corresponding to individual trajectories [@Clarke2006] (see [Box 10](#box-mantel)): How similar is the trajectory of a given entity in different aspects (e.g. taxonomic, functional)? Is the shape of trajectory for a given entity in space $\Omega_{0A}$ similar to its shape in space $\Omega_{0B}$? Does larger dissimilarity in $\Omega_{0A}$ imply larger dissimilarity in $\Omega_{0B}$? This correlation can be analyzed in combination with moving windows. Requires synchronic sampling in the two spaces.
+
+- Mantel correlation (rank or linear) between $\mathbf{D}_{\mathbf{T}}$ matrices (see [Box 10](#box-mantel)): Do larger similarity in dynamics in space $\Omega_{0A}$ imply larger similarity in $\Omega_{0B}$ ? (e.g. taxonomic vs. chemical composition). Does not require synchronic sampling in the two spaces.
+
+<!-- DRAFT: to be revised by authors -->
+
+::::: {#box-mantel .etabox data-latex=""}
+
+::: {.etabox-title data-latex=""}
+Box 10. Mantel correlation between trajectories defined in different spaces
+:::
+
+Let $\Omega_{0A}$ and $\Omega_{0B}$ be two multivariate spaces describing different aspects of the same target entities (e.g. taxonomic and functional composition). We require trajectories to be *isochronous* across spaces, meaning that each ecological state in $\Omega_{0A}$ has a counterpart in $\Omega_{0B}$, corresponding to the same entity and the same time. Let $\mathbf{T}_{A} = \{(\mathbf{x}_{A1}, t_{1}), \ldots, (\mathbf{x}_{An}, t_{n})\}$ and $\mathbf{T}_{B} = \{(\mathbf{x}_{B1}, t_{1}), \ldots, (\mathbf{x}_{Bn}, t_{n})\}$ be the trajectories of the same entity in the two spaces.
+
+*Mantel correlation between a pair of trajectories* ($r_{M}$) – Let $\mathbf{D}_{A} = [d_{A,ij}]$ and $\mathbf{D}_{B} = [d_{B,ij}]$ be the $n \times n$ matrices of distances between ecological states for trajectories $\mathbf{T}_{A}$ and  $\mathbf{T}_{B}$, respectively. Distances cannot be calculated between states of different spaces, but the two matrices can be compared because their rows and columns refer to the same times. The Mantel statistic [@Mantel1967] is the correlation between the $n(n-1)/2$ pairs of distances of the two matrices. In its linear (Pearson) form:
+
+$$r_{M} = \frac{\sum_{i=1}^{n-1}\sum_{j=i+1}^{n} (d_{A,ij} - \bar{d}_{A})\cdot(d_{B,ij} - \bar{d}_{B})}{\sqrt{\sum_{i=1}^{n-1}\sum_{j=i+1}^{n} (d_{A,ij} - \bar{d}_{A})^2} \cdot \sqrt{\sum_{i=1}^{n-1}\sum_{j=i+1}^{n} (d_{B,ij} - \bar{d}_{B})^2}}$$
+
+where $\bar{d}_{A}$ and $\bar{d}_{B}$ are the average distances in each matrix. A rank correlation (e.g. Spearman) can be used instead if the relationship is expected to be monotonic but not linear. Values of $r_{M}$ close to 1 indicate that pairs of times with dissimilar states in $\Omega_{0A}$ also have dissimilar states in $\Omega_{0B}$, i.e. that the two trajectories have similar *shape*. Since only distances are compared, $r_{M}$ does not depend on the position or orientation of trajectories, nor on the measurement units of $d_{A}$ and $d_{B}$. Differences in trajectory length or speed are therefore not detected if they are due to a constant factor.
+
+*Mantel correlation using multiple trajectories* – Let $\mathbf{D}_{A}$ and $\mathbf{D}_{B}$ now be $N \times N$ matrices containing the distances between all states of $r$ entities, with $N = n_{1} + n_{2} + \ldots + n_{r}$ and states given in the same order. The statistic and the test are the same, but they now include distances between states of different trajectories. Hence, $r_{M}$ evaluates the correspondence between spaces in both the *shape* and the relative *position* of trajectories, and large values may simply arise from differences between entities that are constant in time. To focus on temporal changes, trajectories can be centered in each space before calculating the correlation (see [Box 11](#box-transforming)). 
+
+*Mantel correlation using matrices of trajectory dissimilarity* – The Mantel test can also be applied to the $r \times r$ matrices $\mathbf{D}_{TA}$ and $\mathbf{D}_{TB}$ obtained in each space (see [Box 8](#box-pair-of-trajectories)). In this case, the objects being compared are whole trajectories instead of ecological states, and the question addressed is whether entities with similar dynamics in $\Omega_{TA}$ also have similar dynamics in $\Omega_{TB}$. Since only the entities have to be the same, in this case trajectories do not need to be isochronous.
+
+*Warning about permutation tests* – Distances within a matrix are not independent of each other, so that the significance of $r_{M}$ cannot be obtained from the usual test of a correlation coefficient. Instead, the null hypothesis that distances in $\Omega_{0A}$ are unrelated to distances in $\Omega_{0B}$ is tested by randomly permuting the ecological states of one of the spaces (i.e. simultaneously permuting the rows and columns of its matrix) and recalculating the statistic. However, these test should be interpreted with caution. Permuting ecological states assumes that they are exchangeable, whereas the consecutive states of a trajectory are normally temporally autocorrelated. When both matrices are autocorrelated, the test yields too many significant results [@Guillot2013], so that two trajectories that change gradually but independently can easily appear as significantly correlated. The same occurs if the permutation of states ignores that they belong to different trajectories when applying the Mantel test to multiple trajectories across $\Omega_0$ spaces, and restricting permutations within entities reduces this problem but does not solve it. The safest case will be when applying the Mantel test to matrices of trajectory dissimilarity (i.e. $\mathbf{D}_{TA}$ and $\mathbf{D}_{TB}$), where temporal autocorrelation does not apply and only spatial autocorrelation in both matrices has to be avoided. We therefore recommend using $r_{M}$ primarily as a descriptive measure of correspondence between spaces. 
+
+:::::
 
 ::::: {.ecotrajbox data-latex=""}
 
@@ -10,7 +36,7 @@
 In ecotraj: comparing across spaces
 :::
 
-- [`trajectoryCorrelation()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryCorrelation.html) performs the *Mantel test* between the $\mathbf{D}$ matrices of two objects of class `trajectories`, which must contain the same observations (i.e. the same combinations of sites and surveys) in two different spaces. The correlation can be linear or based on ranks (`method`). If the objects contain a single trajectory, the test refers to its shape. If they contain several, it refers to both the shape and the position of trajectories.
+- [`trajectoryCorrelation()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryCorrelation.html) performs the *Mantel test* between the $\mathbf{D}$ matrices of two objects of class `trajectories`, which must contain the same observations (i.e. the same combinations of sites and surveys) in two different spaces. The correlation can be linear or based on ranks (`method`). If the objects contain a single trajectory, the test refers to its shape. If they contain several, it refers to both the shape and the position of trajectories. In that case, permutations can be restricted to states of the same trajectory using argument `strata`, and trajectories can be previously centered using [`centerTrajectories()`](https://emf-creaf.github.io/ecotraj/reference/transformTrajectories.html).
 - [`trajectoryWindowCorrelation()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryCorrelation.html) calculates the same correlation on *moving windows*, whose half-width is set with `bandwidth` in number of surveys or in units of time (`type`).
 
 There is no dedicated function for the correlation between $\mathbf{D}_{\mathbf{T}}$ matrices. These can be calculated in each space using `trajectoryDistances()` and then compared using function `mantel()` of package **vegan**.
