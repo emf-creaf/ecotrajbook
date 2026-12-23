@@ -8,6 +8,15 @@
 \newtcolorbox{etabox-title}{enhanced, colback=etabox, coltext=white, colframe=etabox,
   fontupper=\bfseries, sharp corners, boxrule=0pt, left=8pt, right=8pt, top=3pt, bottom=3pt,
   grow to left by=8pt, grow to right by=8pt, before skip=0pt, after skip=8pt}
+% Boxes describing ecotraj functions
+\definecolor{ecotrajbox}{HTML}{A65E2E}
+\newtcolorbox{ecotrajbox}{enhanced, breakable, colback=ecotrajbox!5, colframe=ecotrajbox,
+  boxrule=0.6pt, arc=2pt, left=8pt, right=8pt, top=0pt, bottom=6pt,
+  before skip=14pt, after skip=14pt,
+  before upper={\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}}}
+\newtcolorbox{ecotrajbox-title}{enhanced, colback=ecotrajbox, coltext=white, colframe=ecotrajbox,
+  fontupper=\bfseries, sharp corners, boxrule=0pt, left=8pt, right=8pt, top=3pt, bottom=3pt,
+  grow to left by=8pt, grow to right by=8pt, before skip=0pt, after skip=8pt}
 % Allow line breaks after commas in long inline formulas
 \AtBeginDocument{\mathchardef\etacomma=\mathcode`\,\relax \mathcode`\,="8000 }
 {\catcode`\,=\active \gdef,{\etacomma\penalty100 }}

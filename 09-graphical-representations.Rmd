@@ -1,14 +1,14 @@
 # Graphical representations {#graphical-representations}
 
-Methods to represent the dynamics of ecological systems remain an essential issue to synthetize the patterns of change which remains challenging especially dealing with length and direction variables at high resolution. We propose in [Box 10](#box-graphical) a set of possibilities to represent trajectory metrics by customizing different type of figures commonly used by scientist in ecology.
+Methods to represent the dynamics of ecological systems remain an essential issue to synthetize the patterns of change which remains challenging especially dealing with length and direction variables at high resolution. We propose in [Box 11](#box-graphical) a set of possibilities to represent trajectory metrics by customizing different type of figures commonly used by scientist in ecology.
 
 ::::: {#box-graphical .etabox data-latex=""}
 
 ::: {.etabox-title data-latex=""}
-Box 10. Graphical representation
+Box 11. Graphical representation
 :::
 
-<!-- COMMENT (unknown author, 2025-04-15) on "Box 10. Graphical representation": Here the main content would be figures and captions explaining what is represented and why is useful (no need to have code here). / @Anthony, could you help with this? -->
+<!-- COMMENT (unknown author, 2025-04-15) on "Box 11. Graphical representation": Here the main content would be figures and captions explaining what is represented and why is useful (no need to have code here). / @Anthony, could you help with this? -->
 
 *Trajectory plot* – Trajectory arrows are commonly used in trajectory diagram to represent dynamics. Note than some supplementary metrics can easily be added to such diagram for example by the representation of net change values using a proportional size for each ecological states or by coloring trajectory clusters. Each trajectory metrics can also be represented by traditional univariate plots to look for differences over time (e.g. curve) or among factor (e.g. box plot). [Adding arrows corresponding to original variables. Adding points corresponding to reference states]
 
@@ -25,5 +25,21 @@ eta_panels("images/trajectory-map.png", labels = FALSE)
 ```
 
 *Trajectory heatmap* – Datasets with high temporal resolutions may require special representations as they can potentially saturate trajectory plots. The concept of trajectory heat map has been proposed to represent long-term dynamics. The heat map is a two-dimensional representation of data in which the changes in the distribution of a chosen trajectory metric over time are represented using cell colors. The trajectory heatmap allows for example the simultaneous representation of length and direction metrics. If users aim to favor the representation of directions in the trajectory heatmap, angles $\theta$, $\omega$ or $\alpha$ can be represented in a matrix of fixed cell size whose colors vary depending of the number of a given direction range occurring in a given period. As in the trajectory rose, we advise the use of any direction bin size (e.g., 15°) to provide a synthetic representation. The TH can be completed by peripheric bar plots to represent trajectory lengths involved in each direction range and period. The interpretation of the figure will depends on the angles metrics used. In 2D $\Omega_{\delta}$ space, angle $\alpha$ illustrates, for example, different stable isotope trajectory patterns according to respective increase and/or decrease of the two stable isotope values. Trajectory heatmaps therefore provide a relevant visual summary of complex data sets, highlighting the magnitude and the nature of dynamics Note that users can easily choose to represent the distribution of segment lengths or any trajectory metrics with respect to time, depending on ecological questions.
+
+:::::
+
+::::: {.ecotrajbox data-latex=""}
+
+::: {.ecotrajbox-title data-latex=""}
+In ecotraj: graphical representations
+:::
+
+- [`trajectoryPCoA()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryPlot.html) draws a *trajectory plot* on the axes of a principal coordinates analysis of $\mathbf{D}$, including reference points if present.
+- [`trajectoryPlot()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryPlot.html) draws a *trajectory plot* from the coordinates provided by the user, for example those obtained with another ordination method.
+- [`cyclePCoA()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryCyclicalPlots.html) and [`fixedDateTrajectoryPCoA()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryCyclicalPlots.html) are the equivalents of `trajectoryPCoA()` for *cycles* and *fixed-date trajectories*.
+- [`trajectoryConvergencePlot()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryConvergencePlot.html) summarizes the results of pairwise *convergence/divergence* tests or of RTMA, with trajectories drawn as circles joined by links or arrows. For fixed-date trajectories, [`cycleShiftArrows()`](https://emf-creaf.github.io/ecotraj/reference/cycleShiftArrows.html) adds arrows representing time shifts to this plot.
+- [`trajectoryRMAPlot()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryRMAPlot.html) displays the results of RTMA as a heatmap of the relationships between pairs of trajectories.
+
+There are no dedicated functions to draw *trajectory roses*, *trajectory maps* or *trajectory heatmaps*, but they can be produced from the output of `trajectoryLengths()`, `trajectoryAngles()` and their two-dimensional versions using general plotting packages. Examples are given in [Introduction to stable isotope trajectory analysis](https://emf-creaf.github.io/ecotraj/articles/SITA.html).
 
 :::::

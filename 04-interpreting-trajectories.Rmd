@@ -1,6 +1,8 @@
-# Interpreting trajectories {#interpreting-trajectories}
+# Interpreting ecological dynamics {#interpreting-dynamics}
 
-## Interpretation of ordination axes
+## Interpretation with respect to features
+
+
 
 ## Interpretation with respect to reference points {#reference-points}
 
@@ -43,4 +45,67 @@ eta_panels(
 
 :::::
 
-## Ecological Quality Assessment
+::::: {.ecotrajbox data-latex=""}
+
+::: {.ecotrajbox-title data-latex=""}
+In ecotraj: reference points
+:::
+
+- [`defineTrajectories()`](https://emf-creaf.github.io/ecotraj/reference/defineTrajectories.html) includes reference points in the analysis through argument `reference`, a vector with the label of each reference point and missing values for trajectory states. Reference points sharing the same label form a *reference group*. Matrix $\mathbf{D}$ must include both trajectory states and reference points.
+- [`trajectoryReferenceComparison()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryReferenceComparison.html) returns the *distance* of each trajectory state to each reference point (or group centroid) and its *fuzzy memberships*, $u$, with the fuzziness exponent given by `m` (2 by default).
+
+Functions that calculate trajectory metrics ignore reference points, while ordination plots display them (see chapter \@ref(graphical-representations)). To compare the states of cycles or fixed-date trajectories with reference points, these should be extracted using `drop_reference = FALSE`.
+
+:::::
+
+## Ecological Quality Assessment {#ecological-quality-assessment}
+
+<!-- DRAFT: to be revised by authors -->
+
+Ecological Quality Assessment (EQA) evaluates the state or the dynamics of target entities with respect to reference conditions [@Sturbois2023]. Reference conditions are represented by a *reference envelope*, i.e. a set of ecological states or trajectories considered representative of the desired conditions and whose variability is deemed acceptable. The assessment consists in comparing how far a target is from the center of the envelope with how variable the envelope itself is (see mathematical details in [Box 6](#box-eqa)). Whereas the fuzzy memberships presented in the previous section express affinity to a reference group *relative* to other groups, the quality index of EQA refers to a single envelope and does not require defining alternative conditions.
+
+Two kinds of envelope can be defined. A *state envelope* is a set of ecological states, and is appropriate when reference conditions can be described without considering dynamics, or when target entities have been observed only once. A *trajectory envelope* is a set of trajectories, and is appropriate when reference conditions are themselves dynamic (e.g. the temporal variation of undisturbed sites over the study period). In the latter case one can assess the quality of complete trajectories, to know whether the dynamics of the target entity resemble reference dynamics, or that of individual states, to know when the target entity departs from, or returns to, the set of reference trajectories.
+
+The quality index takes values between zero and one, with one indicating that the target is as close to the center of the envelope as the reference elements are on average. The index is quantitative, but quality classes can be obtained by choosing thresholds. Since results depend on which elements are included in the envelope, their choice should be justified ecologically. When the envelope contains few elements, it is advisable to assess the uncertainty of its variability and of the resulting quality values, for example using bootstrap.
+
+::::: {#box-eqa .etabox data-latex=""}
+
+::: {.etabox-title data-latex=""}
+Box 6. Ecological Quality Assessment
+:::
+
+Let $\mathbf{E} = \{\mathbf{e}_{1}, \ldots, \mathbf{e}_{r}\}$ be a reference envelope with $r \geq 2$ elements, which are either ecological states or trajectories, and let $\mathbf{y}$ be a target element of the same kind. Let $\delta$ be the dissimilarity between elements, i.e. $\delta = d$ for ecological states and $\delta = d_{T}$ (see [Box 8](#box-pair-of-trajectories)) for trajectories.
+
+*Envelope variability* ($V$) – The variability of the reference envelope is the average squared distance of its elements to their centroid, which is calculated from pairwise dissimilarities:
+
+$$V(\mathbf{E}) = \frac{1}{r^{2}}\sum_{i=1}^{r-1}\sum_{j=i+1}^{r}\delta^{2}(\mathbf{e}_{i}, \mathbf{e}_{j})$$
+
+*Squared distance to the envelope* ($D^{2}$) – The squared distance between the target element and the centroid of the envelope is:
+
+$$D^{2}(\mathbf{y}, \mathbf{E}) = \frac{1}{r}\sum_{i=1}^{r}\delta^{2}(\mathbf{y}, \mathbf{e}_{i}) - V(\mathbf{E})$$
+
+If the target is an individual ecological state $\mathbf{x}$ and $\mathbf{E}$ is a trajectory envelope, $\delta(\mathbf{y}, \mathbf{e}_{i})$ is replaced by the distance between $\mathbf{x}$ and its projection on the $i^{\mathrm{th}}$ reference trajectory.
+
+*Quality index* ($Q$) – The ecological quality of the target element with respect to the envelope is [@Sturbois2023]:
+
+$$Q(\mathbf{y}, \mathbf{E}) = \min\left\{1, \; \frac{2}{1 + \left(D^{2}(\mathbf{y}, \mathbf{E})/V(\mathbf{E})\right)^{1/(m-1)}}\right\},$$
+
+where $m > 1$ is a fuzziness exponent. $Q = 1$ if $D^{2} \leq V$, and $Q$ decreases towards zero as the target moves away from the envelope. The closer $m$ is to one, the sharper this decrease.
+
+:::::
+
+::::: {.ecotrajbox data-latex=""}
+
+::: {.ecotrajbox-title data-latex=""}
+In ecotraj: ecological quality assessment
+:::
+
+These functions take a distance matrix as input (argument `d`), instead of an object of class `trajectories`.
+
+- [`stateEnvelopeVariability()`](https://emf-creaf.github.io/ecotraj/reference/referenceEnvelopes.html) and [`trajectoryEnvelopeVariability()`](https://emf-creaf.github.io/ecotraj/reference/referenceEnvelopes.html) return the *variability*, $V$, of a state envelope and of a trajectory envelope, respectively. Bootstrap confidence intervals are added if a number of samples is given (`nboot.ci`).
+- [`compareToStateEnvelope()`](https://emf-creaf.github.io/ecotraj/reference/referenceEnvelopes.html) returns the *quality index*, $Q$, of ecological states with respect to a state envelope, optionally with bootstrap confidence intervals.
+- [`compareToTrajectoryEnvelope()`](https://emf-creaf.github.io/ecotraj/reference/referenceEnvelopes.html) returns the *quality index*, $Q$, with respect to a trajectory envelope, for complete trajectories (`comparison_target = "trajectories"`) or for individual states (`comparison_target = "states"`).
+
+Reference elements are specified using argument `envelope`, and the fuzziness exponent using `m` (1.5 by default). Squared distances to the envelope, $D^{2}$, are included in the result with `distances_to_envelope = TRUE`. See [Introduction to EQA](https://emf-creaf.github.io/ecotraj/articles/IntroductionEQA.html).
+
+:::::

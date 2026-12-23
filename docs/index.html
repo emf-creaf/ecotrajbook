@@ -23,7 +23,7 @@
 <meta name="author" content="Miquel De Cáceres, Nicolas Djeghri, Anthony Sturbois, Martina Sánchez-Pinillos, Javier De la Casa" />
 
 
-<meta name="date" content="2026-12-22" />
+<meta name="date" content="2026-12-23" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -108,17 +108,17 @@ div.csl-indent {
 <li class="chapter" data-level="2.2" data-path="defining-dynamics.html"><a href="defining-dynamics.html#choosing-entities-and-space"><i class="fa fa-check"></i><b>2.2</b> Choosing the target entities and state space (<span class="math inline">\(\Omega_{0}\)</span>)</a></li>
 <li class="chapter" data-level="2.3" data-path="defining-dynamics.html"><a href="defining-dynamics.html#geometric-elements"><i class="fa fa-check"></i><b>2.3</b> Geometric elements</a></li>
 </ul></li>
-<li class="chapter" data-level="3" data-path="characterizing-trajectories.html"><a href="characterizing-trajectories.html"><i class="fa fa-check"></i><b>3</b> Characterizing trajectories</a>
+<li class="chapter" data-level="3" data-path="characterizing-dynamics.html"><a href="characterizing-dynamics.html"><i class="fa fa-check"></i><b>3</b> Characterizing ecological dynamics</a>
 <ul>
-<li class="chapter" data-level="3.1" data-path="characterizing-trajectories.html"><a href="characterizing-trajectories.html#changes-in-state"><i class="fa fa-check"></i><b>3.1</b> Changes in state</a></li>
-<li class="chapter" data-level="3.2" data-path="characterizing-trajectories.html"><a href="characterizing-trajectories.html#changes-in-direction"><i class="fa fa-check"></i><b>3.2</b> Changes in direction</a></li>
-<li class="chapter" data-level="3.3" data-path="characterizing-trajectories.html"><a href="characterizing-trajectories.html#sub-trajectory-metrics"><i class="fa fa-check"></i><b>3.3</b> Sub-trajectory metrics</a></li>
+<li class="chapter" data-level="3.1" data-path="characterizing-dynamics.html"><a href="characterizing-dynamics.html#changes-in-state"><i class="fa fa-check"></i><b>3.1</b> Changes in state</a></li>
+<li class="chapter" data-level="3.2" data-path="characterizing-dynamics.html"><a href="characterizing-dynamics.html#changes-in-direction"><i class="fa fa-check"></i><b>3.2</b> Changes in direction</a></li>
+<li class="chapter" data-level="3.3" data-path="characterizing-dynamics.html"><a href="characterizing-dynamics.html#sub-trajectory-metrics"><i class="fa fa-check"></i><b>3.3</b> Sub-trajectory metrics</a></li>
 </ul></li>
-<li class="chapter" data-level="4" data-path="interpreting-trajectories.html"><a href="interpreting-trajectories.html"><i class="fa fa-check"></i><b>4</b> Interpreting trajectories</a>
+<li class="chapter" data-level="4" data-path="interpreting-dynamics.html"><a href="interpreting-dynamics.html"><i class="fa fa-check"></i><b>4</b> Interpreting ecological dynamics</a>
 <ul>
-<li class="chapter" data-level="4.1" data-path="interpreting-trajectories.html"><a href="interpreting-trajectories.html#interpretation-of-ordination-axes"><i class="fa fa-check"></i><b>4.1</b> Interpretation of ordination axes</a></li>
-<li class="chapter" data-level="4.2" data-path="interpreting-trajectories.html"><a href="interpreting-trajectories.html#reference-points"><i class="fa fa-check"></i><b>4.2</b> Interpretation with respect to reference points</a></li>
-<li class="chapter" data-level="4.3" data-path="interpreting-trajectories.html"><a href="interpreting-trajectories.html#ecological-quality-assessment"><i class="fa fa-check"></i><b>4.3</b> Ecological Quality Assessment</a></li>
+<li class="chapter" data-level="4.1" data-path="interpreting-dynamics.html"><a href="interpreting-dynamics.html#interpretation-with-respect-to-features"><i class="fa fa-check"></i><b>4.1</b> Interpretation with respect to features</a></li>
+<li class="chapter" data-level="4.2" data-path="interpreting-dynamics.html"><a href="interpreting-dynamics.html#reference-points"><i class="fa fa-check"></i><b>4.2</b> Interpretation with respect to reference points</a></li>
+<li class="chapter" data-level="4.3" data-path="interpreting-dynamics.html"><a href="interpreting-dynamics.html#ecological-quality-assessment"><i class="fa fa-check"></i><b>4.3</b> Ecological Quality Assessment</a></li>
 </ul></li>
 <li class="chapter" data-level="5" data-path="comparing-trajectories.html"><a href="comparing-trajectories.html"><i class="fa fa-check"></i><b>5</b> Comparing trajectories</a>
 <ul>
@@ -150,13 +150,13 @@ div.csl-indent {
 <div id="header">
 <h1 class="title">Ecological Trajectory Analysis reference book</h1>
 <p class="author"><em>Miquel De Cáceres, Nicolas Djeghri, Anthony Sturbois, Martina Sánchez-Pinillos, Javier De la Casa</em></p>
-<p class="date"><em>2026-12-22</em></p>
+<p class="date"><em>2026-12-23</em></p>
 </div>
 <div id="preface" class="section level1 unnumbered hasAnchor">
 <h1>Preface<a href="index.html#preface" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <div id="what-is-this-book-about" class="section level2 unnumbered hasAnchor">
 <h2>What is this book about?<a href="index.html#what-is-this-book-about" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Ecologists have long been interested in how ecological entities (individuals, communities, ecosystems, etc.) change over time. Addressing questions about ecological dynamics requires ways of representing and comparing the variety of dynamics observed across space. Some years ago, the <em>community trajectory analysis</em> framework was proposed to study the temporal dynamics of ecological communities on the basis of the geometric analysis of their trajectories in the multivariate space of community composition. Since its appearance, the framework has undergone several extensions and has been applied to alternative spaces of analysis beyond those of community ecology, so that the framework should be better called <em>ecological trajectory analysis</em>. In this reference book we review the formulation and interpretation of the original metrics and published extensions. We also include some additional metrics and integrate all of them in a common conceptual and methodological framework. The practical implementation of the framework is found in functions of the R package <a href="https://emf-creaf.github.io/ecotraj/"><strong>ecotraj</strong></a>. Finally, we also include the contexts of application explored to date with the aim to illustrate its broad applicability.</p>
+<p>Ecologists have long been interested in how ecological entities (individuals, communities, ecosystems, etc.) change over time. Addressing questions about ecological dynamics requires ways of representing and comparing the variety of dynamics observed across space. Some years ago, the <em>community trajectory analysis</em> framework was proposed to study the temporal dynamics of ecological communities on the basis of the geometric analysis of their trajectories in the multivariate space of community composition. Since its appearance, the framework has undergone several extensions and has been applied to alternative spaces of analysis beyond those of community ecology, so that the framework should be better called <em>ecological trajectory analysis</em>. In this reference book we review the formulation and interpretation of the original metrics and published extensions. We also include some additional metrics and integrate all of them in a common conceptual and methodological framework. The practical implementation of the framework is found in functions of the R package <a href="https://emf-creaf.github.io/ecotraj/"><strong>ecotraj</strong></a>. Boxes entitled <em>In ecotraj</em> briefly describe the functions related to the concepts presented in each chapter, as available in version 1.3.0 of the package. Finally, we also include the contexts of application explored to date with the aim to illustrate its broad applicability.</p>
 </div>
 <div id="history-and-acknowledgements" class="section level2 unnumbered hasAnchor">
 <h2>History and acknowledgements<a href="index.html#history-and-acknowledgements" class="anchor-section" aria-label="Anchor link to header"></a></h2>

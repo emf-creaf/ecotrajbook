@@ -3,3 +3,16 @@
 - Mantel correlation (rank or linear) between $\mathbf{D}$ matrices corresponding to individual trajectories [@Clarke2006]: How similar is the trajectory of a given entity in different aspects (e.g. taxonomic, functional)? Is the shape of trajectory for a given entity in space $\Omega_{0A}$ similar to its shape in space $\Omega_{0B}$? Does larger dissimilarity in $\Omega_{0A}$ imply larger dissimilarity in $\Omega_{0B}$? This correlation can be analyzed in combination with moving windows. Requires synchronic sampling in the two spaces.
 
 - Mantel correlation (rank or linear) between $\mathbf{D}_{\mathbf{T}}$ matrices: Do larger similarity in dynamics in space $\Omega_{0A}$ imply larger similarity in $\Omega_{0B}$ ? (e.g. taxonomic vs. chemical composition). Does not require synchronic sampling in the two spaces.
+
+::::: {.ecotrajbox data-latex=""}
+
+::: {.ecotrajbox-title data-latex=""}
+In ecotraj: comparing across spaces
+:::
+
+- [`trajectoryCorrelation()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryCorrelation.html) performs the *Mantel test* between the $\mathbf{D}$ matrices of two objects of class `trajectories`, which must contain the same observations (i.e. the same combinations of sites and surveys) in two different spaces. The correlation can be linear or based on ranks (`method`). If the objects contain a single trajectory, the test refers to its shape. If they contain several, it refers to both the shape and the position of trajectories.
+- [`trajectoryWindowCorrelation()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryCorrelation.html) calculates the same correlation on *moving windows*, whose half-width is set with `bandwidth` in number of surveys or in units of time (`type`).
+
+There is no dedicated function for the correlation between $\mathbf{D}_{\mathbf{T}}$ matrices. These can be calculated in each space using `trajectoryDistances()` and then compared using function `mantel()` of package **vegan**.
+
+:::::

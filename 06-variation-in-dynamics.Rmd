@@ -3,20 +3,28 @@
 ::::: {#box-variation .etabox data-latex=""}
 
 ::: {.etabox-title data-latex=""}
-Box 8. Variation in ecological dynamics
+Box 9. Variation in ecological dynamics
 :::
 
-Let $\{\mathbf{T}_{1}, \mathbf{T}_{2}, \ldots , \mathbf{T}_{r}\}$ be a set of $r$ ecological trajectories and let $n_{1}$, $n_{2}$, …, $n_{r}$ ($n_{i} > 1$) be the size (i.e. number of observations) of each trajectory. Let now $\mathbf{D}_{T} = [d_{T}]$ be an $r \times r$ symmetric squared matrix of dissimilarity values between pairs of trajectories obtained using a suitable coefficient $d_{T}$ (see [Box 4](#box-changes-in-direction)).
+Let $\{\mathbf{T}_{1}, \mathbf{T}_{2}, \ldots , \mathbf{T}_{r}\}$ be a set of $r$ ecological trajectories and let $n_{1}$, $n_{2}$, …, $n_{r}$ ($n_{i} > 1$) be the size (i.e. number of observations) of each trajectory. Let now $\mathbf{D}_{T} = [d_{T}]$ be an $r \times r$ symmetric squared matrix of dissimilarity values between pairs of trajectories obtained using a suitable coefficient $d_{T}$ (see [Box 8](#box-pair-of-trajectories)).
 
 *Trajectory space* ($\Omega_{T}$) – Multidimensional space of trajectory resemblance, defined by the matrix $\mathbf{D}_{T}$.
 
 *Sum of squares of ecological dynamics* ($\mathit{SS}_{\mathrm{ED}}$) – The sum of squares of the variation in ecological dynamics is obtained from $\mathbf{D}_{T}$ using:
 
-$$\mathit{SS}_\mathrm{ED} = \frac{1}{n} \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} d_{T,ij}^2$$
+$$\mathit{SS}_\mathrm{ED} = \frac{1}{r} \sum_{i=1}^{r-1} \sum_{j=i+1}^{r} d_{T,ij}^2$$
 
-*Variation in ecological dynamics* ($\mathit{VAR}_{\mathrm{ED}}$) and *dynamic beta diversity* ($\mathit{dBD}$) – The variation in ecological dynamics of the whole data set is obtained using $\mathit{Var}_{\mathrm{ED}} = \mathit{SS}_{\mathrm{ED}} / (n - 1)$. If $\Omega_{0}$ is a space of species composition and $\mathbf{T}_{1}$, $\mathbf{T}_{2}$, …, $\mathbf{T}_{r}$ correspond to $r$ spatial units that have been sampled synchronously, $\mathit{VAR}_{\mathrm{ED}}$ can then be interpreted as a measure of the spatial variation in ecological dynamics or *dynamic beta diversity* ($\mathit{dBD}$).
+*Variation in ecological dynamics* ($\mathit{VAR}_{\mathrm{ED}}$) and *dynamic beta diversity* ($\mathit{dBD}$) – The variation in ecological dynamics of the whole data set is obtained using $\mathit{Var}_{\mathrm{ED}} = \mathit{SS}_{\mathrm{ED}} / (r - 1)$. If $\Omega_{0}$ is a space of species composition and $\mathbf{T}_{1}$, $\mathbf{T}_{2}$, …, $\mathbf{T}_{r}$ correspond to $r$ spatial units that have been sampled synchronously, $\mathit{VAR}_{\mathrm{ED}}$ can then be interpreted as a measure of the spatial variation in ecological dynamics or *dynamic beta diversity* ($\mathit{dBD}$).
 
 *Local contributions to dynamic beta diversity* ($\mathit{LCdBD}$) – Let $\mathbf{G}_{DT}$ be a Gower-centered matrix obtained from matrix $\mathbf{D}_{\mathbf{T}}$ [@Gower1966]. If $\Omega_{0}$ is a space of species composition and $\mathbf{T}_{1}$, $\mathbf{T}_{2}$, …, $\mathbf{T}_{r}$ correspond to $r$ spatial units that have been sampled synchronously, the local contributions of individual spatial units to dynamic beta diversity are defined as $\mathit{LCdBD} = \mathrm{diag}(\mathbf{G}_{DT})/\mathit{SS}_{\mathrm{ED}}$. Otherwise, the same statistics can be calculated but they can only be interpreted as the relative contribution of individual trajectories to $\mathit{VAR}_{\mathrm{ED}}$.
+
+<!-- DRAFT: to be revised by authors -->
+
+*Decomposition of variation* – If the $r$ trajectories are synchronous, each with $n$ observations, the total sum of squares of the $r \cdot n$ ecological states in $\Omega_{0}$ can be decomposed as:
+
+$$\mathit{SS}_\mathrm{total} = \mathit{SS}_\mathrm{entities} + \mathit{SS}_\mathrm{time} + \mathit{SS}_\mathrm{interaction}$$
+
+where $\mathit{SS}_{\mathrm{entities}}$ corresponds to differences between trajectories that are constant in time (i.e. differences in the position of trajectory centroids), $\mathit{SS}_{\mathrm{time}}$ corresponds to temporal changes that are common to all trajectories, and $\mathit{SS}_{\mathrm{interaction}}$ corresponds to temporal changes that differ between trajectories. The first component is obtained by subtracting the internal variation of trajectories from the total, i.e. $\mathit{SS}_{\mathrm{entities}} = \mathit{SS}_{\mathrm{total}} - \sum_{i=1}^{r}\mathit{SS}(\mathbf{T}_{i})$, so that $\mathit{SS}_{\mathrm{time}} + \mathit{SS}_{\mathrm{interaction}} = \sum_{i=1}^{r}\mathit{SS}(\mathbf{T}_{i})$. Analogously, $\mathit{SS}_{\mathrm{time}}$ is obtained by subtracting from the total the sums of squares of the $r$ states observed at each time. Variance estimates result from dividing the components by $r - 1$, $n - 1$ and $(r - 1)\cdot(n - 1)$ degrees of freedom, respectively. Unlike $\mathit{SS}_{\mathrm{ED}}$, which is calculated in $\Omega_{T}$, this decomposition is conducted in $\Omega_{0}$.
 
 *Ecological dynamic regime* ($\mathbf{R}$) – Region in the trajectory space ($\Omega_{T}$) defined by a set of $m$ ecological trajectories ($m \le r$) with more similar geometrical patterns between each other than with any other trajectory in the same multidimensional space [@SanchezPinillos2023].
 
@@ -36,5 +44,18 @@ eta_panels(
   placeholder("Trajectories in the trajectory space")
 )
 ```
+
+:::::
+
+::::: {.ecotrajbox data-latex=""}
+
+::: {.ecotrajbox-title data-latex=""}
+In ecotraj: variation in dynamics
+:::
+
+- [`dynamicVariation()`](https://emf-creaf.github.io/ecotraj/reference/dynamicVariation.html) returns the *sum of squares*, $\mathit{SS}_{\mathrm{ED}}$, the *variation in ecological dynamics*, $\mathit{VAR}_{\mathrm{ED}}$, and the relative contribution of each trajectory, which corresponds to $\mathit{LCdBD}$ under the conditions given in the box above. The coefficient $d_{T}$ is chosen as in `trajectoryDistances()` (e.g. using `distance.type`).
+- [`variationDecomposition()`](https://emf-creaf.github.io/ecotraj/reference/dynamicVariation.html) returns the *decomposition of variation* between entities, time and their interaction. It requires synchronous trajectories.
+
+Ecological dynamic regimes are not addressed in **ecotraj**, but in its companion package [**ecoregime**](https://mspinillos.github.io/ecoregime/), which includes `retra_edr()` to identify *representative trajectories* and `dist_edr()` to calculate *dynamic regime dissimilarity*, $d_{R}$.
 
 :::::

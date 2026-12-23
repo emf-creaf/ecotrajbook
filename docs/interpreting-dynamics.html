@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>4 Interpreting ecological dynamics | Ecological Trajectory Analysis reference book</title>
+  <meta name="description" content="Concepts, metrics and applications of Ecological Trajectory Analysis (ETA)." />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="4 Interpreting ecological dynamics | Ecological Trajectory Analysis reference book" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="Concepts, metrics and applications of Ecological Trajectory Analysis (ETA)." />
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="4 Interpreting ecological dynamics | Ecological Trajectory Analysis reference book" />
+  
+  <meta name="twitter:description" content="Concepts, metrics and applications of Ecological Trajectory Analysis (ETA)." />
+  
+
+<meta name="author" content="Miquel De Cáceres, Nicolas Djeghri, Anthony Sturbois, Martina Sánchez-Pinillos, Javier De la Casa" />
+
+
+<meta name="date" content="2026-12-23" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="characterizing-dynamics.html"/>
+<link rel="next" href="comparing-trajectories.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#what-is-this-book-about"><i class="fa fa-check"></i>What is this book about?</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#history-and-acknowledgements"><i class="fa fa-check"></i>History and acknowledgements</a></li>
+</ul></li>
+<li class="chapter" data-level="1" data-path="introduction.html"><a href="introduction.html"><i class="fa fa-check"></i><b>1</b> Introduction</a></li>
+<li class="chapter" data-level="2" data-path="defining-dynamics.html"><a href="defining-dynamics.html"><i class="fa fa-check"></i><b>2</b> Defining ecological dynamics</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="defining-dynamics.html"><a href="defining-dynamics.html#conceptual-elements"><i class="fa fa-check"></i><b>2.1</b> Conceptual elements</a></li>
+<li class="chapter" data-level="2.2" data-path="defining-dynamics.html"><a href="defining-dynamics.html#choosing-entities-and-space"><i class="fa fa-check"></i><b>2.2</b> Choosing the target entities and state space (<span class="math inline">\(\Omega_{0}\)</span>)</a></li>
+<li class="chapter" data-level="2.3" data-path="defining-dynamics.html"><a href="defining-dynamics.html#geometric-elements"><i class="fa fa-check"></i><b>2.3</b> Geometric elements</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="characterizing-dynamics.html"><a href="characterizing-dynamics.html"><i class="fa fa-check"></i><b>3</b> Characterizing ecological dynamics</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="characterizing-dynamics.html"><a href="characterizing-dynamics.html#changes-in-state"><i class="fa fa-check"></i><b>3.1</b> Changes in state</a></li>
+<li class="chapter" data-level="3.2" data-path="characterizing-dynamics.html"><a href="characterizing-dynamics.html#changes-in-direction"><i class="fa fa-check"></i><b>3.2</b> Changes in direction</a></li>
+<li class="chapter" data-level="3.3" data-path="characterizing-dynamics.html"><a href="characterizing-dynamics.html#sub-trajectory-metrics"><i class="fa fa-check"></i><b>3.3</b> Sub-trajectory metrics</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="interpreting-dynamics.html"><a href="interpreting-dynamics.html"><i class="fa fa-check"></i><b>4</b> Interpreting ecological dynamics</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="interpreting-dynamics.html"><a href="interpreting-dynamics.html#interpretation-with-respect-to-features"><i class="fa fa-check"></i><b>4.1</b> Interpretation with respect to features</a></li>
+<li class="chapter" data-level="4.2" data-path="interpreting-dynamics.html"><a href="interpreting-dynamics.html#reference-points"><i class="fa fa-check"></i><b>4.2</b> Interpretation with respect to reference points</a></li>
+<li class="chapter" data-level="4.3" data-path="interpreting-dynamics.html"><a href="interpreting-dynamics.html#ecological-quality-assessment"><i class="fa fa-check"></i><b>4.3</b> Ecological Quality Assessment</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="comparing-trajectories.html"><a href="comparing-trajectories.html"><i class="fa fa-check"></i><b>5</b> Comparing trajectories</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="comparing-trajectories.html"><a href="comparing-trajectories.html#state-vs-reference"><i class="fa fa-check"></i><b>5.1</b> Comparing the state of a target entity with a reference trajectory</a></li>
+<li class="chapter" data-level="5.2" data-path="comparing-trajectories.html"><a href="comparing-trajectories.html#pair-of-trajectories"><i class="fa fa-check"></i><b>5.2</b> Comparing a pair of trajectories</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="variation-in-dynamics.html"><a href="variation-in-dynamics.html"><i class="fa fa-check"></i><b>6</b> Variation in ecological dynamics</a></li>
+<li class="chapter" data-level="7" data-path="comparing-across-spaces.html"><a href="comparing-across-spaces.html"><i class="fa fa-check"></i><b>7</b> Comparing dynamics across <span class="math inline">\(\Omega_{0}\)</span> spaces</a></li>
+<li class="chapter" data-level="8" data-path="transforming-trajectories.html"><a href="transforming-trajectories.html"><i class="fa fa-check"></i><b>8</b> Transforming trajectories</a></li>
+<li class="chapter" data-level="9" data-path="graphical-representations.html"><a href="graphical-representations.html"><i class="fa fa-check"></i><b>9</b> Graphical representations</a></li>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Ecological Trajectory Analysis reference book</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="interpreting-dynamics" class="section level1 hasAnchor" number="4">
+<h1><span class="header-section-number">4</span> Interpreting ecological dynamics<a href="interpreting-dynamics.html#interpreting-dynamics" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="interpretation-with-respect-to-features" class="section level2 hasAnchor" number="4.1">
+<h2><span class="header-section-number">4.1</span> Interpretation with respect to features<a href="interpreting-dynamics.html#interpretation-with-respect-to-features" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="reference-points" class="section level2 hasAnchor" number="4.2">
+<h2><span class="header-section-number">4.2</span> Interpretation with respect to reference points<a href="interpreting-dynamics.html#reference-points" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The ecological meaning of a given position in <span class="math inline">\(\Omega_{0}\)</span> is often difficult to establish. Ordination diagrams only offer a reduced (and sometimes distorted) representation of <span class="math inline">\(\Omega_{0}\)</span>, and the interpretation of their axes relies on correlations with the original features, which may be complex when many features are involved. An alternative, complementary, approach is to relate trajectory states to ecological states of known meaning, which we refer to as <em>reference points</em>. Reference points are ecological states that do not belong to any of the trajectories under study, but that are located in the same multivariate space <span class="math inline">\(\Omega_{0}\)</span>, so that their dissimilarity to trajectory states can be assessed using the same coefficient <span class="math inline">\(d\)</span>. Examples of reference points are the state of undisturbed (reference) and degraded sites in restoration or impact studies, the typical (e.g. centroid) composition of community types or habitats defined in a classification, or target states defined by management objectives. Reference conditions are often better described by a set of ecological states than by a single one, for example when several reference sites have been surveyed to capture the natural variability of undisturbed conditions. In this case, reference points sharing the same meaning can be treated as a <em>reference group</em> (i.e. a reference envelope; <span class="citation">Sturbois et al. (<a href="#ref-Sturbois2023">2023</a>)</span>), represented by its centroid.</p>
+<p>Comparing trajectory states with reference points allows describing ecological dynamics in terms that are directly meaningful: instead of stating that a target entity moved along the first ordination axis, one can state that it departed from the degraded state and approached reference conditions. The simplest comparison is the dissimilarity between each trajectory state and each reference point (or group centroid), whose temporal sequence indicates whether, and how fast, the target entity is approaching or departing from it (see mathematical details in <a href="interpreting-dynamics.html#box-reference-points">Box 5</a>). When several reference points (or groups) are available, these dissimilarities can be summarized in relative terms using <em>fuzzy memberships</em>, borrowed from fuzzy C-means clustering <span class="citation">(<a href="#ref-Bezdek1981">Bezdek 1981</a>)</span>, which express the degree to which an ecological state resembles each reference point relative to the others. Since memberships are bounded between 0 and 1 and add up to one for each ecological state, their temporal changes summarize a trajectory as a sequence of shifts in affinity among reference conditions. For example, memberships can be used to determine when a recovering entity becomes more similar to reference conditions than to the degraded state (i.e. membership above 0.5), or to distinguish trajectories that reach reference conditions from those that stall at intermediate states or reverse their dynamics. The same approach can be applied to cyclical trajectories, for example to describe the seasonal alternation of a community between community types.</p>
+<p>Importantly, dissimilarities and memberships are computed in <span class="math inline">\(\Omega_{0}\)</span>, not in the reduced space of an ordination diagram, so that they are not affected by the distortions of the latter. Nevertheless, reference points can be included in ordination diagrams to facilitate the visual interpretation of trajectories. Two cautionary notes are in order. First, the interpretation obviously depends on the choice of reference points, which should ideally cover the range of ecological conditions relevant for the question at hand. Second, memberships are relative to the set of reference points chosen: an ecological state far from all reference points may still have a high membership to one of them. Hence, memberships should be interpreted together with dissimilarities. The comparison with a single reference envelope can be formalized further to assess the ecological quality of states and trajectories, as explained in the next section.</p>
+<div id="box-reference-points" class="etabox">
+<div class="etabox-title">
+<p>Box 5. Comparing trajectory states with reference points</p>
+</div>
+<p>Let <span class="math inline">\(\mathbf{x}\)</span> be an ecological state belonging to a trajectory, and let <span class="math inline">\(\mathbf{G}_{1}, \dots, \mathbf{G}_{K}\)</span> be a set of <span class="math inline">\(K\)</span> reference groups located in <span class="math inline">\(\Omega_{0}\)</span>, where the <span class="math inline">\(k^{\mathrm{th}}\)</span> group <span class="math inline">\(\mathbf{G}_{k} = \{\mathbf{r}_{k1}, \dots, \mathbf{r}_{kn_{k}}\}\)</span> contains <span class="math inline">\(n_{k} \geq 1\)</span> reference points. A single reference point is simply a group with <span class="math inline">\(n_{k} = 1\)</span>.</p>
+<p><em>Distance to a reference group</em> – The distance between <span class="math inline">\(\mathbf{x}\)</span> and reference group <span class="math inline">\(\mathbf{G}_{k}\)</span> is defined as the distance between <span class="math inline">\(\mathbf{x}\)</span> and the centroid <span class="math inline">\(\mathbf{c}_{k}\)</span> of the group (for <span class="math inline">\(n_{k} = 1\)</span>, <span class="math inline">\(\mathbf{c}_{k} = \mathbf{r}_{k1}\)</span>). Since the coordinates of <span class="math inline">\(\mathbf{c}_{k}\)</span> are not explicitly available, its squared distance to <span class="math inline">\(\mathbf{x}\)</span> is calculated from dissimilarities alone <span class="citation">(<a href="#ref-Anderson2017">Anderson 2017</a>, <a href="#ref-Sturbois2023">Sturbois et al. 2023</a>)</span>:</p>
+<p><span class="math display">\[d^{2}(\mathbf{x}, \mathbf{c}_{k}) = \frac{1}{n_{k}}\sum_{i=1}^{n_{k}} d^{2}(\mathbf{x}, \mathbf{r}_{ki}) - V(\mathbf{G}_{k}) \quad \text{with} \quad V(\mathbf{G}_{k}) = \frac{1}{n_{k}^{2}}\sum_{i=1}^{n_{k}-1}\sum_{j=i+1}^{n_{k}} d^{2}(\mathbf{r}_{ki}, \mathbf{r}_{kj}),\]</span></p>
+<p>where <span class="math inline">\(V(\mathbf{G}_{k})\)</span> is the variability of the reference group (<span class="math inline">\(V(\mathbf{G}_{k}) = 0\)</span> for a single reference point). This equality is exact if <span class="math inline">\(d\)</span> is Euclidean. Otherwise, negative values may arise and are set to zero.</p>
+<p><em>Fuzzy membership</em> (<span class="math inline">\(u\)</span>) – The fuzzy membership of <span class="math inline">\(\mathbf{x}\)</span> to reference group <span class="math inline">\(\mathbf{G}_{k}\)</span> is calculated using the membership equation of fuzzy C-means clustering <span class="citation">(<a href="#ref-Bezdek1981">Bezdek 1981</a>)</span>:</p>
+<p><span class="math display">\[u_{k}(\mathbf{x}) = \left[\sum_{l=1}^{K}\left(\frac{d^{2}(\mathbf{x}, \mathbf{c}_{k})}{d^{2}(\mathbf{x}, \mathbf{c}_{l})}\right)^{1/(m-1)}\right]^{-1},\]</span></p>
+<p>where <span class="math inline">\(m &gt; 1\)</span> is a fuzziness exponent. Memberships fulfill <span class="math inline">\(0 \leq u_{k}(\mathbf{x}) \leq 1\)</span> and <span class="math inline">\(\sum_{k=1}^{K} u_{k}(\mathbf{x}) = 1\)</span>. If <span class="math inline">\(\mathbf{x}\)</span> coincides with <span class="math inline">\(\mathbf{c}_{k}\)</span> then <span class="math inline">\(u_{k}(\mathbf{x}) = 1\)</span> (shared equally if it coincides with several centroids). With <span class="math inline">\(m = 2\)</span>, memberships are inversely proportional to squared distances. As <span class="math inline">\(m\)</span> approaches one, memberships become crisp (i.e. one for the closest centroid and zero for the others), whereas as <span class="math inline">\(m\)</span> increases they become fuzzier, tending to <span class="math inline">\(1/K\)</span>.</p>
+<p><em>Example</em> – Fig. <a href="interpreting-dynamics.html#fig:reference-points">4.1</a>a shows the trajectories of two target entities, A and B, surveyed five times in a two-dimensional Euclidean space, together with a single reference point (“Degraded”, located at the origin) and a reference group of four points (“Reference”, whose centroid is marked with a cross). For state <span class="math inline">\(\mathbf{x}_{A3} = (2.2, 1.9)\)</span>, the squared distances to the four points of “Reference” are 3.17, 6.73, 9.68 and 6.98 (mean 6.64), and the variability of the group is <span class="math inline">\(V = 0.51\)</span>, so that <span class="math inline">\(d^{2}(\mathbf{x}_{A3}, \mathbf{c}) = 6.64 - 0.51 = 6.13\)</span> (i.e. a distance of 2.48, which is the Euclidean distance between <span class="math inline">\(\mathbf{x}_{A3}\)</span> and the centroid). Given that <span class="math inline">\(d^{2}(\mathbf{x}_{A3}, \text{Degraded}) = 8.45\)</span>, the membership of <span class="math inline">\(\mathbf{x}_{A3}\)</span> to “Reference” with <span class="math inline">\(m = 2\)</span> is <span class="math inline">\(u = (1/6.13)/(1/6.13 + 1/8.45) = 0.58\)</span>. Memberships (Fig. <a href="interpreting-dynamics.html#fig:reference-points">4.1</a>b) show that entity A becomes progressively more similar to reference conditions (<span class="math inline">\(u = 0.98\)</span> in the last survey), whereas entity B, after following a similar direction, stalls at an intermediate state and slightly reverses its dynamics in the last survey (<span class="math inline">\(u\)</span> decreases from 0.63 to 0.52), remaining far from the reference centroid (<span class="math inline">\(d = 2.78\)</span>, compared to <span class="math inline">\(d = 0.71\)</span> for entity A).</p>
+
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:reference-points"></span>
+<img src="ecotrajbook_files/figure-html/reference-points-1.png" alt="Comparison of trajectory states with reference points: (a) trajectories of two target entities (A and B) in a two-dimensional state space, together with a single reference point (“Degraded”) and a reference group of four points (“Reference”, its centroid is marked with a cross); (b) temporal changes in the fuzzy membership (\(m = 2\)) of the states of each entity to the “Reference” group." width="100%" />
+<p class="caption">
+Figure 4.1: Comparison of trajectory states with reference points: (a) trajectories of two target entities (A and B) in a two-dimensional state space, together with a single reference point (“Degraded”) and a reference group of four points (“Reference”, its centroid is marked with a cross); (b) temporal changes in the fuzzy membership (<span class="math inline">\(m = 2\)</span>) of the states of each entity to the “Reference” group.
+</p>
+</div>
+</div>
+<div class="ecotrajbox">
+<div class="ecotrajbox-title">
+<p>In ecotraj: reference points</p>
+</div>
+<ul>
+<li><a href="https://emf-creaf.github.io/ecotraj/reference/defineTrajectories.html"><code>defineTrajectories()</code></a> includes reference points in the analysis through argument <code>reference</code>, a vector with the label of each reference point and missing values for trajectory states. Reference points sharing the same label form a <em>reference group</em>. Matrix <span class="math inline">\(\mathbf{D}\)</span> must include both trajectory states and reference points.</li>
+<li><a href="https://emf-creaf.github.io/ecotraj/reference/trajectoryReferenceComparison.html"><code>trajectoryReferenceComparison()</code></a> returns the <em>distance</em> of each trajectory state to each reference point (or group centroid) and its <em>fuzzy memberships</em>, <span class="math inline">\(u\)</span>, with the fuzziness exponent given by <code>m</code> (2 by default).</li>
+</ul>
+<p>Functions that calculate trajectory metrics ignore reference points, while ordination plots display them (see chapter <a href="graphical-representations.html#graphical-representations">9</a>). To compare the states of cycles or fixed-date trajectories with reference points, these should be extracted using <code>drop_reference = FALSE</code>.</p>
+</div>
+</div>
+<div id="ecological-quality-assessment" class="section level2 hasAnchor" number="4.3">
+<h2><span class="header-section-number">4.3</span> Ecological Quality Assessment<a href="interpreting-dynamics.html#ecological-quality-assessment" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<!-- DRAFT: to be revised by authors -->
+<p>Ecological Quality Assessment (EQA) evaluates the state or the dynamics of target entities with respect to reference conditions <span class="citation">(<a href="#ref-Sturbois2023">Sturbois et al. 2023</a>)</span>. Reference conditions are represented by a <em>reference envelope</em>, i.e. a set of ecological states or trajectories considered representative of the desired conditions and whose variability is deemed acceptable. The assessment consists in comparing how far a target is from the center of the envelope with how variable the envelope itself is (see mathematical details in <a href="interpreting-dynamics.html#box-eqa">Box 6</a>). Whereas the fuzzy memberships presented in the previous section express affinity to a reference group <em>relative</em> to other groups, the quality index of EQA refers to a single envelope and does not require defining alternative conditions.</p>
+<p>Two kinds of envelope can be defined. A <em>state envelope</em> is a set of ecological states, and is appropriate when reference conditions can be described without considering dynamics, or when target entities have been observed only once. A <em>trajectory envelope</em> is a set of trajectories, and is appropriate when reference conditions are themselves dynamic (e.g. the temporal variation of undisturbed sites over the study period). In the latter case one can assess the quality of complete trajectories, to know whether the dynamics of the target entity resemble reference dynamics, or that of individual states, to know when the target entity departs from, or returns to, the set of reference trajectories.</p>
+<p>The quality index takes values between zero and one, with one indicating that the target is as close to the center of the envelope as the reference elements are on average. The index is quantitative, but quality classes can be obtained by choosing thresholds. Since results depend on which elements are included in the envelope, their choice should be justified ecologically. When the envelope contains few elements, it is advisable to assess the uncertainty of its variability and of the resulting quality values, for example using bootstrap.</p>
+<div id="box-eqa" class="etabox">
+<div class="etabox-title">
+<p>Box 6. Ecological Quality Assessment</p>
+</div>
+<p>Let <span class="math inline">\(\mathbf{E} = \{\mathbf{e}_{1}, \ldots, \mathbf{e}_{r}\}\)</span> be a reference envelope with <span class="math inline">\(r \geq 2\)</span> elements, which are either ecological states or trajectories, and let <span class="math inline">\(\mathbf{y}\)</span> be a target element of the same kind. Let <span class="math inline">\(\delta\)</span> be the dissimilarity between elements, i.e. <span class="math inline">\(\delta = d\)</span> for ecological states and <span class="math inline">\(\delta = d_{T}\)</span> (see <a href="comparing-trajectories.html#box-pair-of-trajectories">Box 8</a>) for trajectories.</p>
+<p><em>Envelope variability</em> (<span class="math inline">\(V\)</span>) – The variability of the reference envelope is the average squared distance of its elements to their centroid, which is calculated from pairwise dissimilarities:</p>
+<p><span class="math display">\[V(\mathbf{E}) = \frac{1}{r^{2}}\sum_{i=1}^{r-1}\sum_{j=i+1}^{r}\delta^{2}(\mathbf{e}_{i}, \mathbf{e}_{j})\]</span></p>
+<p><em>Squared distance to the envelope</em> (<span class="math inline">\(D^{2}\)</span>) – The squared distance between the target element and the centroid of the envelope is:</p>
+<p><span class="math display">\[D^{2}(\mathbf{y}, \mathbf{E}) = \frac{1}{r}\sum_{i=1}^{r}\delta^{2}(\mathbf{y}, \mathbf{e}_{i}) - V(\mathbf{E})\]</span></p>
+<p>If the target is an individual ecological state <span class="math inline">\(\mathbf{x}\)</span> and <span class="math inline">\(\mathbf{E}\)</span> is a trajectory envelope, <span class="math inline">\(\delta(\mathbf{y}, \mathbf{e}_{i})\)</span> is replaced by the distance between <span class="math inline">\(\mathbf{x}\)</span> and its projection on the <span class="math inline">\(i^{\mathrm{th}}\)</span> reference trajectory.</p>
+<p><em>Quality index</em> (<span class="math inline">\(Q\)</span>) – The ecological quality of the target element with respect to the envelope is <span class="citation">(<a href="#ref-Sturbois2023">Sturbois et al. 2023</a>)</span>:</p>
+<p><span class="math display">\[Q(\mathbf{y}, \mathbf{E}) = \min\left\{1, \; \frac{2}{1 + \left(D^{2}(\mathbf{y}, \mathbf{E})/V(\mathbf{E})\right)^{1/(m-1)}}\right\},\]</span></p>
+<p>where <span class="math inline">\(m &gt; 1\)</span> is a fuzziness exponent. <span class="math inline">\(Q = 1\)</span> if <span class="math inline">\(D^{2} \leq V\)</span>, and <span class="math inline">\(Q\)</span> decreases towards zero as the target moves away from the envelope. The closer <span class="math inline">\(m\)</span> is to one, the sharper this decrease.</p>
+</div>
+<div class="ecotrajbox">
+<div class="ecotrajbox-title">
+<p>In ecotraj: ecological quality assessment</p>
+</div>
+<p>These functions take a distance matrix as input (argument <code>d</code>), instead of an object of class <code>trajectories</code>.</p>
+<ul>
+<li><a href="https://emf-creaf.github.io/ecotraj/reference/referenceEnvelopes.html"><code>stateEnvelopeVariability()</code></a> and <a href="https://emf-creaf.github.io/ecotraj/reference/referenceEnvelopes.html"><code>trajectoryEnvelopeVariability()</code></a> return the <em>variability</em>, <span class="math inline">\(V\)</span>, of a state envelope and of a trajectory envelope, respectively. Bootstrap confidence intervals are added if a number of samples is given (<code>nboot.ci</code>).</li>
+<li><a href="https://emf-creaf.github.io/ecotraj/reference/referenceEnvelopes.html"><code>compareToStateEnvelope()</code></a> returns the <em>quality index</em>, <span class="math inline">\(Q\)</span>, of ecological states with respect to a state envelope, optionally with bootstrap confidence intervals.</li>
+<li><a href="https://emf-creaf.github.io/ecotraj/reference/referenceEnvelopes.html"><code>compareToTrajectoryEnvelope()</code></a> returns the <em>quality index</em>, <span class="math inline">\(Q\)</span>, with respect to a trajectory envelope, for complete trajectories (<code>comparison_target = "trajectories"</code>) or for individual states (<code>comparison_target = "states"</code>).</li>
+</ul>
+<p>Reference elements are specified using argument <code>envelope</code>, and the fuzziness exponent using <code>m</code> (1.5 by default). Squared distances to the envelope, <span class="math inline">\(D^{2}\)</span>, are included in the result with <code>distances_to_envelope = TRUE</code>. See <a href="https://emf-creaf.github.io/ecotraj/articles/IntroductionEQA.html">Introduction to EQA</a>.</p>
+</div>
+
+</div>
+</div>
+<h3>References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0" line-spacing="2">
+<div id="ref-Anderson2017" class="csl-entry">
+Anderson, M. J. 2017. Permutational <span>Multivariate</span> <span>Analysis</span> of <span>Variance</span> <span>(PERMANOVA)</span>. Wiley StatsRef: Statistics Reference Online:1–15.
+</div>
+<div id="ref-Bezdek1981" class="csl-entry">
+Bezdek, J. C. 1981. Pattern <span>Recognition</span> with <span>Fuzzy</span> <span>Objective</span> <span>Function</span> <span>Algorithms</span>. Plenum Press, New York.
+</div>
+<div id="ref-Sturbois2023" class="csl-entry">
+Sturbois, A., M. De Cáceres, A. Bifolchi, F. Bioret, A. Boyé, O. Gauthier, J. Grall, A. Grémare, C. Labrune, A. Robert, G. Schaal, and N. Desroy. 2023. Ecological quality assessment: <span>A</span> framework to report ecosystems quality and their dynamics from reference conditions. Ecosphere 14:e4726.
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="characterizing-dynamics.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="comparing-trajectories.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["ecotrajbook.pdf"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

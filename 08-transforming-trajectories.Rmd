@@ -1,35 +1,81 @@
 # Transforming trajectories {#transforming-trajectories}
 
-ETA allows performing transformations to trajectory data, with the aim to increase the amount of information drawn from analyses. First, the updated framework offers interpolation to estimate ecological states corresponding to unobserved time points. This is specially useful in situations where the target entities have been assessed non-synchronously (or there are missing observations for some trajectories) but synchronous data is required for a given analysis. Second, temporal smoothing of multivariate data can be applied to trajectories with the aim to remove noise and focus on larger-scale temporal trends. It should be noted that temporal smoothing alters most of the ETA metrics and, therefore, its use is recommended for trajectory plots only. Third, centering trajectories can be used to discard the differences between trajectories that are constant in time (i.e. differences in *position*), with the aim to focus on *shape*, *direction* or *speed* [@DeCaceres2019] (removal is complete if $\mathbf{D}$ is metric only). This reduces distances between trajectories, and the ratio of trajectory distances after centering with respect to trajectory distances before centering can be used to describes the proportion of differences in trajectories that are due to ecological dynamics, whereas its complement describes the proportion of differences that are constant in time.
+ETA allows performing transformations to trajectory data, with the aim to increase the amount of information drawn from analyses. First, the updated framework offers interpolation to estimate ecological states corresponding to unobserved time points. This is specially useful in situations where the target entities have been assessed non-synchronously (or there are missing observations for some trajectories) but synchronous data is required for a given analysis. Second, centering trajectories can be used to discard the differences between trajectories that are constant in time (i.e. differences in *position*), with the aim to focus on *shape*, *direction* or *speed* [@DeCaceres2019] (removal is complete if $\mathbf{D}$ is metric only). This reduces distances between trajectories, and the ratio of trajectory distances after centering with respect to trajectory distances before centering can be used to describes the proportion of differences in trajectories that are due to ecological dynamics, whereas its complement describes the proportion of differences that are constant in time. Third, temporal smoothing of multivariate data can be applied to trajectories with the aim to remove noise and focus on larger-scale temporal trends. It should be noted that temporal smoothing alters most of the ETA metrics and, therefore, its use is recommended for trajectory plots only. Finally, a set of synchronous trajectories can be replaced by their *average trajectory*, which summarizes the dynamics shared by a group of entities, such as the replicates of an experimental treatment or a data-driven group determined by unsupervised clustering. The same operation can be applied to the cycles of a cyclical trajectory to obtain an average cycle, for example as a reference to evaluate cycle time shifts.
 
 ::::: {#box-transforming .etabox data-latex=""}
 
 ::: {.etabox-title data-latex=""}
-Box 9. Transforming trajectories
+Box 10. Transforming trajectories
 :::
 
 Let $\{\mathbf{T}_{1}, \mathbf{T}_{2}, \ldots , \mathbf{T}_{r}\}$ be a set of $r$ ecological trajectories and let $n_{1}$, $n_{2}$, …, $n_{r}$ ($n_{i} > 1$) be the size (i.e. number of observations) of each trajectory. Let $\mathbf{D}_{N}$ be a $N\times N$ distance matrix containing pairwise $d$ distances between all states of all trajectories, with $N = n_{1} + n_{2} +\ldots + n_{r}$. Finally, let $\mathbf{G}_{DN}$ be a Gower-centered matrix obtained from matrix $\mathbf{D}_{N}$ [@Gower1966].
 
-*Interpolating trajectories* – Let $t_{1}$, $t_{2}$, …, $t_{n}$ be an ordered set of $n$ times (i.e. $t_{1} < t_{2} < \ldots < t_{n}$) such that $t_{1}$ and $t_{n}$ are comprised in the time interval of all $r$ trajectories. Then, the definition of $\mathbf{T}_{1}$, $\mathbf{T}_{2}$, …, $\mathbf{T}_{r}$ can be transformed using interpolation, such that new observations correspond to $t_{1}$, $t_{2}$, …, $t_{n}$ (and $n_{1} = n_{2} = \ldots = n_{r} = n$).
+*Interpolating trajectories* – Let $t_{1}$, $t_{2}$, …, $t_{n}$ be an ordered set of $n$ times (i.e. $t_{1} < t_{2} < \ldots < t_{n}$) such that $t_{1}$ and $t_{n}$ are comprised in the time interval of all $r$ trajectories. Then, the definition of $\mathbf{T}_{1}$, $\mathbf{T}_{2}$, …, $\mathbf{T}_{r}$ can be transformed using linear interpolation, such that new observations correspond to $t_{1}$, $t_{2}$, …, $t_{n}$ (and $n_{1} = n_{2} = \ldots = n_{r} = n$).
 
 *Centering trajectories* – Let $\mathbf{M}$ be a model matrix describing the membership of states to the $r$ trajectories and $\mathbf{I}$ be an identity matrix of size $N\times N$. Matrix $\mathbf{D}_{N}$ can be transformed into matrix $\mathbf{D}^{c}_{N}$, so that the differences in trajectory centroids are removed, by [@Anderson2017]: (1) Defining a model projection matrix $\mathbf{H} =\mathbf{M}\cdot (\mathbf{M}^{t}\cdot \mathbf{M})^{-1}\cdot \mathbf{M}^{t}$; (2) Calculating the model residual matrix $\mathbf{R} = [R_{ij}] = (\mathbf{I} - \mathbf{H}^{t})\cdot \mathbf{G}_{DN}\cdot (\mathbf{I} - \mathbf{H})$; (3) Back-transforming $\mathbf{R}$ to a distance matrix $\mathbf{D}^{c}_{N} = [d^{c}]$ where $d^{c}_{ij} = (R_{ii} - 2\cdot R_{ij} + R_{jj})^{1/2}$. Instead of removing differences in centroids, note that $\mathbf{D}_{N}$ can be transformed so that trajectories are shifted differently, for example to have the same initial ecological state.
 
 *Temporal smoothing* – Let $b$ be a kernel scale parameter determining the strength of the smoothing. Now let $\mathbf{M} = [m_{ij}]$ be a $N\times N$ model matrix obtained by applying a Gaussian kernel smoother where:
 
-<!-- COMMENT (unknown author, 2025-04-22) on "Matrix DN can be transformed into DsN, so that trajectories ... (Kii – 2·Kij + Kjj)1/2.": To be revised -->
 
 $$m_{ij} = \exp\left[-\frac{(t_i-t_j)^2}{2 \cdot b^2}\right]$$
 
 if the corresponding observations $\mathbf{o}_{i}$ and $\mathbf{o}_{j}$ belong to the same trajectory and $m_{ij} = 0$ otherwise. Matrix $\mathbf{D}_{N}$ can be transformed into $\mathbf{D}^{s}_{N}$, so that trajectories are smoothed by: (1) Defining a model projection matrix $\mathbf{H} =\mathbf{M}\cdot (\mathbf{M}^{t}\cdot \mathbf{M})^{-1}\cdot \mathbf{M}^{t}$; (2) Calculating the smoothed Gower matrix $\mathbf{K} = [K_{ij}] = \mathbf{H}^{t}\cdot \mathbf{G}_{DN}\cdot \mathbf{H}$; (3) Back-transforming $\mathbf{K}$ to a distance matrix $\mathbf{D}^{s}_{N} = [d^{s}]$ where $d^{s}_{ij} = (K_{ii} - 2\cdot K_{ij} + K_{jj})^{1/2}$.
 
-(ref:cap-transforming) Illustration of the effect of transforming trajectories using the Harper data set of forest dynamics used in @DeCaceres2019. Original (untransformed) trajectories are shown in panel (a). Panel (b) shows the effect of centering (i.e. shifting trajectories so that trajectory centers align). Panel (c) shows the effect of applying a temporal smoothing.
+*Averaging trajectories* – Let $\{\mathbf{T}_{1}, \ldots, \mathbf{T}_{g}\}$ be a group of $g$ synchronous trajectories of size $n$. The average trajectory is $\overline{\mathbf{T}} = \{(\mathbf{c}_{1}, t_{1}), \ldots, (\mathbf{c}_{n}, t_{n})\}$, where $\mathbf{c}_{i}$ is the centroid of the $g$ ecological states observed at $t_{i}$. The squared distance between any state $\mathbf{x}$ and $\mathbf{c}_{i}$ is obtained from dissimilarities alone, using the expression for the distance to the centroid of a reference group (see [Box 5](#box-reference-points)).
 
-```{r transforming, fig.cap="(ref:cap-transforming)", fig.width=9, fig.height=3.4}
-eta_panels(
-  "images/transforming-a.png",
-  "images/transforming-b.png",
-  "images/transforming-c.png"
-)
+(ref:cap-transforming) Effect of transforming trajectories, illustrated using the Harper data set of forest dynamics used in @DeCaceres2019 (8 forest plots surveyed 9 times): (a) original (untransformed) trajectories; (b) trajectories after centering (i.e. shifted so that trajectory centroids coincide); (c) average trajectories of three groups of plots (in color), together with the original trajectories (in gray); (d) trajectories after temporal smoothing. Colors in (a), (b) and (d) identify forest plots, with similar colors (greens, purples and oranges) corresponding to plots of the same group in (c). Each panel is a separate principal coordinates analysis, so that axes are not comparable between panels.
+
+```{r transforming, fig.cap="(ref:cap-transforming)", fig.width=8, fig.height=8}
+library(ecotraj)
+data("avoca")
+# Dissimilarity in forest structure and composition, as in De Cáceres et al. (2019)
+avoca_D <- vegclust::vegdiststruct(avoca_strat, method = "manhattan",
+                                   transform = function(x) log(x + 1))
+avoca_years <- c(1971, 1974, 1978, 1983, 1987, 1993, 1999, 2004, 2009)
+avoca_x <- defineTrajectories(avoca_D, sites = avoca_sites,
+                              times = avoca_years[avoca_surveys])
+# Average trajectories of three groups of plots, keeping the original trajectories
+avoca_groups <- list("group 1" = c("1", "2", "7"),
+                     "group 2" = c("3", "5", "6"),
+                     "group 3" = c("4", "8"))
+avoca_average <- avoca_x
+for (g in names(avoca_groups)) {
+  avoca_average <- averageTrajectories(avoca_average, group = avoca_groups[[g]],
+                                       keep_members = TRUE, output_name = g)
+}
+# Similar colors for plots of the same group
+plot_colors <- c("1" = "#1B7837", "2" = "#7FBF7B", "7" = "#A6A61D",
+                 "3" = "#542788", "5" = "#998EC3", "6" = "#C51B7D",
+                 "4" = "#B35806", "8" = "#F1A340")[unique(avoca_x$metadata$sites)]
+average_colors <- c(rep("grey75", 8), "#1B7837", "#542788", "#B35806")
+par(mfrow = c(2, 2), mar = c(4, 4, 2, 0.5), mgp = c(2.3, 0.8, 0))
+panel_label <- function(text) mtext(text, side = 3, adj = 0, line = 0.4, font = 2)
+trajectoryPCoA(avoca_x, traj.colors = plot_colors, length = 0.07, lwd = 2)
+panel_label("a) Original")
+trajectoryPCoA(centerTrajectories(avoca_x), traj.colors = plot_colors, length = 0.07, lwd = 2)
+panel_label("b) Centering")
+trajectoryPCoA(avoca_average, traj.colors = average_colors, length = 0.07, lwd = 2)
+panel_label("c) Averaging")
+trajectoryPCoA(smoothTrajectories(avoca_x), traj.colors = plot_colors, length = 0.07, lwd = 2)
+panel_label("d) Smoothing")
 ```
+
+
+:::::
+
+::::: {.ecotrajbox data-latex=""}
+
+::: {.ecotrajbox-title data-latex=""}
+In ecotraj: transforming trajectories
+:::
+
+The following transforming functions return a new object of class `trajectories`, which can be used in any other analysis. If applied to cycles or fixed-date trajectories, these are transformed instead of the complete trajectories.
+
+- [`interpolateTrajectories()`](https://emf-creaf.github.io/ecotraj/reference/transformTrajectories.html) *interpolates* trajectories to a new set of observation times (`times`), which must lie within the time limits of the original trajectories.
+- [`centerTrajectories()`](https://emf-creaf.github.io/ecotraj/reference/transformTrajectories.html) *centers* trajectories. Argument `exclude` indicates observations to be left out when calculating trajectory centroids, which allows for example aligning trajectories by their initial states.
+- [`smoothTrajectories()`](https://emf-creaf.github.io/ecotraj/reference/transformTrajectories.html) applies *temporal smoothing*, with the kernel scale parameter $b$ given by `kernel_scale`. By default, consecutive surveys are assumed to be separated by one unit of time (otherwise, survey times should be given in `survey_times`) and the initial and final states are not modified (`fixed_endpoints = TRUE`).
+- [`averageTrajectories()`](https://emf-creaf.github.io/ecotraj/reference/transformTrajectories.html) *averages* synchronous trajectories, either all of them or those specified in `group`.
+
+An illustration of trajectory transformation is given in vignette [Transforming trajectories](https://emf-creaf.github.io/ecotraj/articles/TransformingTrajectories.html).
 
 :::::

@@ -1,8 +1,4 @@
-# Characterizing trajectories {#characterizing-trajectories}
-
-<!-- COMMENT (unknown author, 2025-04-21) on "Consecutive net change values within a triplet of ... (Sturbois et al. 2021b).": In my opinion Martina has explored this much more in depth, through her study of resilience which, nonetheless, should be kept separated from ETA. I prefer to leave this part to her. -->
-
-<!-- COMMENT (unknown author, 2025-04-21) on "measures the fraction of the trajectory path that finally ... change of the trajectory": Anthony: As said during our meeting, that may need some simulations to look for the respective behavior of both metrics -->
+# Characterizing ecological dynamics {#characterizing-dynamics}
 
 ## Changes in state
 
@@ -22,7 +18,7 @@ Let $\mathbf{D} = [d]$ be a $n \times n$ squared distance matrix containing the 
 
 $$L(\mathbf{T}) = \sum_{i=1}^{n-1} L(\mathbf{s}_i)$$
 
-*Segment speed* ($S(\mathbf{s})$) – When associated to explicit time coordinates $t_{\mathrm{start}}$ and $t_{\mathrm{end}}$, the speed of change of a directed segment $s$ is defined as the length divided by its duration, i.e. $S(\mathbf{s}) = L(\mathbf{s})/(t_{\mathrm{start}} - t_{\mathrm{end}})$.
+*Segment speed* ($S(\mathbf{s})$) – When associated to explicit time coordinates $t_{\mathrm{start}}$ and $t_{\mathrm{end}}$, the speed of change of a directed segment $s$ is defined as the length divided by its duration, i.e. $S(\mathbf{s}) = L(\mathbf{s})/(t_{\mathrm{end}} - t_{\mathrm{start}})$.
 
 *Trajectory speed* ($S(\mathbf{T})$) – The speed of change in trajectory $\mathbf{T}$ of size $n$ is estimated as the total path length divided by its duration, i.e. $S(\mathbf{T}) = L(\mathbf{T})/(t_{n} - t_{1})$.
 
@@ -53,9 +49,24 @@ eta_panels(
 
 :::::
 
+::::: {.ecotrajbox data-latex=""}
+
+::: {.ecotrajbox-title data-latex=""}
+In ecotraj: changes in state
+:::
+
+- [`trajectoryLengths()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryMetrics.html) returns the *length* of each segment, $L(\mathbf{s})$, and the *total path length*, $L(\mathbf{T})$. With `relativeToInitial = TRUE` it returns instead the *net change* of each state, $\mathit{NC}(\mathbf{x}_{i})$. With `all = TRUE` it returns the distances between all pairs of states.
+- [`trajectorySpeeds()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryMetrics.html) returns *segment speeds*, $S(\mathbf{s})$, and the *trajectory speed*, $S(\mathbf{T})$, using the `times` given when defining trajectories.
+- [`trajectoryInternalVariation()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryMetrics.html) returns the *internal sum of squares*, $\mathit{SS}(\mathbf{T})$, the *internal variation*, $\mathit{Var}(\mathbf{T})$, and the contribution of each state, which is absolute by default and relative with `relativeContributions = TRUE`.
+- [`trajectoryLengths2D()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryMetrics.html) and [`trajectorySpeeds2D()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryMetrics.html) calculate lengths and speeds from two-dimensional coordinates (e.g. ordination axes) instead of $\mathbf{D}$.
+
+There are no dedicated functions for $\mathit{RDT}$ and $\mathit{NCR}$, but both can be calculated from the net changes and path lengths returned by `trajectoryLengths()`.
+
+:::::
+
 ## Changes in direction
 
-While the former metrics focus on the magnitude of temporal changes in the location of ecological *states*, a second group of metrics focus on quantifying changes in the *direction* (i.e. the nature) of ecological dynamics (see [Box 4](#box-changes-in-direction)). Even though angles can be assessed between any pair of directed segments, the change of direction between *consecutive* directed segments of a trajectory is most often of interest to identify abrupt dynamics [@Matthews2013; @Toumi2023]. 0º values indicate that the three states are completely aligned and there is no change in direction; whereas 180º values indicate that the two vectors are aligned but they are opposite in sense (i.e. origins and endpoints are at opposite ends leading to reversed vectors). It may also be of interest to study angles with respect to an initial state, or with respect to two ordination arbitrary axes after they have been interpreted ecologically [@Sturbois2021b]. Finally, one may evaluate the overall trajectory directionality (i.e. the degree to which the community is consistently following a particular direction in $\Omega_{0}$), which may be useful, for example, to distinguish between entities subjected to stabilizing (non-directional) environmental forces from those influenced by directional ones such as progressive climate changes [@DeCaceres2019]. The cyclical analogue of directionality is cycle convexity, which is an indication of the complexity of cyclical dynamics [@djeghri_going_2026].
+While the former metrics focus on the magnitude of temporal changes in the location of ecological *states*, a second group of metrics focus on quantifying changes in the *direction* of ecological dynamics (see [Box 4](#box-changes-in-direction)). Even though angles can be assessed between any pair of directed segments, the change of direction between *consecutive* directed segments of a trajectory is most often of interest to identify abrupt dynamics [@Matthews2013; @Toumi2023]. 0º values indicate that the three states are completely aligned and there is no change in direction; whereas 180º values indicate that the two vectors are aligned but they are opposite in sense (i.e. origins and endpoints are at opposite ends leading to reversed vectors). It may also be of interest to study angles with respect to an initial state, or with respect to two ordination arbitrary axes after they have been interpreted ecologically [@Sturbois2021b]. Finally, one may evaluate the overall trajectory directionality (i.e. the degree to which the community is consistently following a particular direction in $\Omega_{0}$), which may be useful, for example, to distinguish between entities subjected to stabilizing (non-directional) environmental forces from those influenced by directional ones such as progressive climate changes [@DeCaceres2019]. The cyclical analogue of directionality is cycle convexity, which is an indication of the complexity of cyclical dynamics [@djeghri_going_2026].
 
 ::::: {#box-changes-in-direction .etabox data-latex=""}
 
@@ -63,7 +74,6 @@ While the former metrics focus on the magnitude of temporal changes in the locat
 Box 4. Characterizing changes in direction
 :::
 
-<!-- COMMENT (unknown author, 2025-04-15) on "Box 4. Characterizing changes in direction": A figure reelaborated from Anthony’s 2021 paper could be useful to illustrate the different angles, at the bottom of this box. Not sure if we need to illustrate directionality or convexity -->
 
 Let $\{\mathbf{x}_{i}, \mathbf{x}_{j}, \mathbf{x}_{k}\}$ be a triplet of ecological states of a trajectory $\mathbf{T}$ that are ordered in time (i.e., $t_{i} < t_{j} < t_{k}$). Let $\{d(\mathbf{x}_{i}, \mathbf{x}_{j}), d(\mathbf{x}_{i}, \mathbf{x}_{k}), d(\mathbf{x}_{j}, \mathbf{x}_{k})\}$ the set of distances between those states, taken from matrix $\mathbf{D}$.
 
@@ -94,6 +104,19 @@ eta_panels(
 
 :::::
 
+::::: {.ecotrajbox data-latex=""}
+
+::: {.ecotrajbox-title data-latex=""}
+In ecotraj: changes in direction
+:::
+
+- [`trajectoryAngles()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryMetrics.html) returns the angles $\theta$ between consecutive segments, in degrees, together with their circular mean, standard deviation and mean resultant length. With `relativeToInitial = TRUE` it returns the angles $\omega$ with respect to the initial state, and with `all = TRUE` the angles of all ordered triplets.
+- [`trajectoryAngles2D()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryMetrics.html) calculates angles from two-dimensional coordinates. With `betweenSegments = FALSE` it returns the angles $\alpha$, measured with respect to the second axis.
+- [`trajectoryDirectionality()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryMetrics.html) returns the *trajectory directionality*, $\mathit{DIR}(\mathbf{T})$. If a number of permutations is given (`nperm`), it also tests whether directionality is larger than expected if the order of surveys were random.
+- [`cycleConvexity()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryCyclical.html) returns the *cycle convexity*, $\mathit{CONV}(\mathbf{C})$. Its input should be the complete cyclical trajectory, not the output of `extractCycles()`.
+
+:::::
+
 ## Sub-trajectory metrics
 
 Any metric applying to trajectories can also be applied to trajectory subsets. This means that properties like trajectory speed, directionality or variability can be calculated on sub-trajectories (and trajectory sections). In this section we introduce two ways in which this possibility is explored.
@@ -105,3 +128,17 @@ Trajectory metrics can be evaluated on sub-trajectories defined using *moving wi
 **Two-level trajectory analysis**
 
 Trajectory metrics such as those presented in this chapter or others can be evaluated on sub-trajectories corresponding to temporal sub-units. This evaluation produces a new $\Omega$ space that can be also represented using trajectory analyses.  For example, @sturbois_advancing_2026 proposed an approach to movement analysis based on the study of multivariate trajectories in two complementary spaces: (i) a classical geographical space, derived from raw spatial (e.g. longitude/latitude) data; and (ii) a space of movement metrics, built from applying several movement metrics to geographic sub-trajectories.
+
+::::: {.ecotrajbox data-latex=""}
+
+::: {.ecotrajbox-title data-latex=""}
+In ecotraj: multiple metrics and sub-trajectories
+:::
+
+- [`trajectoryMetrics()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryMetrics.html) calculates several metrics at once for each trajectory: size, duration, length, mean speed, mean angle, directionality and internal variation. It can also be applied to trajectory sections and fixed-date trajectories.
+- [`cycleMetrics()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryCyclical.html) is the equivalent for cycles, and includes convexity. Like `cycleConvexity()`, it takes the complete cyclical trajectory as input.
+- [`trajectoryWindowMetrics()`](https://emf-creaf.github.io/ecotraj/reference/trajectoryMetrics.html) calculates the same metrics as `trajectoryMetrics()` on *moving windows* centered on each observation. Windows include the observations at a distance of at most `bandwidth` from the center, in number of surveys (`type = "surveys"`) or in units of time (`type = "times"`).
+
+*Two-level trajectory analysis* does not need specific functions: the metrics obtained at the first level are used to calculate a new matrix $\mathbf{D}$, from which second-level trajectories are defined using `defineTrajectories()`. See [Introduction to two-level trajectory analysis](https://emf-creaf.github.io/ecotraj/articles/Introduction2TAT.html).
+
+:::::
