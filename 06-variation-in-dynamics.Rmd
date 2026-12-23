@@ -1,12 +1,30 @@
 # Variation in ecological dynamics {#variation-in-dynamics}
 
+If $\mathbf{D}_{0}$ contains information on the dynamics of entities observed synchronously, one can decompose the total sum of squares of $\mathbf{D}_{0}$ into differences between entities that are constant in time (e.g. spatial variation), temporal changes that are common to all entities (e.g. temporal variation) and the temporal changes that differ between entities (e.g. the space-time interaction) [@Legendre2010] (see [Box 9](#box-variation)). 
+
+There is an alternative way to study variation in ecological dynamics. Being able to measure the resemblance all pairs of trajectories (see [Box 8](#box-pair-of-trajectories)) leads to a dissimilarity matrix $\mathbf{D}_{T} = [d_{T}]$ that defines a multidimensional space of dynamic resemblance ($\Omega_{T}$) [@DeCaceres2019]. This opens the door to new ways of *representing*, *quantifying* and *analyzing* the variation in ecological dynamics existing across a given data set. In the context of community ecology, this was called *second-stage community analysis* by @Clarke2006, but we will avoid this terminology here.
+
+With respect to representation, if we conduct an ordination analysis on $\mathbf{D}_{T}$, such as Principal Coordinates Analysis [@Gower1966], we will obtain a Cartesian representation where each point corresponds to the ecological dynamics of a given entity. The closer two points are in this representation, the more similar in ecological dynamics are the corresponding entities, complementing the representation of the original trajectories (see Fig. \@ref(fig:trajectory-space)).
+
+Analogously to quantifying the compositional variation across space (a.k.a. *beta diversity*) using multivariate sums of squares and variance metrics [@Legendre2013], we can use multivariate sums of squares and variance statistics on $\mathbf{D}_{T}$ to represent the variation of ecological dynamics contained in a given data set. Moreover, the relative contribution of each ecological entity to the overall variation in dynamics can be assessed, so that we can determine which entities have more distinct dynamics. 
+
+The variation of $\Omega_{T}$ can be further analyzed. If one determines (e.g. using cluster analysis on $\mathbf{D}_{T}$) groups of entities having similar ecological dynamics, this leads to defining regions in $\Omega_{T}$ corresponding to different ecological dynamic regimes [@SanchezPinillos2023]. Alternatively, constrained ordination can be conducted on $\Omega_{T}$ with respect to factors that may contribute to explain differences in dynamics. For example, if the ecological dynamics under study correspond to the result of different experimental treatments, one can test whether treatment differences effectively led to different dynamic outcomes. 
+
 ::::: {#box-variation .etabox data-latex=""}
 
 ::: {.etabox-title data-latex=""}
 Box 9. Variation in ecological dynamics
 :::
 
-Let $\{\mathbf{T}_{1}, \mathbf{T}_{2}, \ldots , \mathbf{T}_{r}\}$ be a set of $r$ ecological trajectories and let $n_{1}$, $n_{2}$, …, $n_{r}$ ($n_{i} > 1$) be the size (i.e. number of observations) of each trajectory. Let now $\mathbf{D}_{T} = [d_{T}]$ be an $r \times r$ symmetric squared matrix of dissimilarity values between pairs of trajectories obtained using a suitable coefficient $d_{T}$ (see [Box 8](#box-pair-of-trajectories)).
+Let $\{\mathbf{T}_{1}, \mathbf{T}_{2}, \ldots , \mathbf{T}_{r}\}$ be a set of $r$ ecological trajectories and let $n_{1}$, $n_{2}$, …, $n_{r}$ ($n_{i} > 1$) be the size (i.e. number of observations) of each trajectory. 
+
+*Decomposition of variation in $\Omega_0$* – If the $r$ trajectories are synchronous, each with $n$ observations, the total sum of squares of the $r \cdot n$ ecological states in $\Omega_{0}$ can be decomposed as:
+
+$$\mathit{SS}_\mathrm{total} = \mathit{SS}_\mathrm{entities} + \mathit{SS}_\mathrm{time} + \mathit{SS}_\mathrm{interaction}$$
+
+where $\mathit{SS}_{\mathrm{entities}}$ corresponds to differences between trajectories that are constant in time (i.e. differences in the position of trajectory centroids), $\mathit{SS}_{\mathrm{time}}$ corresponds to temporal changes that are common to all trajectories, and $\mathit{SS}_{\mathrm{interaction}}$ corresponds to temporal changes that differ between trajectories. The first component is obtained by subtracting the internal variation of trajectories from the total, i.e. $\mathit{SS}_{\mathrm{entities}} = \mathit{SS}_{\mathrm{total}} - \sum_{i=1}^{r}\mathit{SS}(\mathbf{T}_{i})$, so that $\mathit{SS}_{\mathrm{time}} + \mathit{SS}_{\mathrm{interaction}} = \sum_{i=1}^{r}\mathit{SS}(\mathbf{T}_{i})$. Analogously, $\mathit{SS}_{\mathrm{time}}$ is obtained by subtracting from the total the sums of squares of the $r$ states observed at each time. Variance estimates result from dividing the components by $r - 1$, $n - 1$ and $(r - 1)\cdot(n - 1)$ degrees of freedom, respectively. Unlike $\mathit{SS}_{\mathrm{ED}}$, which is calculated in $\Omega_{T}$, this decomposition is conducted in $\Omega_{0}$.
+
+Let now $\mathbf{D}_{T} = [d_{T}]$ be an $r \times r$ symmetric squared matrix of dissimilarity values between pairs of trajectories obtained using a suitable coefficient $d_{T}$ (see [Box 8](#box-pair-of-trajectories)).
 
 *Trajectory space* ($\Omega_{T}$) – Multidimensional space of trajectory resemblance, defined by the matrix $\mathbf{D}_{T}$.
 
@@ -18,17 +36,7 @@ $$\mathit{SS}_\mathrm{ED} = \frac{1}{r} \sum_{i=1}^{r-1} \sum_{j=i+1}^{r} d_{T,i
 
 *Local contributions to dynamic beta diversity* ($\mathit{LCdBD}$) – Let $\mathbf{G}_{DT}$ be a Gower-centered matrix obtained from matrix $\mathbf{D}_{\mathbf{T}}$ [@Gower1966]. If $\Omega_{0}$ is a space of species composition and $\mathbf{T}_{1}$, $\mathbf{T}_{2}$, …, $\mathbf{T}_{r}$ correspond to $r$ spatial units that have been sampled synchronously, the local contributions of individual spatial units to dynamic beta diversity are defined as $\mathit{LCdBD} = \mathrm{diag}(\mathbf{G}_{DT})/\mathit{SS}_{\mathrm{ED}}$. Otherwise, the same statistics can be calculated but they can only be interpreted as the relative contribution of individual trajectories to $\mathit{VAR}_{\mathrm{ED}}$.
 
-<!-- DRAFT: to be revised by authors -->
-
-*Decomposition of variation* – If the $r$ trajectories are synchronous, each with $n$ observations, the total sum of squares of the $r \cdot n$ ecological states in $\Omega_{0}$ can be decomposed as:
-
-$$\mathit{SS}_\mathrm{total} = \mathit{SS}_\mathrm{entities} + \mathit{SS}_\mathrm{time} + \mathit{SS}_\mathrm{interaction}$$
-
-where $\mathit{SS}_{\mathrm{entities}}$ corresponds to differences between trajectories that are constant in time (i.e. differences in the position of trajectory centroids), $\mathit{SS}_{\mathrm{time}}$ corresponds to temporal changes that are common to all trajectories, and $\mathit{SS}_{\mathrm{interaction}}$ corresponds to temporal changes that differ between trajectories. The first component is obtained by subtracting the internal variation of trajectories from the total, i.e. $\mathit{SS}_{\mathrm{entities}} = \mathit{SS}_{\mathrm{total}} - \sum_{i=1}^{r}\mathit{SS}(\mathbf{T}_{i})$, so that $\mathit{SS}_{\mathrm{time}} + \mathit{SS}_{\mathrm{interaction}} = \sum_{i=1}^{r}\mathit{SS}(\mathbf{T}_{i})$. Analogously, $\mathit{SS}_{\mathrm{time}}$ is obtained by subtracting from the total the sums of squares of the $r$ states observed at each time. Variance estimates result from dividing the components by $r - 1$, $n - 1$ and $(r - 1)\cdot(n - 1)$ degrees of freedom, respectively. Unlike $\mathit{SS}_{\mathrm{ED}}$, which is calculated in $\Omega_{T}$, this decomposition is conducted in $\Omega_{0}$.
-
 *Ecological dynamic regime* ($\mathbf{R}$) – Region in the trajectory space ($\Omega_{T}$) defined by a set of $m$ ecological trajectories ($m \le r$) with more similar geometrical patterns between each other than with any other trajectory in the same multidimensional space [@SanchezPinillos2023].
-
-*Representative trajectory* – An ecological trajectory representing the main dynamical patterns in a dynamic regime and summarizing its geometric characteristics [@SanchezPinillos2023].
 
 *Dynamic regime dissimilarity* ($d_{R}$) – Let $\mathbf{R}_1 = \{\mathbf{T}_{1j}\}_{j=1}^{m_1}$ and $\mathbf{R}_2 = \{\mathbf{T}_{2j}\}_{j=1}^{m_2}$ be two dynamic regimes with $m_{1}$ and $m_{2}$ trajectories, respectively. The dynamic regime dissimilarity between $\mathbf{R}_{1}$ and $\mathbf{R}_{2}$ is defined as [@SanchezPinillos2023]:
 
@@ -36,13 +44,45 @@ $$d_R(\mathbf{R}_1,\mathbf{R}_2) = \frac{1}{m_1} \sum_{i=1}^{m_1} \min_j \{d_T(\
 
 Like some coefficients of dissimilarity between trajectories, $d_{R}$ is generally asymmetric but can be symmetrized. For a given set of $e$ dynamic regimes, we may construct an $e\times e$ squared matrix ($\mathbf{D}_{R}$) containing the dissimilarities between each pair of EDRs [@SanchezPinillos2023].
 
-(ref:cap-trajectory-space) Illustration of the relationship between trajectories in the state space ($\Omega_{0}$; left panel) and in the trajectory space ($\Omega_{T}$; right panel), the second allowing the estimation of variation in ecological dynamics or the definition (via clustering) of dynamic regimes.
+(ref:cap-trajectory-space) Illustration of the relationship between trajectories in the state space ($\Omega_{0}$; panel a) and in the trajectory space ($\Omega_{T}$; panel b), the second allowing the estimation of variation in ecological dynamics or the definition (via clustering) of dynamic regimes. Both panels are principal coordinates analyses of the *avoca* data set of package **ecotraj** (8 forest plots surveyed 9 times) used in @DeCaceres2019: (a) represents the dissimilarities between ecological states ($\mathbf{D}$), where each forest plot is a sequence of arrows; and (b) represents the dissimilarities between trajectories ($\mathbf{D}_{T}$, calculated using $d_{\mathrm{DSP}}$), where each forest plot is a single point. Numbers and colors identify forest plots.
 
-```{r trajectory-space, fig.cap="(ref:cap-trajectory-space)", fig.width=8, fig.height=4}
-eta_panels(
-  placeholder("Trajectories in the state space"),
-  placeholder("Trajectories in the trajectory space")
-)
+```{r trajectory-space, fig.cap="(ref:cap-trajectory-space)", fig.width=8, fig.height=4.2}
+library(ecotraj)
+data("avoca")
+# Dissimilarity in forest structure and composition, as in De Cáceres et al. (2019)
+avoca_D <- vegclust::vegdiststruct(avoca_strat, method = "manhattan",
+                                   transform = function(x) log(x + 1))
+avoca_years <- c(1971, 1974, 1978, 1983, 1987, 1993, 1999, 2004, 2009)
+avoca_x <- defineTrajectories(avoca_D, sites = avoca_sites,
+                              times = avoca_years[avoca_surveys])
+# Same colors as in the figure on trajectory transformations
+plot_ids <- unique(avoca_x$metadata$sites)
+plot_colors <- c("1" = "#1B7837", "2" = "#7FBF7B", "7" = "#A6A61D",
+                 "3" = "#542788", "5" = "#998EC3", "6" = "#C51B7D",
+                 "4" = "#B35806", "8" = "#F1A340")[plot_ids]
+par(mfrow = c(1, 2), mar = c(4, 4, 2, 0.5), mgp = c(2.3, 0.8, 0))
+plot_labels <- function(xy) {
+  points(xy, pch = 21, bg = "white", col = plot_colors, cex = 2.6, lwd = 2)
+  text(xy, labels = plot_ids, cex = 0.8)
+}
+# State space, with labels at the last survey of each forest plot
+state_pcoa <- trajectoryPCoA(avoca_x, traj.colors = plot_colors, length = 0.07, lwd = 2)
+last <- sapply(plot_ids, function(s) {
+  sel <- which(avoca_x$metadata$sites == s)
+  sel[which.max(avoca_x$metadata$surveys[sel])]
+})
+plot_labels(state_pcoa$points[last, 1:2])
+mtext(expression(bold("a) State space (") * Omega[0] * bold(")")), side = 3, adj = 0, line = 0.4)
+# Trajectory space (same type of PCoA as in trajectoryPCoA)
+avoca_DT <- trajectoryDistances(avoca_x, distance.type = "DSPD")
+traj_pcoa <- cmdscale(avoca_DT, k = 2, eig = TRUE, add = TRUE)
+# The sign of axes is arbitrary: axis 2 is reversed to ease the comparison with panel a
+traj_xy <- traj_pcoa$points[plot_ids, ] %*% diag(c(1, -1))
+traj_var <- round(100 * traj_pcoa$eig / sum(traj_pcoa$eig))
+plot(traj_xy, type = "n", asp = 1, xlim = range(traj_xy[, 1]) * 1.1,
+     xlab = paste0("PCoA 1 (", traj_var[1], "%)"), ylab = paste0("PCoA 2 (", traj_var[2], "%)"))
+plot_labels(traj_xy)
+mtext(expression(bold("b) Trajectory space (") * Omega[T] * bold(")")), side = 3, adj = 0, line = 0.4)
 ```
 
 :::::

@@ -61,7 +61,9 @@ ETA includes two main ways to compare a pair of trajectories: the analysis of th
 
 Convergence and divergence are not the only way in which two trajectories can move relative to each other. For example, two entities can change side by side in the same direction, or one can follow the path of the other. *Dynamic correspondence* tests whether two trajectories move in similar or in opposite directions, irrespective of whether the distance between them changes. *Relative Trajectory Movement Assessment* [RTMA; @djeghri_uncovering_2026] combines the symmetric convergence test, the two asymmetric convergence tests and the dynamic correspondence test to assign one relationship to each pair of trajectories, such as *convergence*, *parallel* or *pursuit* (see details in [Box 8](#box-pair-of-trajectories)). Since it relies on trend tests, RTMA needs relatively long trajectories, and it is not well suited to pairs whose relative movement changes over time (e.g. trajectories that first converge, cross and then diverge). Its results should therefore be interpreted together with trajectory plots.
 
-Calculating the dissimilarity between a pair of trajectories allows quantifying the resemblance in dynamics of the corresponding pair of ecological entities. There are multiple ways of assessing the dissimilarity in dynamics [@Clarke2006; @Besse2016; @DeCaceres2019]. Those recommended in ETA are mathematically described in [Box 8](#box-pair-of-trajectories). If the two trajectories to be compared are synchronous, a straightforward way is to calculate the average (across surveys) of the dissimilarity between the ecological states of the two trajectories. For the non-synchronous case, @DeCaceres2019 introduced the *directed segment path distance*, which has the advantage of taking into account differences in *position*, *shape* and *direction*. Here we introduce *time-sensitive path distance*, a new dissimilarity coefficient that allows, in addition, accounting for differences in *speed* in the assessment of trajectory resemblance. This new coefficient reduces to the above-mentioned average of dissimilarity between states across surveys when the two trajectories are synchronous.
+Calculating the dissimilarity between a pair of trajectories allows quantifying the resemblance in dynamics of the corresponding pair of ecological entities. There are multiple ways of assessing the dissimilarity in dynamics [@Clarke2006; @Besse2016; @DeCaceres2019]. Those recommended in ETA are mathematically described in [Box 8](#box-pair-of-trajectories). If the two trajectories to be compared are synchronous, a straightforward way is to calculate the average (across surveys) of the dissimilarity between the ecological states of the two trajectories. For the non-synchronous case, @DeCaceres2019 introduced the *directed segment path distance*, which has the advantage of taking into account differences in *position*, *shape* and *direction*. Here we introduce *time-sensitive path distance*, a new dissimilarity coefficient that allows, in addition, accounting for differences in *speed* in the assessment of trajectory resemblance. This new coefficient reduces to the above-mentioned average of dissimilarity between states across surveys when the two trajectories are synchronous. 
+
+Note that the calculation of dissimilarity can be applied to whole trajectories as well as to sub-trajectories or trajectory sections. The second case can lead to what could be termed *second-stage trajectory analysis*. For example, one can calculate the distance matrix $\mathbf{D}_{C}$ between all cycles belonging to one, or several, cyclical ecological trajectories. This matrix defines a cycle state space ($\Omega_{C}$) that, together with the temporal information of their parent trajectory, leads to the definition of new “trajectories” where “observations” correspond to complete cycles. These “second-stage” trajectories can be further analyzed and compared with the same metrics of the ETA framework [@djeghri_going_2026].
 
 ::::: {#box-pair-of-trajectories .etabox data-latex=""}
 
@@ -81,17 +83,13 @@ Additionally, let:
 
 Given the previous definitions, the following metrics can be defined:
 
-<!-- COMMENT (unknown author, 2025-04-15) on "Trajectory convergence/divergence – The analysis of ... Cáceres et al. 2019):": We could repeat the diagram of De Cáceres et al (2019) but perhaps is not possible -->
-
 *Trajectory convergence/divergence* – The analysis of convergence/divergence can be performed in two ways [@DeCaceres2019]:
 
 1. If the two trajectories are synchronous (i.e. if $n = m$ and $t_{11} = t_{21}$, $t_{12} = t_{22}$, …, $t_{1n} = t_{2m}$), one can analyze the sequence of $n$ distances comparing synchronous states (i.e. $\{d(\mathbf{x}_{11}, \mathbf{x}_{21}), d(\mathbf{x}_{12}, \mathbf{x}_{22}), \ldots , d(\mathbf{x}_{1n}, \mathbf{x}_{2n})\}$). This test can be generalized to analyze the convergence/divergence of a set of trajectories, by replacing the sequence of $n$ distances by a sequence of $n$ values of sum of squares corresponding to synchronous observations.
 
 2. More generally, one can analyze the sequence of distances between each $\mathbf{T}_{1}$ state and trajectory $\mathbf{T}_{2}$ (i.e., $\{d_{\mathrm{pt}}(\mathbf{x}_{11}, \mathbf{T}_{2}), d_{\mathrm{pt}}(\mathbf{x}_{12}, \mathbf{T}_{2}), \ldots , d_{\mathrm{pt}}(\mathbf{x}_{1n}, \mathbf{T}_{2})\}$). This implies an asymmetric convergence/divergence analysis where $\mathbf{T}_{1}$ is taken as target and $\mathbf{T}_{2}$ is taken as reference.
 
-<!-- DRAFT: to be revised by authors -->
-
-*Dynamic correspondence* – If the two trajectories have the same number of observations ($n = m$), the correspondence between their movements can be assessed by comparing the distances between states paired in the same order with the distances between states paired in reverse order [@djeghri_uncovering_2026]:
+*Dynamic correspondence (parallelism)* – If the two trajectories have the same number of observations ($n = m$), the correspondence between their movements can be assessed by comparing the distances between states paired in the same order with the distances between states paired in reverse order [@djeghri_uncovering_2026]:
 
 $$\sum_{i=1}^{n} d(\mathbf{x}_{1i}, \mathbf{x}_{2(n+1-i)}) - \sum_{i=1}^{n} d(\mathbf{x}_{1i}, \mathbf{x}_{2i})$$
 
@@ -105,8 +103,6 @@ Positive values indicate that the two trajectories move in similar directions, a
 - *Parallel* and *antiparallel*: no convergence test is significant, but dynamic correspondence is, with positive or negative sign, respectively.
 
 *Weak* versions of the first four relationships are distinguished when only part of the convergence tests are significant. Relationships can be further arranged into a *convergence group* (convergence, approaching and catch-up), a *divergence group* (divergence, departing and escape) and an *oriented group*, which includes those where one trajectory is in front of the other (approaching, departing, catch-up, pursuit and escape).
-
-<!-- COMMENT (unknown author, 2025-04-15) on "Below we present three additional metrics that are ... trajectories.": There is one new vignette that could be provided as SI -->
 
 *Trajectory dissimilarity* ($d_{T}$) – Let $d_{T}$ be an appropriate coefficient to assess the dissimilarity between $\mathbf{T}_{1}$ and $\mathbf{T}_{2}$. If $\mathbf{T}_{1}$ and $\mathbf{T}_{2}$ are synchronous (i.e. if $n = m$ and $t_{11} = t_{21}$, $t_{12} = t_{22}$, …, $t_{1n} = t_{2m}$), $d_{T}$ can be naturally defined as the average distance between synchronous states (i.e. the average of $d(\mathbf{x}_{11}, \mathbf{x}_{21})$, $d(\mathbf{x}_{12}, \mathbf{x}_{22})$, …, $d(\mathbf{x}_{1n}, \mathbf{x}_{2m})$). Below we present three additional metrics that are indicated to evaluate the dissimilarity between two non-synchronous trajectories.
 
@@ -124,11 +120,10 @@ Positive values indicate that the two trajectories move in similar directions, a
 
 If $\mathbf{T}_{1}$ and $\mathbf{T}_{2}$ are synchronous, $d_{\mathrm{TSP}}$ is equivalent to averaging the distance between synchronous states.
 
-All the three coefficients are in general asymmetric (meaning that $d_{T}(\mathbf{T}_{1}, \mathbf{T}_{2}) \ne d_{T}(\mathbf{T}_{2}, \mathbf{T}_{1})$, where $d_{T}$ is one of the three coefficients), but can be easily symmetrized by calculating the average of the two dissimilarity values.
+All the three coefficients are in general asymmetric (meaning that $d_{T}(\mathbf{T}_{1}, \mathbf{T}_{2}) \ne d_{T}(\mathbf{T}_{2}, \mathbf{T}_{1})$, where $d_{T}$ is one of the three coefficients), but can be easily symmetrized by calculating the average of the two dissimilarity values. 
 
 :::::
 
-Note that the calculation of dissimilarity can be applied to whole trajectories as well as to sub-trajectories or trajectory sections. The second case can lead to what could be termed *second-stage trajectory analysis* (analogously to second-stage community analysis [@Clarke2006]). For example, one can calculate the distance matrix $\mathbf{D}_{C}$ between all cycles belonging to one, or several, cyclical ecological trajectories. This matrix defines a cycle state space ($\Omega_{C}$) that, together with the temporal information of their parent trajectory, leads to the definition of new “trajectories” where “observations” correspond to complete cycles. These “second-stage” trajectories can be further analyzed and compared with the same metrics of the ETA framework [@djeghri_going_2026].
 
 ::::: {.ecotrajbox data-latex=""}
 
