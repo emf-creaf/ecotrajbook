@@ -1,9 +1,18 @@
 # Introduction {#introduction}
 
-[Multivariate temporal observations in ecology and available frameworks for its analysis]
+## Overview of multivariate approaches to quantify and analyze temporal changes in ecology
 
-[Community trajectory analysis, its applications to different target ecological entities, its extensions and derived frameworks]
+## Ecological Trajectory Analysis and its predecessors
 
-[The need to bring all these developments into a single framework, while updating definitions so that applications beyond community ecology are more easily identified.]
+## Overview of the book
 
-Aim: Review original metrics and extensions, bringing them to a common conceptual and methodological framework. Provide a comprehensive view of the different metrics and their ecological interpretation. We do so by presenting the key conceptual elements and ecological interpretation in the main text, while presenting formal definitions and mathematical details in boxes. Review the contexts of application explored so far.
+The remaining chapters of this book is organized as follows:
+
+ + Chapter \@ref(defining-dynamics) presents the concepts and terminology employed in ETA, as well as the formal definition of trajectories and other geometric elements that conform the basis of the framework. 
+ + Chapter \@ref(characterizing-dynamics) presents the metrics that can be evaluated on a given trajectory, or its sub-elements, an are therefore used to characterize ecological dynamics.
+ + Chapter \@ref(interpreting-dynamics) introduces ways to interpret ecological dynamics in two ways: by determining which features have more influence on trajectory metrics; or by using points of reference to help interpret the direction of trajectories.
+ + Chapter \@ref(comparing-trajectories) presents those ETA metrics that compare trajectories (or other geometric elements) occurring in the same multivariate space, allowing us to determine whether ecological dynamics are similar or not, among other purposes.
+ + Chapter \@ref(variation-in-dynamics) builds on the preceding chapter and presents a multivariate space derived from trajectory comparison, where each multivariate time series is represented as a single point and where interesting analyses can be conducted.
+ + Chapter \@ref(comparing-across-spaces) addresses the comparison of trajectories that are defined in different spaces.
+ + Chapter \@ref(transforming-trajectories) presents four different transformations that can be applied to trajectory data.
+ + Chapter \@ref(graphical-representations) illustrates different graphical representations that can be employed to display ETA results.
