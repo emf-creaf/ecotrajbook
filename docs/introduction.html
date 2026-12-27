@@ -157,9 +157,28 @@ div.csl-indent {
 <h1><span class="header-section-number">1</span> Introduction<a href="introduction.html#introduction" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <div id="overview-of-multivariate-approaches-to-quantify-and-analyze-temporal-changes-in-ecology" class="section level2 hasAnchor" number="1.1">
 <h2><span class="header-section-number">1.1</span> Overview of multivariate approaches to quantify and analyze temporal changes in ecology<a href="introduction.html#overview-of-multivariate-approaches-to-quantify-and-analyze-temporal-changes-in-ecology" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Repeated observations of ecological entities described by multiple features (e.g. the abundance of species in permanent plots) constitute <em>multivariate time series</em>. Compared to those of other disciplines, ecological time series tend to be short but include many variables, and they are often replicated across sites or experimental units. For example, a review of studies on temporal community dynamics published between 1990 and 2018 found a median of only seven time points per study <span class="citation">(<a href="#ref-Buckley2021">Buckley et al. 2021b</a>)</span>. Different statistical frameworks have been used to represent and analyze this kind of data, such as (see <span class="citation">Legendre and Gauthier (<a href="#ref-Legendre2014">2014</a>)</span>, <span class="citation">Buckley et al. (<a href="#ref-Buckley2021">2021b</a>)</span> and <span class="citation">Buckley et al. (<a href="#ref-Buckley2021b">2021a</a>)</span> for reviews):</p>
+<ul>
+<li><p><strong>Unconstrained ordination</strong> represents ecological states as points in a space of few dimensions, where the states of the same entity can be connected using arrows following their temporal order. It has been used to describe ecological succession for decades <span class="citation">(<a href="#ref-Austin1977">Austin 1977</a>)</span> and, together with other descriptive methods, remains among the most common approaches <span class="citation">(<a href="#ref-Buckley2021">Buckley et al. 2021b</a>)</span>. Ordination is very useful for exploration, but it does not provide by itself a quantification or a test of temporal changes.</p></li>
+<li><p><strong>Constrained ordination and variance partitioning</strong> consider the variation in multivariate data as a response to be explained by time, space, experimental treatments or environmental factors. Examples are <em>principal response curves</em>, which display how the effect of treatments with respect to a control changes over time <span class="citation">(<a href="#ref-VandenBrink1999">Van den Brink and Ter Braak 1999</a>)</span>; tests of the space-time interaction, which indicate whether temporal changes differ between sites <span class="citation">(<a href="#ref-Legendre2010">Legendre et al. 2010</a>)</span>; and temporal eigenfunction analysis, which addresses variation at multiple temporal scales <span class="citation">(<a href="#ref-Legendre2014">Legendre and Gauthier 2014</a>)</span>.</p></li>
+<li><p><strong>Dissimilarity-based methods</strong> focus on the resemblance between pairs of ecological states. <em>Time-lag analysis</em> regresses dissimilarity on the time elapsed between observations, to determine the rate and pattern of change <span class="citation">(<a href="#ref-Collins2000">Collins et al. 2000</a>)</span>, whereas <em>temporal beta-diversity indices</em> quantify the change of each site between two surveys, distinguish between losses and gains and identify sites with exceptional changes <span class="citation">(<a href="#ref-Legendre2019">Legendre 2019</a>)</span>.</p></li>
+<li><p><strong>Multivariate time series models</strong> describe the process generating the data. <em>Multivariate autoregressive models</em> express the abundance of each species as a function of previous abundances and environmental drivers, and are used to estimate species interactions and community stability <span class="citation">(<a href="#ref-Ives2003">Ives et al. 2003</a>, <a href="#ref-Hampton2013">Hampton et al. 2013</a>)</span>. <em>Dynamic factor analysis</em> summarizes a set of time series using a small number of common trends <span class="citation">(<a href="#ref-Zuur2003">Zuur et al. 2003</a>)</span>.</p></li>
+</ul>
+<p>These frameworks address different questions and should be seen as complementary. However, none of them is specifically designed to answer questions such as whether the dynamics of two entities are similar, how direct was the path followed by an entity, or which entities had the most distinct dynamics. Addressing these questions is easier if one takes the whole sequence of states as the object of analysis.</p>
 </div>
 <div id="ecological-trajectory-analysis-and-its-predecessors" class="section level2 hasAnchor" number="1.2">
 <h2><span class="header-section-number">1.2</span> Ecological Trajectory Analysis and its predecessors<a href="introduction.html#ecological-trajectory-analysis-and-its-predecessors" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The idea of representing ecological dynamics as trajectories in a multivariate space is much older than ETA. Multivariate methods were applied early on to the study of vegetation succession <span class="citation">(<a href="#ref-Williams1969">Williams et al. 1969</a>, <a href="#ref-Austin1977">Austin 1977</a>)</span>, and connecting with arrows the consecutive states of a site in an ordination diagram has become a common practice. Some of these studies already dealt with problems that are relevant for trajectory analysis. For example, <span class="citation">Swaine and Greig-Smith (<a href="#ref-Swaine1980">1980</a>)</span> noted that ordinations of repeated observations can confound spatial and temporal trends, and proposed eliminating initial differences between stands to isolate the latter, an aim similar to that of trajectory centering (see chapter <a href="transforming-trajectories.html#transforming-trajectories">8</a>). Nevertheless, trajectories in ordination diagrams were mostly interpreted visually and in a reduced space, without formal assessment of trajectory properties in the full space.</p>
+<p>Before the appearance of <em>Community Trajectory Analysis</em> <span class="citation">(CTA; <a href="#ref-DeCaceres2019">De Cáceres et al. 2019</a>)</span>, a.k.a. <em>Ecological Trajectory Analysis</em> (ETA), several authors had proposed quantitative approaches that share one or more elements with it:</p>
+<ul>
+<li><p><strong>Direction of change</strong>. <span class="citation">Hughes (<a href="#ref-Hughes1990">1990</a>)</span> studied the displacement of aquatic plant communities after disturbances, testing whether the direction of change over time was random and whether plots changed in a similar way.</p></li>
+<li><p><strong>Progressive change</strong>. <span class="citation">Philippi et al. (<a href="#ref-Philippi1998">1998</a>)</span> worked directly with dissimilarities between samples, instead of ordination scores, and described temporal trends using statistics of progressive change, i.e. whether dissimilarity increases with the time between samples, for a single trajectory.</p></li>
+<li><p><strong>Comparison of dynamics</strong>. <span class="citation">Clarke et al. (<a href="#ref-Clarke2006">2006</a>)</span> proposed a <em>second-stage community analysis</em>, where the matrices of dissimilarity between the times of each site are correlated with each other, and these correlations are used to compare sites. This is an early case where the temporal pattern of an entity, and not its states, is the object being compared (see chapter <a href="comparing-across-spaces.html#comparing-across-spaces">7</a>).</p></li>
+<li><p><strong>Phenotypic trajectories</strong>. In evolutionary biology, <span class="citation">Collyer and Adams (<a href="#ref-Collyer2007">2007</a>)</span> analyzed the magnitude and direction of phenotypic change between two states, and <span class="citation">Adams and Collyer (<a href="#ref-Adams2009">2009</a>)</span> generalized the approach to sequences of multiple states. They defined <em>phenotypic trajectories</em> in a multivariate space and compared them statistically in terms of size, direction and shape. This is probably the closest predecessor of CTA in conceptual terms, although developed for a different field.</p></li>
+<li><p><strong>Community trajectories</strong>. <span class="citation">Matthews et al. (<a href="#ref-Matthews2013">2013</a>)</span> already proposed viewing community change as a trajectory through multivariate space, and compared the trajectory of a stream fish community with those of other published studies. Their aim was to determine whether changes were gradual or driven by events, and whether displacements persisted (as in <span class="citation">Hughes (<a href="#ref-Hughes1990">1990</a>)</span>) or were followed by a return.</p></li>
+<li><p><strong>Movement models</strong>. <span class="citation">Bagchi et al. (<a href="#ref-Bagchi2017">2017</a>)</span> applied principles of movement ecology to compositional dissimilarity through time, to classify the dynamics of plant communities as stability, abrupt change, reversible change or gradual drift. Shortly after the publication of CTA, <span class="citation">Lamothe et al. (<a href="#ref-Lamothe2019">2019</a>)</span> used distances calculated on ordination trajectories to evaluate stability, resistance and resilience.</p></li>
+</ul>
+<p>An important source of inspiration for ETA was the analysis of <em>spatial trajectories</em>, i.e. those of vehicles, people or animals moving in geographic space. In this field, trajectories had long been considered as objects that can be compared, clustered or summarized <span class="citation">(<a href="#ref-Zheng2015">Zheng 2015</a>)</span>, using coefficients that measure the distance between trajectory segments <span class="citation">(<a href="#ref-Lee2007">Lee et al. 2007</a>)</span> or between whole trajectory paths <span class="citation">(<a href="#ref-Besse2016">Besse et al. 2016</a>)</span>. CTA adapted concepts and procedures of spatial trajectory analysis to the space of community resemblance <span class="citation">(<a href="#ref-DeCaceres2019">De Cáceres et al. 2019</a>)</span>. The main features distinguishing it from its predecessors were that: (1) all calculations were derived from the dissimilarities between states, so that they can be conducted in the full multivariate space and using the dissimilarity coefficient deemed appropriate; (2) metrics of length, direction and position, as well as the comparison between trajectories, were integrated in a single geometric framework; and (3) the dissimilarity between trajectories defined a new space where the variation in dynamics can be studied (see chapter <a href="variation-in-dynamics.html#variation-in-dynamics">6</a>).</p>
 </div>
 <div id="overview-of-the-book" class="section level2 hasAnchor" number="1.3">
 <h2><span class="header-section-number">1.3</span> Overview of the book<a href="introduction.html#overview-of-the-book" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -175,6 +194,84 @@ div.csl-indent {
 <li>Chapter <a href="graphical-representations.html#graphical-representations">9</a> illustrates different graphical representations that can be employed to display ETA results.</li>
 </ul>
 
+</div>
+</div>
+<h3>References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0" line-spacing="2">
+<div id="ref-Adams2009" class="csl-entry">
+Adams, D. C., and M. L. Collyer. 2009. <a href="https://doi.org/10.1111/j.1558-5646.2009.00649.x">A general framework for the analysis of phenotypic trajectories in evolutionary studies</a>. Evolution 63:1143–1154.
+</div>
+<div id="ref-Austin1977" class="csl-entry">
+Austin, M. P. 1977. <a href="https://doi.org/10.1007/BF02097067">Use of ordination and other multivariate descriptive methods to study succession</a>. Vegetatio 35:165–175.
+</div>
+<div id="ref-Bagchi2017" class="csl-entry">
+Bagchi, S., N. J. Singh, D. D. Briske, B. T. Bestelmeyer, M. P. McClaran, and K. Murthy. 2017. <a href="https://doi.org/10.1002/eap.1544">Quantifying long-term plant community dynamics with movement models: <span>Implications</span> for ecological resilience</a>. Ecological Applications 27:1514–1528.
+</div>
+<div id="ref-Besse2016" class="csl-entry">
+Besse, P., B. Guillouet, J.-M. Loubes, and R. François. 2016. <a href="https://doi.org/10.1109/TITS.2016.2547641">Review and perspective for distance based trajectory clustering</a>. IEEE Transactions on Intelligent Transportation Systems 17:3306–3317.
+</div>
+<div id="ref-Buckley2021b" class="csl-entry">
+Buckley, H. L., N. J. Day, B. S. Case, and G. Lear. 2021a. <a href="https://doi.org/10.7717/peerj.11096">Measuring change in biological communities: Multivariate analysis approaches for temporal datasets with low sample size</a>. PeerJ 9:e11096.
+</div>
+<div id="ref-Buckley2021" class="csl-entry">
+Buckley, H. L., N. J. Day, G. Lear, and B. S. Case. 2021b. <a href="https://doi.org/10.7717/peerj.11250">Changes in the analysis of temporal community dynamics data: <span>A</span> 29-year literature review</a>. PeerJ 9:1–22.
+</div>
+<div id="ref-Clarke2006" class="csl-entry">
+Clarke, K. R., P. J. Somerfield, L. Airoldi, and R. M. Warwick. 2006. <a href="https://doi.org/10.1016/j.jembe.2006.06.019">Exploring interactions by second-stage community analyses</a>. Journal of Experimental Marine Biology and Ecology 338:179–192.
+</div>
+<div id="ref-Collins2000" class="csl-entry">
+Collins, S. L., F. Micheli, and L. Hartt. 2000. <a href="https://doi.org/10.1034/j.1600-0706.2000.910209.x">A method to determine rates and patterns of variability in ecological communities</a>. Oikos 91:285–293.
+</div>
+<div id="ref-Collyer2007" class="csl-entry">
+Collyer, M. L., and D. C. Adams. 2007. <a href="https://doi.org/10.1890/06-0727">Analysis of two-state multivariate phenotypic change in ecological studies</a>. Ecology 88:683–692.
+</div>
+<div id="ref-DeCaceres2019" class="csl-entry">
+De Cáceres, M., L. Coll, P. Legendre, R. B. Allen, S. K. Wiser, M.-J. Fortin, R. Condit, and S. Hubbell. 2019. <a href="https://doi.org/10.1002/ecm.1350">Trajectory analysis in community ecology</a>. Ecological Monographs 89:e01350.
+</div>
+<div id="ref-Hampton2013" class="csl-entry">
+Hampton, S. E., E. E. Holmes, L. P. Scheef, M. D. Scheuerell, S. L. Katz, D. E. Pendleton, and E. J. Ward. 2013. <a href="https://doi.org/10.1890/13-0996.1">Quantifying effects of abiotic and biotic drivers on community dynamics with multivariate autoregressive (<span>MAR</span>) models</a>. Ecology 94:2663–2669.
+</div>
+<div id="ref-Hughes1990" class="csl-entry">
+Hughes, J. M. R. 1990. <a href="https://doi.org/10.2307/2845125">Lotic vegetation dynamics following disturbance along the <span>Swan</span> and <span>Apsley</span> <span>Rivers</span>, <span>Tasmania</span>, <span>Australia</span></a>. Journal of Biogeography 17:291–306.
+</div>
+<div id="ref-Ives2003" class="csl-entry">
+Ives, A. R., B. Dennis, K. L. Cottingham, and S. R. Carpenter. 2003. <a href="https://doi.org/10.1890/0012-9615(2003)073%5B0301:ECSAEI%5D2.0.CO;2">Estimating community stability and ecological interactions from time-series data</a>. Ecological Monographs 73:301–330.
+</div>
+<div id="ref-Lamothe2019" class="csl-entry">
+Lamothe, K. A., K. M. Somers, and D. A. Jackson. 2019. <a href="https://doi.org/10.1002/ecs2.2629">Linking the ball-and-cup analogy and ordination trajectories to describe ecosystem stability, resistance, and resilience</a>. Ecosphere 10:e02629.
+</div>
+<div id="ref-Lee2007" class="csl-entry">
+Lee, J.-G., J. Han, and K.-Y. Whang. 2007. <a href="https://doi.org/10.1145/1247480.1247546">Trajectory clustering: A partition-and-group framework</a>. Pages 593–604 Proceedings of the 2007 ACM SIGMOD international conference on management of data.
+</div>
+<div id="ref-Legendre2019" class="csl-entry">
+Legendre, P. 2019. <a href="https://doi.org/10.1002/ece3.4984">A temporal beta-diversity index to identify sites that have changed in exceptional ways in space-time surveys</a>. Ecology and Evolution 9:3500–3514.
+</div>
+<div id="ref-Legendre2010" class="csl-entry">
+Legendre, P., M. De Cáceres, and D. Borcard. 2010. <a href="https://doi.org/10.1890/09-0199.1">Community surveys through space and time: Testing the space-time interaction in the absence of replication.</a> Ecology 91:262–72.
+</div>
+<div id="ref-Legendre2014" class="csl-entry">
+Legendre, P., and O. Gauthier. 2014. <a href="https://doi.org/10.1098/rspb.2013.2728">Statistical methods for temporal and space – time analysis of community composition data</a>. Proceedings of the Royal Society B. 281:20132728.
+</div>
+<div id="ref-Matthews2013" class="csl-entry">
+Matthews, W. J., E. Marsh-Matthews, R. C. Cashner, and F. Gelwick. 2013. <a href="https://doi.org/10.1007/s00442-013-2646-3">Disturbance and trajectory of change in a stream fish community over four decades</a>. Oecologia 173:955–969.
+</div>
+<div id="ref-Philippi1998" class="csl-entry">
+Philippi, T., P. Dixon, and B. Taylor. 1998. <a href="https://doi.org/10.1890/1051-0761(1998)008%5B0300:DTISC%5D2.0.CO;2">Detecting trends in species composition</a>. Ecological Applications 8:300–308.
+</div>
+<div id="ref-Swaine1980" class="csl-entry">
+Swaine, M. D., and P. Greig-Smith. 1980. <a href="https://doi.org/10.2307/2259241">An application of principal components analysis to vegetation change in permanent plots</a>. Journal of Ecology 68:33–41.
+</div>
+<div id="ref-VandenBrink1999" class="csl-entry">
+Van den Brink, P. J., and C. J. F. Ter Braak. 1999. <a href="https://doi.org/10.1002/etc.5620180207">Principal response curves: Analysis of time-dependent multivariate responses of biological community to stress</a>. Environmental Toxicology and Chemistry 18:138–148.
+</div>
+<div id="ref-Williams1969" class="csl-entry">
+Williams, W. T., G. N. Lance, L. J. Webb, J. G. Tracey, and M. B. Dale. 1969. <a href="https://doi.org/10.2307/2258396">Studies in the numerical analysis of complex rain-forest communities: <span>III</span>. <span>The</span> analysis of successional data</a>. Journal of Ecology 57:515–535.
+</div>
+<div id="ref-Zheng2015" class="csl-entry">
+Zheng, Y. 2015. <a href="https://doi.org/10.1145/2743025">Trajectory data mining: An overview</a>. ACM Transactions on Intelligent Systems and Technology 6:1–41.
+</div>
+<div id="ref-Zuur2003" class="csl-entry">
+Zuur, A. F., I. D. Tuck, and N. Bailey. 2003. <a href="https://doi.org/10.1139/f03-030">Dynamic factor analysis to estimate common trends in fisheries time series</a>. Canadian Journal of Fisheries and Aquatic Sciences 60:542–552.
 </div>
 </div>
             </section>
