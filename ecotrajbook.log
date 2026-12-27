@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025/Debian) (preloaded format=xelatex 2026.10.11)  23 DEC 2026 16:36
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025/Debian) (preloaded format=xelatex 2026.10.11)  27 DEC 2026 11:56
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1508,11 +1508,11 @@ Chapter 2.
 
 ]
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 14.4pt on input line 205.
+(Font)              scaled to size 14.4pt on input line 214.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 14.4013pt on input line 205.
+(Font)              scaled to size 14.4013pt on input line 214.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 14.39845pt on input line 205.
+(Font)              scaled to size 14.39845pt on input line 214.
 ignored error: Infinite glue shrinkage found in box being split [5]
 File: ecotrajbook_files/figure-latex/geometric-elements-1.pdf Graphic file (typ
 e pdf)
@@ -1527,7 +1527,7 @@ pdf)
 ] [10]
 
 Package tcolorbox Warning: The upper box part has become overfull on input line
- 363.
+ 372.
 
 [11]
 File: ecotrajbook_files/figure-latex/angles-1.pdf Graphic file (type pdf)
@@ -1537,10 +1537,10 @@ File: ecotrajbook_files/figure-latex/angles-1.pdf Graphic file (type pdf)
 ] [13]
 
 Package tcolorbox Warning: The upper box part has become overfull on input line
- 427.
+ 436.
 
 [14]
-Underfull \hbox (badness 10000) in paragraph at lines 441--443
+Underfull \hbox (badness 10000) in paragraph at lines 450--452
 [][][]\TU/lmtt/m/n/10 trajectoryAngles2D()[][] \TU/lmr/m/n/10 calculates angles
  from two-dimensional coordinates. With
  []
@@ -1601,10 +1601,10 @@ L3 programming layer <2026-01-19>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 36223 strings out of 468173
- 752200 string characters out of 5435519
- 1399666 words of memory out of 5000000
- 64362 multiletter control sequences out of 15000+600000
+ 36225 strings out of 468173
+ 752234 string characters out of 5435519
+ 1399717 words of memory out of 5000000
+ 64364 multiletter control sequences out of 15000+600000
  635181 words of font info for 105 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  98i,7n,114p,2214b,1412s stack positions out of 10000i,1000n,20000p,200000b,200000s
