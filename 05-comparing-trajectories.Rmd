@@ -1,6 +1,6 @@
 # Comparing ecological dynamics {#comparing-trajectories}
 
-While one can compare ecological trajectories by evaluating metrics presented in the previous chapter on each of them, we review in this section the ETA metrics that are specifically designed to either compare the state of a target entity with a reference trajectory, or compare a pair of trajectories.
+While one can compare ecological trajectories by evaluating metrics presented in chapter \@ref(characterizing-dynamics) on each of them, we review in this section the ETA metrics that are specifically designed to either compare ecological dynamics of target entities.
 
 ## Comparing the state of a target entity with a reference trajectory {#state-vs-reference}
 
@@ -12,9 +12,8 @@ The orthogonal projection of the ecological state of a target entity onto a refe
 Box 7. Comparing a target state with a reference trajectory
 :::
 
-<!-- COMMENT (unknown author, 2025-04-15) on "Box 7. Comparing a target state with a reference trajectory": We could include, at the bottom of this box, a figure with two panels: / A) one for the comparison (projection, rejection distance, relative position, time shift) in “regular” (non-cyclical) trajectories / B) the same for cycles, as in Nico’s paper (with permission :-) -->
 
-Let $\mathbf{y}$ be an arbitrary target ecological state corresponding to time $t_{y}$, and let $\mathbf{s}_{i} = \{\mathbf{x}_{i}, \mathbf{x}_{i+1}\}$ be the $i^{\mathrm{th}}$ directed segment, corresponding to times $t_{i}$ and $t_{i+1}$, of a reference trajectory $\mathbf{T}$. Let $\mathit{proj}(\mathbf{y}, \mathbf{s}_{i})$ be the orthogonal projection of $\mathbf{y}$ onto $\mathbf{s}_{i}$. Assuming that the triplet $\{d(\mathbf{y}, \mathbf{x}_{i}), d(\mathbf{y}, \mathbf{x}_{i+1}), d(\mathbf{x}_{i}, \mathbf{x}_{i+1})\}$ fulfills the triangle inequality one can calculate $d(\mathbf{x}, \mathit{proj}(\mathbf{y}, \mathbf{s}_{i}))$, $d(\mathbf{x}_{i}, \mathit{proj}(\mathbf{y}, \mathbf{s}_{i}))$ and $d(\mathbf{x}_{i+1}, \mathit{proj}(\mathbf{y}, \mathbf{s}_{i}))$.
+Let $\mathbf{y}$ be an arbitrary target ecological state corresponding to time $t_{y}$, and let $\mathbf{s}_{i} = \{\mathbf{x}_{i}, \mathbf{x}_{i+1}\}$ be the $i^{\mathrm{th}}$ directed segment, corresponding to times $t_{i}$ and $t_{i+1}$, of a reference trajectory $\mathbf{T}$. Let $\mathit{proj}(\mathbf{y}, \mathbf{s}_{i})$ be the orthogonal projection of $\mathbf{y}$ onto $\mathbf{s}_{i}$. Assuming that the triplet $\{d(\mathbf{y}, \mathbf{x}_{i}), d(\mathbf{y}, \mathbf{x}_{i+1}), d(\mathbf{x}_{i}, \mathbf{x}_{i+1})\}$ fulfills the triangle inequality one can calculate $d(\mathbf{y}, \mathit{proj}(\mathbf{y}, \mathbf{s}_{i}))$, $d(\mathbf{x}_{i}, \mathit{proj}(\mathbf{y}, \mathbf{s}_{i}))$ and $d(\mathbf{x}_{i+1}, \mathit{proj}(\mathbf{y}, \mathbf{s}_{i}))$.
 
 *Rejection distance* – The distance between the target state $\mathbf{y}$ and its projection on $\mathbf{s}_{i}$, $d(\mathbf{y}, \mathit{proj}(\mathbf{y}, \mathbf{s}_{i}))$.
 

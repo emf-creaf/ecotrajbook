@@ -1,8 +1,10 @@
 # Interpreting ecological dynamics {#interpreting-dynamics}
 
-## Interpretation with respect to features
+The ecological interpretation of trajectories in a multivariate space is challenging. In this chapter we review approaches that are meant to facilitate this task.
 
+## Interpretation with respect to original features
 
+Assuming that the original features that conform the state space $\Omega_{0}$ are available, they can be readily used to interpret unconstrained ordination axes through correlation analysis, for example using function `envfit()` from package **vegan**. Another possibility is to compare the relative influence of individual features on ETA metrics (e.g. directionality or temporal variance) of the previous chapter. The influence of a variable on the metric can be assessed by calculating the difference in metric value between assessing it using the original $\Omega_{0}$ space or a space where the variable has been removed. This has to be done with caution, because it implies an alteration of the state space. For example, if $\Omega_{0}$ was defined using species compositional data and site-normalization [@Legendre2001], one should use the same normalization when removing the target species. 
 
 ## Interpretation with respect to reference points {#reference-points}
 
